@@ -231,6 +231,7 @@
       color: var(--muted);
       padding: 3rem 1rem;
       grid-column: 1 / -1;
+      line-height: 1.6;
     }
   </style>
 </head>
@@ -265,16 +266,29 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const SUPABASE_URL = "https://ykivudnziwojhzvljnop.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlraXZ1ZG56aXdvamh6dmxqbm9wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTI2MzMsImV4cCI6MjExMTk2ODYzM30.sxb0Y5FIPEZIaGG4qL-tnSjV7LNyvENuq7dFeThhXfg";
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let allMembers = [];
     let activeRole = "ALL";
+    let loadFailedMessage = "";
+
+    function showStatus(text) {
+      const grid = document.getElementById("member-grid");
+      grid.innerHTML = "";
+      const box = document.createElement("div");
+      box.className = "status-msg";
+      box.textContent = text;
+      grid.appendChild(box);
+    }
 
     function renderMembers() {
+      if (loadFailedMessage) {
+        showStatus(loadFailedMessage);
+        return;
+      }
+
       const grid = document.getElementById("member-grid");
       const keyword = document.getElementById("search-input").value.trim().toLowerCase();
       grid.innerHTML = "";
@@ -293,10 +307,7 @@
       });
 
       if (!filtered.length) {
-        const empty = document.createElement("div");
-        empty.className = "status-msg";
-        empty.textContent = "Tidak ada member yang cocok dengan pencarian atau filter.";
-        grid.appendChild(empty);
+        showStatus("Tidak ada member yang cocok dengan pencarian atau filter.");
         return;
       }
 
@@ -375,20 +386,46 @@
     }
 
     async function init() {
-      const { data, error } = await db
-        .from("members")
-        .select("member_number, display_name, username, avatar_url, asal, gender, umur_zodiak, waifu_husbu, biodata, roles")
-        .order("member_number", { ascending: true });
+      const badge = document.getElementById("total-badge");
+      const endpoint =
+        `${SUPABASE_URL}/rest/v1/members` +
+        `?select=member_number,display_name,username,avatar_url,asal,gender,umur_zodiak,waifu_husbu,biodata,roles` +
+        `&order=member_number.asc`;
 
-      if (error) {
-        document.getElementById("member-grid").innerHTML =
-          `<div class="status-msg">Gagal memuat data member: ${error.message}</div>`;
-        return;
+      try {
+        const response = await fetch(endpoint, {
+          method: "GET",
+          headers: {
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+            "Accept": "application/json"
+          }
+        });
+
+        if (!response.ok) {
+          const errDetail = await response.text();
+          badge.textContent = `Gagal memuat (${response.status})`;
+          loadFailedMessage = `Gagal mengambil data dari Supabase (HTTP ${response.status}): ${errDetail}`;
+          showStatus(loadFailedMessage);
+          return;
+        }
+
+        const data = await response.json();
+        allMembers = Array.isArray(data) ? data : [];
+        badge.textContent = `${allMembers.length} Member Resmi Terdaftar`;
+
+        if (!allMembers.length) {
+          loadFailedMessage = "Tabel members berhasil terhubung, namun belum ada baris yang diizinkan tampil. Pastikan policy SELECT publik di Supabase sudah aktif.";
+          showStatus(loadFailedMessage);
+          return;
+        }
+
+        renderMembers();
+      } catch (err) {
+        badge.textContent = "Koneksi terganggu";
+        loadFailedMessage = `Browser gagal menghubungi Supabase (${err.message}). Coba matikan sementara ekstensi AdBlock di halaman ini atau refresh ulang.`;
+        showStatus(loadFailedMessage);
       }
-
-      allMembers = data || [];
-      document.getElementById("total-badge").textContent = `${allMembers.length} Member Resmi Terdaftar`;
-      renderMembers();
     }
 
     document.getElementById("search-input").addEventListener("input", renderMembers);
