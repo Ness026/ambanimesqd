@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO UTAMA AMBANIMESQD VAULT & MARKETPLACE -->
+  <title>Creator Vault &amp; Marketplace — AMBANIMESQD</title>
+  <meta name="description" content="Pusat gudang aset editing gratis (Free Vault) dan etalase kreator eksklusif (Pro Store) AMBANIMESQD. Unduh mentahan 60FPS, preset CC, SFX, serta dukung kreator anime & game." />
+  <meta name="keywords" content="ambanimesqd vault, preset colour grading anime, mentahan anime 60fps, project file xml aep, preset hok mlbb, marketplace kreator tiktok" />
+  <meta name="author" content="AMBANIMESQD Official" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ambanimesqd.dpdns.org/vault.html" />
+  <link rel="icon" type="image/jpeg" href="./logo.jpeg" />
+
+  <!-- OPEN GRAPH -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ambanimesqd.dpdns.org/vault.html" />
+  <meta property="og:title" content="Creator Vault &amp; Marketplace — AMBANIMESQD" />
+  <meta property="og:description" content="Jelajahi Free Vault &amp; Pro Store kreator AMBANIMESQD. Mentahan HD 60FPS, preset CC, SFX, dan etalase karya kreator dengan 0% potongan komisi." />
+  <meta property="og:image" content="https://ambanimesqd.dpdns.org/logo.jpeg" />
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      background-color: #0E0D0A;
+      color: #F5F2EB;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-serif-title {
+      font-family: 'Cinzel', serif;
+    }
+    .gold-glow {
+      box-shadow: 0 0 40px -12px rgba(216, 168, 90, 0.22);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-[#D8A85A] selection:text-[#0E0D0A]">
+
+  <!-- HEADER / NAVBAR RESPONSIF (SERAGAM DENGAN INDEX.HTML) -->
+  <header class="sticky top-0 z-40 bg-[#0E0D0A]/90 backdrop-blur-md border-b border-[#2C2519] px-3.5 sm:px-5 py-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <!-- Brand Logo + Nama -->
+      <a href="./index.html" class="flex items-center gap-2.5 shrink-0 group">
+        <img src="./logo.jpeg" alt="Logo AMBANIMESQD" onerror="this.onerror=null; this.src='https://ambanimesqd.dpdns.org/logo.jpeg';" class="w-8 h-8 rounded-lg border border-[#D8A85A]/70 object-cover bg-[#E6D3B8]" />
+        <span class="font-serif-title text-sm sm:text-lg font-extrabold tracking-wider sm:tracking-widest text-[#D8A85A] whitespace-nowrap">
+          AMBANIMESQD
+        </span>
+      </a>
+
+      <!-- Tombol Navigasi & Drawer Menu -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <a href="./jadwal.html" class="inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold rounded-full bg-[#1A1813] border border-[#3A3122] text-[#D8A85A] hover:border-[#D8A85A] whitespace-nowrap transition">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/></svg>
+          <span>JADWAL</span>
+        </a>
+
+        <a href="./member.html" class="hidden xs:inline-flex sm:inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold rounded-full bg-[#1A1813] border border-[#3A3122] text-[#D8A85A] hover:border-[#D8A85A] whitespace-nowrap transition">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></svg>
+          <span>MEMBER</span>
+        </a>
+
+        <a href="./vault.html" aria-current="page" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold rounded-full bg-[#D8A85A] text-[#11100D] whitespace-nowrap transition">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>VAULT</span>
+        </a>
+
+        <!-- Tombol Buka Drawer Menu -->
+        <button
+          type="button"
+          onclick="toggleDrawer(true)"
+          aria-label="Buka Menu Navigasi"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#1A1813] border border-[#3A3122] hover:border-[#D8A85A] text-[#D8A85A] transition"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SLIDE-OVER NAVIGATION DRAWER -->
+  <div id="nav-drawer" onclick="toggleDrawer(false)" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm transition-opacity">
+    <aside onclick="event.stopPropagation()" class="ml-auto h-full w-full max-w-xs sm:max-w-sm bg-[#13110D] border-l border-[#3A3122] p-6 overflow-y-auto flex flex-col justify-between space-y-8 shadow-2xl">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between border-b border-[#2C2519] pb-4">
+          <div class="flex items-center gap-2.5">
+            <img src="./logo.jpeg" alt="AMBANIMESQD" class="w-9 h-9 rounded-xl border border-[#D8A85A]/70 object-cover bg-[#E6D3B8]" />
+            <div>
+              <div class="font-serif-title text-sm font-extrabold text-[#F5F2EB] tracking-wider">AMBANIMESQD</div>
+              <div class="text-[11px] text-[#D8A85A] font-medium">Komunitas Editor &amp; Kreator Anime</div>
+            </div>
+          </div>
+          <button type="button" onclick="toggleDrawer(false)" aria-label="Tutup Menu" class="p-2 rounded-lg bg-[#1C1812] border border-[#3A3122] text-[#A8A296] hover:text-[#D8A85A]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <p class="text-xs text-[#A8A296] leading-relaxed">
+          Markas resmi kreator konten anime, editor video TikTok, pusat aset <strong class="text-[#F5F2EB]">colour grading</strong>, serta ruang kolaborasi komunitas anime &amp; game Indonesia.
+        </p>
+
+        <!-- 4 Tombol Kotak Sosial Media -->
+        <div class="grid grid-cols-4 gap-2.5">
+          <a href="https://discord.gg/TYUWxbkYMs" target="_blank" rel="noopener" title="Discord Server" class="aspect-square rounded-xl bg-[#1C1812] border border-[#3A3122] hover:border-[#D8A85A] flex items-center justify-center text-[#D8A85A] transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </a>
+          <a href="https://tiktok.com/@officialambanime" target="_blank" rel="noopener" title="TikTok Official" class="aspect-square rounded-xl bg-[#1C1812] border border-[#3A3122] hover:border-[#D8A85A] flex items-center justify-center text-[#D8A85A] transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+          <a href="https://chat.whatsapp.com/F3DPwcfU8Zj7UYDjHLG5Ft?s=cl&p=a&mlu=4&ilr=4" target="_blank" rel="noopener" title="Grup WhatsApp" class="aspect-square rounded-xl bg-[#1C1812] border border-[#3A3122] hover:border-[#D8A85A] flex items-center justify-center text-[#D8A85A] transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2a1.001 1.001 0 0 0 1.254 1.254l3.032-.892A9.957 9.957 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          </a>
+          <a href="https://wa.me/6285882305047" target="_blank" rel="noopener" title="Chat Owner" class="aspect-square rounded-xl bg-[#1C1812] border border-[#3A3122] hover:border-[#D8A85A] flex items-center justify-center text-[#D8A85A] transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
+
+        <!-- Navigasi Halaman -->
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#F5F2EB]">Navigasi Portal</div>
+          <ul class="space-y-2 text-xs text-[#A8A296]">
+            <li><a href="./index.html" class="block py-1 hover:text-[#D8A85A] transition">Portal Utama (Beranda)</a></li>
+            <li><a href="./vault.html" class="block py-1 text-[#D8A85A] font-semibold hover:underline transition">Creator Vault &amp; Marketplace</a></li>
+            <li><a href="./jadwal.html" class="block py-1 hover:text-[#D8A85A] transition">Jadwal Anime WIB &amp; Database</a></li>
+            <li><a href="./member.html" class="block py-1 hover:text-[#D8A85A] transition">Direktori &amp; KTP Member</a></li>
+            <li><a href="./index.html#artikel" class="block py-1 hover:text-[#D8A85A] transition">Panduan Editing Kreator</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-[#2C2519] text-[11px] text-[#7A7469]">
+        AMBANIMESQD • Est. 08-02-25
+      </div>
+    </aside>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-5xl mx-auto w-full px-4 mt-6 sm:mt-8 space-y-8 pb-16">
+
+    <!-- HERO HEADER VAULT -->
+    <section class="relative bg-gradient-to-br from-[#1C1812] via-[#15130F] to-[#100E0B] border border-[#3A3122] rounded-2xl p-6 sm:p-8 gold-glow overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#D8A85A]/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#8E1C1C]/10 blur-3xl"></div>
+
+      <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#241E14] border border-[#3A3122] text-[10px] sm:text-[11px] font-bold tracking-widest text-[#D8A85A] uppercase">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"/></svg>
+            <span>FREEMIUM VAULT &amp; CREATOR SPOTLIGHT</span>
+          </div>
+
+          <h1 class="font-serif-title text-2xl sm:text-3xl font-extrabold text-[#F5F2EB] tracking-wide leading-tight">
+            AMBANIMESQD CREATOR VAULT
+          </h1>
+
+          <p class="text-xs sm:text-sm text-[#A8A296] leading-relaxed">
+            Akses koleksi mentahan HD 60FPS, preset <strong class="text-[#E5E0D5]">colour grading (CC)</strong>, dan SFX gratis di <span class="text-[#D8A85A] font-semibold">Free Vault</span>, atau dukung kreator langsung lewat etalase <span class="text-[#D8A85A] font-semibold">Pro Store</span> (0% potongan komisi).
+          </p>
+        </div>
+
+        <div class="shrink-0 flex flex-col sm:flex-row md:flex-col gap-2.5">
+          <a href="https://discord.gg/TYUWxbkYMs" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#D8A85A] hover:bg-[#E5B96E] text-[#11100D] font-bold text-xs sm:text-sm shadow-lg transition">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span>Ajukan Lapak Kreator</span>
+          </a>
+          <div class="text-center text-[11px] text-[#9E988C]">
+            Wajib aktif di Discord (&lt;30 hari)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER BAR (TIER + AUTO CATEGORY) -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#15130F] border border-[#2C2519] rounded-2xl p-3.5 sm:p-4">
+        <!-- Filter Tier -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="tier-filters">
+          <button type="button" data-tier="all" class="tier-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#D8A85A] text-[#11100D] shrink-0 transition">
+            Semua Aset
+          </button>
+          <button type="button" data-tier="free" class="tier-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#1C1812] border border-[#2C2519] text-[#B8B2A6] hover:border-[#D8A85A]/60 hover:text-[#F5F2EB] shrink-0 transition">
+            Free Vault
+          </button>
+          <button type="button" data-tier="pro" class="tier-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#1C1812] border border-[#2C2519] text-[#B8B2A6] hover:border-[#D8A85A]/60 hover:text-[#F5F2EB] shrink-0 transition">
+            ★ Pro Store
+          </button>
+        </div>
+
+        <!-- Filter Kategori Otomatis dari assets.json -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="cat-filters"></div>
+      </div>
+
+      <!-- Info Jumlah Aset Aktif -->
+      <div class="flex items-center justify-between px-1 text-xs text-[#9E988C]">
+        <span>Menampilkan etalase kreator aktif</span>
+        <span id="asset-count" class="font-semibold text-[#D8A85A]">Memuat katalog...</span>
+      </div>
+
+      <!-- GRID KARTU ASET OTOMATIS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="asset-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER RESMI (SERAGAM DENGAN INDEX.HTML) -->
+  <footer class="border-t border-[#2C2519] bg-[#0B0A08] py-8 px-4 text-center text-xs text-[#7A7469]">
+    <div class="max-w-4xl mx-auto space-y-2">
+      <div class="font-serif-title font-bold text-[#D8A85A] tracking-widest">
+        AMBANIMESQD OFFICIAL PORTAL
+      </div>
+      <p>© 2025–2026 AMBANIMESQD Community. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL PEMUTAR VIDEO TIKTOK (LAZY EMBED) -->
+  <div id="tiktok-modal" onclick="closeTikTokModal()" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-4 items-center justify-center">
+    <div onclick="event.stopPropagation()" class="w-full max-w-[380px] bg-[#15130F] border border-[#D8A85A]/65 rounded-2xl p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 border-b border-[#2C2519] pb-2.5">
+        <h3 id="modal-title" class="text-xs sm:text-sm font-bold text-[#F5F2EB] truncate">Edit Preview</h3>
+        <button type="button" onclick="closeTikTokModal()" aria-label="Tutup Video" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#1C1812] border border-[#3A3122] hover:border-[#D8A85A] text-[#D8A85A] font-bold shrink-0 transition">
+          ✕
+        </button>
+      </div>
+      <div id="tiktok-iframe-container" class="w-full aspect-[9/16] rounded-xl overflow-hidden bg-[#0E0D0A] border border-[#2C2519]"></div>
+    </div>
+  </div>
+
+  <script>
+    // Drawer Navigasi
+    function toggleDrawer(open) {
+      const drawer = document.getElementById('nav-drawer');
+      drawer.classList.toggle('hidden', !open);
+    }
+
+    // Cadangan data jika file dibuka langsung tanpa local server
+    const FALLBACK_ASSETS = [
+      {
+        id: "asset-001",
+        title: "Gojo Hollow Purple — Full Project File + Signature Dark CC",
+        tier: "pro",
+        category: "Anime Vault",
+        tags: ["Alight Motion (XML)", "After Effects (AEP)", "60 FPS"],
+        thumbnail: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80",
+        tiktokUrl: "https://www.tiktok.com/@officialambanime/video/7400000000000000000",
+        actionText: "Get Project • $3.00",
+        actionUrl: "https://ko-fi.com/",
+        tipText: "☕ Tip",
+        tipUrl: "https://ko-fi.com/",
+        creatorName: "@username_temanmu",
+        creatorUrl: "https://tiktok.com/@username_temanmu",
+        creatorRole: "Founding Creator • PH",
+        creatorAvatar: "",
+        lastActive: "2026-12-06"
+      }
+    ];
+
+    let activeAssets = [];
+    let selectedTier = 'all';
+    let selectedCat = 'all';
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // 1. Ekstrak ID Video TikTok dari URL penuh
+    function extractTikTokId(url) {
+      if (!url) return null;
+      const match = String(url).match(/\/video\/(\d+)/) || String(url).match(/^(\d+)$/);
+      return match ? match[1] : null;
+    }
+
+    // 2. Filter otomatis keaktifan <= 30 hari
+    function isWithin30Days(dateStr) {
+      if (!dateStr) return true;
+      const lastDate = new Date(dateStr);
+      if (isNaN(lastDate.getTime())) return true;
+      const today = new Date();
+      const diffDays = (today - lastDate) / (1000 * 60 * 60 * 24);
+      return diffDays <= 30;
+    }
+
+    // 3. Bangun tombol filter kategori otomatis dari isi assets.json
+    function buildCategoryFilters(items) {
+      const catContainer = document.getElementById('cat-filters');
+      const categories = [...new Set(items.map(item => item.category).filter(Boolean))];
+
+      let html = `<button type="button" data-cat="all" class="cat-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#241E14] border border-[#D8A85A] text-[#D8A85A] shrink-0 transition">Semua Kategori</button>`;
+      categories.forEach(cat => {
+        html += `<button type="button" data-cat="${escapeHtml(cat)}" class="cat-btn px-3 py-2 rounded-xl text-xs font-semibold bg-[#1C1812] border border-[#2C2519] text-[#B8B2A6] hover:border-[#D8A85A]/60 hover:text-[#F5F2EB] shrink-0 transition">${escapeHtml(cat)}</button>`;
+      });
+      catContainer.innerHTML = html;
+
+      catContainer.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          catContainer.querySelectorAll('.cat-btn').forEach(b => {
+            b.className = 'cat-btn px-3 py-2 rounded-xl text-xs font-semibold bg-[#1C1812] border border-[#2C2519] text-[#B8B2A6] hover:border-[#D8A85A]/60 hover:text-[#F5F2EB] shrink-0 transition';
+          });
+          btn.className = 'cat-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#241E14] border border-[#D8A85A] text-[#D8A85A] shrink-0 transition';
+          selectedCat = btn.dataset.cat;
+          renderCards();
+        });
+      });
+    }
+
+    // 4. Render Kartu Aset
+    function renderCards() {
+      const grid = document.getElementById('asset-grid');
+      const countEl = document.getElementById('asset-count');
+
+      const filtered = activeAssets.filter(item => {
+        const matchTier = selectedTier === 'all' || item.tier === selectedTier;
+        const matchCat = selectedCat === 'all' || item.category === selectedCat;
+        return matchTier && matchCat;
+      });
+
+      countEl.textContent = `${filtered.length} Aset Tersedia`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-[#15130F] border border-dashed border-[#3A3122] rounded-2xl p-10 text-center space-y-2">
+            <div class="font-serif-title text-sm font-bold text-[#D8A85A]">Belum Ada Aset di Kategori Ini</div>
+            <p class="text-xs text-[#9E988C]">Silakan pilih kategori atau filter lain di atas.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isPro = item.tier === 'pro';
+        const tiktokId = extractTikTokId(item.tiktokUrl);
+        const avatarUrl = item.creatorAvatar || `https://api.dicebear.com/9.x/initials/svg?seed=${encodeURIComponent(item.creatorName || 'AMBA')}&backgroundColor=241e14&textColor=d8a85a`;
+        const tagsHtml = (item.tags || []).map(tag => `
+          <span class="px-2 py-0.5 rounded bg-[#1C1812] border border-[#2C2519] text-[11px] font-medium text-[#B8B2A6]">
+            ${escapeHtml(tag)}
+          </span>
+        `).join('');
+
+        return `
+          <article class="group flex flex-col justify-between rounded-2xl bg-[#15130F] border ${isPro ? 'border-[#D8A85A]/45 hover:border-[#D8A85A]' : 'border-[#2C2519] hover:border-[#D8A85A]/70'} overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:shadow-2xl">
+            <div>
+              <!-- Thumbnail & Badge -->
+              <div class="relative aspect-video bg-[#12100C] overflow-hidden border-b border-[#2C2519]">
+                ${item.thumbnail ? `<img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />` : ''}
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#15130F] via-transparent to-black/50"></div>
+
+                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                  <span class="px-2.5 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${isPro ? 'bg-gradient-to-r from-[#D8A85A] to-[#E8C78B] text-[#11100D] shadow' : 'bg-[#0E0D0A]/90 border border-[#D8A85A]/50 text-[#D8A85A]'} backdrop-blur-sm">
+                    ${isPro ? '★ Pro Store' : 'Free Vault'}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-[#0E0D0A]/85 border border-[#3A3122] text-[#F5F2EB] backdrop-blur-sm">
+                    ${escapeHtml(item.category || 'Vault')}
+                  </span>
+                </div>
+
+                ${tiktokId ? `
+                  <button type="button" data-tiktok-id="${tiktokId}" data-title="${escapeHtml(item.title)}" class="tiktok-preview-btn absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0E0D0A]/90 hover:bg-[#D8A85A] border border-[#D8A85A]/60 text-[#F5F2EB] hover:text-[#11100D] text-xs font-bold backdrop-blur-sm transition">
+                    <span>▶ Watch Edit</span>
+                  </button>
+                ` : ''}
+              </div>
+
+              <!-- Judul & Tags -->
+              <div class="p-4 sm:p-5 space-y-3">
+                <h2 class="text-sm sm:text-base font-bold text-[#F5F2EB] group-hover:text-[#D8A85A] transition-colors line-clamp-2 leading-snug">
+                  ${escapeHtml(item.title)}
+                </h2>
+
+                <div class="flex flex-wrap gap-1.5">
+                  ${tagsHtml}
+                </div>
+              </div>
+            </div>
+
+            <!-- Creator Info & Tombol Aksi -->
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 space-y-3">
+              <!-- Creator Strip -->
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#12100C] border border-[#2C2519]">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(item.creatorName)}" class="w-8 h-8 rounded-full object-cover border border-[#D8A85A]/70 shrink-0 bg-[#1C1812]" />
+                  <div class="min-w-0">
+                    <a href="${escapeHtml(item.creatorUrl || '#')}" target="_blank" rel="noopener" class="block text-xs font-bold text-[#F5F2EB] hover:text-[#D8A85A] truncate transition">
+                      ${escapeHtml(item.creatorName)}
+                    </a>
+                    <span class="block text-[10px] font-semibold text-[#D8A85A] truncate">
+                      ${escapeHtml(item.creatorRole || 'Verified Creator')}
+                    </span>
+                  </div>
+                </div>
+
+                <span title="Aktif di Discord (<30 hari)" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#25D366]/10 border border-[#25D366]/30 text-[10px] font-semibold text-[#25D366] shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#25D366]"></span>
+                  <span>Active</span>
+                </span>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="grid ${item.tipUrl ? 'grid-cols-[1fr_auto]' : 'grid-cols-1'} gap-2">
+                <a href="${escapeHtml(item.actionUrl || '#')}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl text-xs font-bold transition ${isPro ? 'bg-[#D8A85A] hover:bg-[#E5B96E] text-[#11100D] shadow-md' : 'bg-[#241E14] hover:bg-[#D8A85A] border border-[#D8A85A]/55 text-[#D8A85A] hover:text-[#11100D]'}">
+                  <span>${escapeHtml(item.actionText || (isPro ? 'Get Project' : '↓ Download Free'))}</span>
+                </a>
+
+                ${item.tipUrl ? `
+                  <a href="${escapeHtml(item.tipUrl)}" target="_blank" rel="noopener" title="Dukung Kreator" class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-[#1A1610] hover:bg-[#241E14] border border-[#3A3122] hover:border-[#D8A85A] text-xs font-semibold text-[#F5F2EB] transition">
+                    ${escapeHtml(item.tipText || '☕ Tip')}
+                  </a>
+                ` : ''}
+              </div>
+
+              ${isPro ? `
+                <p class="text-center text-[10px] text-[#8E877B]">
+                  100% langsung ke kreator (0% potongan komisi)
+                </p>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      attachModalTriggers();
+    }
+
+    // Modal Video TikTok
+    const tiktokModal = document.getElementById('tiktok-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const iframeContainer = document.getElementById('tiktok-iframe-container');
+
+    function attachModalTriggers() {
+      document.querySelectorAll('.tiktok-preview-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          modalTitle.textContent = btn.dataset.title;
+          iframeContainer.innerHTML = `<iframe src="https://www.tiktok.com/embed/v2/${btn.dataset.tiktokId}" class="w-full h-full border-0" allowfullscreen></iframe>`;
+          tiktokModal.classList.remove('hidden');
+          tiktokModal.classList.add('flex');
+        });
+      });
+    }
+
+    function closeTikTokModal() {
+      tiktokModal.classList.add('hidden');
+      tiktokModal.classList.remove('flex');
+      iframeContainer.innerHTML = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeTikTokModal();
+        toggleDrawer(false);
+      }
+    });
+
+    // Filter Tier Events
+    document.querySelectorAll('#tier-filters .tier-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tier-filters .tier-btn').forEach(b => {
+          b.className = 'tier-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#1C1812] border border-[#2C2519] text-[#B8B2A6] hover:border-[#D8A85A]/60 hover:text-[#F5F2EB] shrink-0 transition';
+        });
+        btn.className = 'tier-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#D8A85A] text-[#11100D] shrink-0 transition';
+        selectedTier = btn.dataset.tier;
+        renderCards();
+      });
+    });
+
+    // Muat data otomatis dari assets.json
+    async function initVault() {
+      try {
+        const res = await fetch('./assets.json?v=' + Date.now());
+        if (!res.ok) throw new Error('Gagal memuat assets.json');
+        const rawData = await res.json();
+        activeAssets = rawData.filter(item => isWithin30Days(item.lastActive));
+      } catch (err) {
+        activeAssets = FALLBACK_ASSETS.filter(item => isWithin30Days(item.lastActive));
+      }
+
+      buildCategoryFilters(activeAssets);
+      renderCards();
+    }
+
+    initVault();
+  </script>
+</body>
+</html>
