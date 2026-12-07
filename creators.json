@@ -1,0 +1,69 @@
+[
+  {
+    "id": "creator-001",
+    "displayName": "LYTHNESS",
+    "tiktokUsername": "@ness.senpai",
+    "tiktokUrl": "https://tiktok.com/@ness.senpai",
+    "serverRole": "Owner",
+    "specialty": "Anime",
+    "editingStrength": "Colour Grading (CC)",
+    "editingSoftware": "CapCut & Alight Motion",
+    "bio": "Founder & Owner of AMBANIMESQD. Specializing in atmospheric anime colour grading, tone curve calibration, and signature dark cinematic aesthetics.",
+    "tags": ["Colour Grading", "Cinema CC", "Dark Blue CC", "#ambanimesqd"],
+    "avatar": "",
+    "featuredVideos": [
+      {
+        "title": "Signature Colour Grading Showcase — @ness.senpai",
+        "tiktokUrl": "https://vt.tiktok.com/ZSswNQSLD/",
+        "views": "3.2M",
+        "thumbnail": ""
+      }
+    ],
+    "ccGallery": [
+      {
+        "label": "Original",
+        "title": "Original Frame (By Studio) — 4:3",
+        "image": "./original-by-studio.jpeg",
+        "caption": "Raw Unedited Studio Frame (Reference)"
+      },
+      {
+        "label": "Cinema CC",
+        "title": "Cinema Colour Grading — LYTHNESS (4:3)",
+        "image": "./cinema-cc-lythness.jpeg",
+        "caption": "Warm Cinematic Tone & Contrast Calibration by @ness.senpai"
+      },
+      {
+        "label": "Dark Blue CC",
+        "title": "Dark Blue Colour Grading — LYTHNESS (4:3)",
+        "image": "./dark-blue-cc-lythness.jpeg",
+        "caption": "Deep Moody Blue Atmosphere & Highlight Control by @ness.senpai"
+      }
+    ],
+    "otherWorks": [],
+    "lastActive": "2026-12-08"
+  },
+  {
+    "id": "creator-002",
+    "displayName": "Riza",
+    "tiktokUsername": "@riza.dryzxie",
+    "tiktokUrl": "https://tiktok.com/@riza.dryzxie",
+    "serverRole": "CEO / Co-Owner",
+    "specialty": "Anime",
+    "editingStrength": "Seamless Transitions",
+    "editingSoftware": "CapCut & Alight Motion",
+    "bio": "CEO & Co-Owner at AMBANIMESQD. Focused on seamless anime transitions, rhythmic pacing, and high-energy visual flow.",
+    "tags": ["Transitions", "Flow", "Anime", "#ambanimesqd"],
+    "avatar": "",
+    "featuredVideos": [
+      {
+        "title": "Featured Transition Edit — @riza.dryzxie",
+        "tiktokUrl": "https://vt.tiktok.com/ZSsTsWEdv/",
+        "views": "3.1K",
+        "thumbnail": ""
+      }
+    ],
+    "ccGallery": [],
+    "otherWorks": [],
+    "lastActive": "2026-12-08"
+  }
+]
