@@ -139,19 +139,6 @@
             <li><a href="./index.html#artikel" class="block py-1 hover:text-[#D8A85A] transition">Creator Editing Guides</a></li>
           </ul>
         </div>
-
-        <!-- Alat Bantu Tambah Kreator Tanpa Edit Kode -->
-        <div class="pt-3 border-t border-[#2C2519] space-y-2">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-[#8E877B]">Creator Management Tool</div>
-          <button
-            type="button"
-            onclick="toggleDrawer(false); openBuilderModal();"
-            class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#1C1812] hover:bg-[#241E14] border border-[#D8A85A]/50 text-[#D8A85A] text-xs font-bold transition"
-          >
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-            <span>+ Add Creator (JSON Builder)</span>
-          </button>
-        </div>
       </div>
 
       <div class="pt-4 border-t border-[#2C2519] text-[11px] text-[#7A7469]">
@@ -163,7 +150,7 @@
   <!-- MAIN CONTENT -->
   <main class="max-w-5xl mx-auto w-full px-3.5 sm:px-4 mt-6 sm:mt-8 space-y-6 pb-16">
 
-    <!-- HERO HEADER & PERSYARATAN SPOTLIGHT PROFESIONAL -->
+    <!-- HERO HEADER & PERSYARATAN SPOTLIGHT -->
     <section class="relative bg-gradient-to-br from-[#1C1812] via-[#15130F] to-[#100E0B] border border-[#3A3122] rounded-2xl p-5 sm:p-8 gold-glow overflow-hidden space-y-6">
       <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#D8A85A]/10 blur-3xl"></div>
       <div class="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#8E1C1C]/10 blur-3xl"></div>
@@ -195,7 +182,7 @@
         </div>
       </div>
 
-      <!-- PERSYARATAN SPOTLIGHT LENGKAP & BERKELAS -->
+      <!-- PERSYARATAN SPOTLIGHT -->
       <div class="relative pt-5 border-t border-[#2C2519] space-y-3.5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <h2 class="text-xs font-bold uppercase tracking-widest text-[#D8A85A]">
@@ -240,7 +227,7 @@
       </div>
     </section>
 
-    <!-- FILTER, NARASI KATEGORI PROFESIONAL & SEARCH BAR -->
+    <!-- FILTER, NARASI KATEGORI & SEARCH BAR -->
     <section class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#15130F] border border-[#2C2519] rounded-2xl p-3 sm:p-3.5">
         <!-- Filter Kategori Otomatis -->
@@ -258,7 +245,7 @@
         </div>
       </div>
 
-      <!-- Narasi Kategori Profesional -->
+      <!-- Narasi Kategori -->
       <div class="bg-[#13110D] border border-[#2C2519] rounded-xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="space-y-0.5 min-w-0">
           <div id="category-narrative-title" class="text-xs font-bold uppercase tracking-wider text-[#D8A85A]">
@@ -273,7 +260,7 @@
         </span>
       </div>
 
-      <!-- GRID PORTOFOLIO CREATOR (TANPA BANNER/SAMPUL) -->
+      <!-- GRID PORTOFOLIO CREATOR -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6" id="creator-grid"></div>
     </section>
 
@@ -344,92 +331,6 @@
     </div>
   </div>
 
-  <!-- MODAL GENERATOR TAMBAH KREATOR (TANPA EDIT KODE MANUAL) -->
-  <div id="builder-modal" onclick="closeBuilderModal()" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm p-3 sm:p-4 items-center justify-center overflow-y-auto">
-    <div onclick="event.stopPropagation()" class="w-full max-w-xl max-h-[92vh] overflow-y-auto bg-[#15130F] border border-[#D8A85A]/70 rounded-2xl p-4 sm:p-6 space-y-4 shadow-2xl my-auto">
-      <div class="flex items-center justify-between gap-2 border-b border-[#2C2519] pb-3">
-        <div>
-          <h3 class="font-serif-title text-sm sm:text-base font-bold text-[#D8A85A]">Add New Creator (JSON Generator)</h3>
-          <p class="text-[11px] text-[#9E988C]">Fill in the creator details below and download the updated <code class="text-[#D8A85A]">creators.json</code> file automatically.</p>
-        </div>
-        <button type="button" onclick="closeBuilderModal()" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#1C1812] border border-[#3A3122] hover:border-[#D8A85A] text-[#D8A85A] font-bold shrink-0">✕</button>
-      </div>
-
-      <form id="creator-builder-form" class="space-y-3 text-xs">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] font-semibold text-[#A8A296] mb-1">Display Name *</label>
-            <input type="text" id="b-name" required placeholder="e.g. Kael" class="w-full px-3 py-2 rounded-xl bg-[#110F0B] border border-[#2C2519] focus:border-[#D8A85A] focus:outline-none text-[#F5F2EB]" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-[#A8A296] mb-1">TikTok Username *</label>
-            <input type="text" id="b-user" required placeholder="e.g. @kael.edits" class="w-full px-3 py-2 rounded-xl bg-[#110F0B] border border-[#2C2519] focus:border-[#D8A85A] focus:outline-none text-[#F5F2EB]" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-[11px] font-semibold text-[#A8A296] mb-1">Discord Role</label>
-            <input type="text" id="b-role" value="Kreator Senior" class="w-full px-3 py-2 rounded-xl bg-[#110F0B] border border-[#2C2519] focus:border-[#D8A85A] focus:outline-none text-[#F5F2EB]" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-[#A8A296] mb-1">Category</label>
-            <select id="b-spec" class="w-full px-3 py-2 rounded-xl bg-[#110F0B] border border-[#2C2519] focus:border-[#D8A85A] focus:outline-none text-[#F5F2EB]">
-              <option value="Anime">Anime</option>
-              <option value="Gaming">Gaming</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-[#A8A296] mb-1">Editing Strength</label>
-            <input type="text" id="b-strength" placeholder="e.g. Velocity & Flow" required class="w-full px-3 py-2 rounded-xl bg-[#110F0B] border border-[#2C2519] focus:border-[#D8A85A] focus:outline-none text-[#F5F2EB]" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] font-semibold text-[#A8A296] mb-1">Editing Software</label>
-            <input type="text" id="b-software" value="CapCut & Alight Motion" class="w-full px-3 py-2 rounded-xl bg-[#110F0B] border border-[#2C2519] focus:border-[#D8A85A] focus:outline-none text-[#F5F2EB]" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-[#A8A296] mb-1">Featured Video Views</label>
-            <input type="text" id="b-views" placeholder="e.g. 45.2K" class="w-full px-3 py-2 rounded-xl bg-[#110F0B] border border-[#2C2519] focus:border-[#D8A85A] focus:outline-none text-[#F5F2EB]" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-semibold text-[#A8A296] mb-1">Full TikTok Video URL (from browser address bar) *</label>
-          <input type="url" id="b-videourl" required placeholder="https://www.tiktok.com/@username/video/758..." class="w-full px-3 py-2 rounded-xl bg-[#110F0B] border border-[#2C2519] focus:border-[#D8A85A] focus:outline-none text-[#F5F2EB]" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] font-semibold text-[#A8A296] mb-1">Featured Edit Title</label>
-            <input type="text" id="b-videotitle" value="Featured Community Edit" class="w-full px-3 py-2 rounded-xl bg-[#110F0B] border border-[#2C2519] focus:border-[#D8A85A] focus:outline-none text-[#F5F2EB]" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-[#A8A296] mb-1">Tags (comma separated)</label>
-            <input type="text" id="b-tags" value="Anime, AMV, #ambanimesqd" class="w-full px-3 py-2 rounded-xl bg-[#110F0B] border border-[#2C2519] focus:border-[#D8A85A] focus:outline-none text-[#F5F2EB]" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-semibold text-[#A8A296] mb-1">Short Creator Bio</label>
-          <textarea id="b-bio" rows="2" placeholder="Active AMBANIMESQD creator specializing in..." class="w-full px-3 py-2 rounded-xl bg-[#110F0B] border border-[#2C2519] focus:border-[#D8A85A] focus:outline-none text-[#F5F2EB]"></textarea>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-          <button type="submit" class="py-2.5 px-4 rounded-xl bg-[#D8A85A] hover:bg-[#E5B96E] text-[#11100D] font-bold transition">
-            Download Updated creators.json
-          </button>
-          <button type="button" onclick="copyGeneratedJson()" class="py-2.5 px-4 rounded-xl bg-[#1C1812] hover:bg-[#241E14] border border-[#3A3122] hover:border-[#D8A85A] text-[#F5F2EB] font-semibold transition">
-            Copy JSON to Clipboard
-          </button>
-        </div>
-        <p id="builder-status" class="text-[11px] text-[#25D366] hidden"></p>
-      </form>
-    </div>
-  </div>
-
   <script>
     // Drawer Navigasi
     function toggleDrawer(open) {
@@ -437,7 +338,7 @@
       drawer.classList.toggle('hidden', !open);
     }
 
-    // Narasi Kategori Profesional (Tanpa Penyebutan Kepemimpinan)
+    // Narasi Kategori
     const CATEGORY_NARRATIVES = {
       all: {
         title: "All Featured Creators",
@@ -694,7 +595,7 @@
           </span>
         `).join('');
 
-        // Galeri Foto Colour Grading (Tanpa Label Rasio)
+        // Galeri Foto Colour Grading
         const ccGallery = Array.isArray(creator.ccGallery) ? creator.ccGallery.filter(g => g && g.image) : [];
         const ccHtml = ccGallery.length > 0 ? `
           <div class="rounded-xl bg-[#110F0B] border border-[#2C2519] p-3 space-y-2.5">
@@ -750,12 +651,11 @@
 
         return `
           <article class="relative group flex flex-col justify-between rounded-2xl bg-gradient-to-b from-[#181510] to-[#12100C] border ${isStaff ? 'border-[#D8A85A]/50 hover:border-[#D8A85A]' : 'border-[#2C2519] hover:border-[#D8A85A]/70'} overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:shadow-2xl">
-            <!-- Aksen Garis Emas Tipis di Bagian Atas Kartu -->
             <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-[#D8A85A]/70 to-transparent"></div>
 
             <div class="p-4 sm:p-5 space-y-4 min-w-0 flex-1 flex flex-col justify-between">
               <div class="space-y-4 min-w-0">
-                <!-- HEADER PROFIL KREATOR (BERSIH TANPA BANNER) -->
+                <!-- HEADER PROFIL KREATOR -->
                 <div class="flex items-center gap-3.5 pb-3.5 border-b border-[#2C2519]">
                   <a href="${escapeHtml(creator.tiktokUrl || '#')}" target="_blank" rel="noopener" class="shrink-0 relative">
                     <img
@@ -1006,91 +906,10 @@
       ccModalImg.src = '';
     }
 
-    // Builder Modal untuk Menambah Kreator Tanpa Edit Kode Manual
-    const builderModal = document.getElementById('builder-modal');
-    function openBuilderModal() {
-      builderModal.classList.remove('hidden');
-      builderModal.classList.add('flex');
-    }
-    function closeBuilderModal() {
-      builderModal.classList.add('hidden');
-      builderModal.classList.remove('flex');
-    }
-
-    function buildUpdatedCreatorsArray() {
-      const displayName = document.getElementById('b-name').value.trim();
-      let username = document.getElementById('b-user').value.trim();
-      if (username && !username.startsWith('@')) username = '@' + username;
-      const cleanUser = cleanHandle(username);
-      const videoUrl = document.getElementById('b-videourl').value.trim();
-      const videoId = extractTikTokId(videoUrl) || '';
-      const views = document.getElementById('b-views').value.trim();
-      const videoTitle = document.getElementById('b-videotitle').value.trim() || 'Featured Community Edit';
-      const tagsRaw = document.getElementById('b-tags').value.split(',').map(t => t.trim()).filter(Boolean);
-      const todayIso = new Date().toISOString().split('T')[0];
-
-      const newEntry = {
-        id: `creator-${String(activeCreators.length + 1).padStart(3, '0')}`,
-        displayName: displayName,
-        tiktokUsername: username,
-        tiktokUrl: `https://tiktok.com/@${cleanUser}`,
-        serverRole: document.getElementById('b-role').value.trim() || 'Kreator Senior',
-        specialty: document.getElementById('b-spec').value,
-        editingStrength: document.getElementById('b-strength').value.trim(),
-        editingSoftware: document.getElementById('b-software').value.trim() || 'CapCut & Alight Motion',
-        bio: document.getElementById('b-bio').value.trim() || `Active AMBANIMESQD creator specializing in ${document.getElementById('b-spec').value} edits.`,
-        tags: tagsRaw.length ? tagsRaw : ['Anime', '#ambanimesqd'],
-        avatar: '',
-        featuredVideos: [
-          {
-            title: videoTitle,
-            tiktokUrl: videoUrl,
-            videoId: videoId,
-            views: views
-          }
-        ],
-        ccGallery: [],
-        otherWorks: [],
-        lastActive: todayIso
-      };
-
-      return [...activeCreators, newEntry];
-    }
-
-    document.getElementById('creator-builder-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const updatedList = buildUpdatedCreatorsArray();
-      const jsonStr = JSON.stringify(updatedList, null, 2);
-      const blob = new Blob([jsonStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'creators.json';
-      a.click();
-      URL.revokeObjectURL(url);
-
-      const statusEl = document.getElementById('builder-status');
-      statusEl.textContent = '✓ creators.json downloaded! Replace the old creators.json in your folder and git push.';
-      statusEl.classList.remove('hidden');
-    });
-
-    async function copyGeneratedJson() {
-      const form = document.getElementById('creator-builder-form');
-      if (!form.reportValidity()) return;
-      const updatedList = buildUpdatedCreatorsArray();
-      const jsonStr = JSON.stringify(updatedList, null, 2);
-      await navigator.clipboard.writeText(jsonStr);
-
-      const statusEl = document.getElementById('builder-status');
-      statusEl.textContent = '✓ Complete creators.json copied to clipboard! Paste & replace your creators.json file.';
-      statusEl.classList.remove('hidden');
-    }
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeTikTokModal();
         closeCcModal();
-        closeBuilderModal();
         toggleDrawer(false);
       }
     });
