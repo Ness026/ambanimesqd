@@ -22,19 +22,19 @@
     "ccGallery": [
       {
         "label": "Original",
-        "title": "Original Frame (By Studio) — 4:3",
+        "title": "Original Frame (By Studio)",
         "image": "./original-by-studio.jpeg",
         "caption": "Raw Unedited Studio Frame (Reference)"
       },
       {
         "label": "Cinema CC",
-        "title": "Cinema Colour Grading — LYTHNESS (4:3)",
+        "title": "Cinema Colour Grading — LYTHNESS",
         "image": "./cinema-cc-lythness.jpeg",
         "caption": "Warm Cinematic Tone & Contrast Calibration by @ness.senpai"
       },
       {
         "label": "Dark Blue CC",
-        "title": "Dark Blue Colour Grading — LYTHNESS (4:3)",
+        "title": "Dark Blue Colour Grading — LYTHNESS",
         "image": "./dark-blue-cc-lythness.jpeg",
         "caption": "Deep Moody Blue Atmosphere & Highlight Control by @ness.senpai"
       }
