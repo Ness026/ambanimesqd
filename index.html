@@ -1196,7 +1196,7 @@
     </div>
   </div>
 
-  <!-- SCRIPT INTERAKTIF (DRAWER, LIGHTBOX, TESTIMONI, TIKTOK SYNC) -->
+  <!-- SCRIPT INTERAKTIF (DRAWER, LIGHTBOX, TESTIMONI SUPABASE, TIKTOK SYNC) -->
   <script>
     // 1. Drawer Menu
     function toggleDrawer(open) {
@@ -1220,7 +1220,10 @@
       document.getElementById('lightbox-modal').classList.add('hidden');
     }
 
-    // 3. Testimoni Member (Bawaan + Tersimpan di Browser)
+    // 3. Testimoni Member (Terhubung ke Supabase Data Member Discord Ambanimesqd)
+    const SUPABASE_URL = 'https://ykivudnziwojhzvljnop.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_tI373MzuF7nkW5vDjIvClw_5N7SlPn-';
+
     const defaultTestimonials = [
       {
         name: 'Kairo Edits',
@@ -1245,19 +1248,21 @@
       }
     ];
 
-    function getTestimonials() {
-      try {
-        const saved = JSON.parse(localStorage.getItem('ambanimesqd_testimonials') || '[]');
-        return [...saved, ...defaultTestimonials];
-      } catch (e) {
-        return defaultTestimonials;
-      }
-    }
-
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, (m) => ({
+      return String(str || '').replace(/[&<>"']/g, (m) => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
+    }
+
+    function formatIndoDate(isoString) {
+      if (!isoString) return '';
+      const dateObj = new Date(isoString);
+      if (isNaN(dateObj.getTime())) return isoString;
+      return dateObj.toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
     }
 
     function renderStars(count) {
@@ -1269,11 +1274,13 @@
       return stars;
     }
 
-    function renderTestimonials() {
+    function renderTestimonialCards(items) {
       const container = document.getElementById('testimoni-list');
-      const items = getTestimonials();
       container.innerHTML = items.map(item => {
-        const handleText = item.handle.startsWith('@') ? item.handle : '@' + item.handle;
+        const rawHandle = String(item.handle || '').trim();
+        const handleText = rawHandle.startsWith('@') ? rawHandle : '@' + rawHandle;
+        const displayDate = item.created_at ? formatIndoDate(item.created_at) : (item.date || '');
+
         return `
           <article class="bg-[#12100C] border border-[#2C2519] hover:border-[#D8A85A]/50 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3 transition">
             <div class="space-y-3">
@@ -1298,11 +1305,31 @@
 
             <div class="pt-2 border-t border-[#221D15] flex items-center gap-1.5 text-[11px] text-[#8E877B]">
               <svg class="w-3.5 h-3.5 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              <span>${escapeHtml(item.date)}</span>
+              <span>${escapeHtml(displayDate)}</span>
             </div>
           </article>
         `;
       }).join('');
+    }
+
+    async function loadTestimonials() {
+      const container = document.getElementById('testimoni-list');
+      container.innerHTML = `<div class="col-span-full text-center text-xs text-[#9E988C] py-6">Memuat testimoni member...</div>`;
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/testimonials?select=*&order=created_at.desc`, {
+          headers: {
+            'apikey': SUPABASE_PUBLISHABLE_KEY
+          }
+        });
+
+        if (!res.ok) throw new Error('Gagal mengambil data testimoni');
+        const dbItems = await res.json();
+        renderTestimonialCards([...dbItems, ...defaultTestimonials]);
+      } catch (err) {
+        console.error(err);
+        renderTestimonialCards(defaultTestimonials);
+      }
     }
 
     function openTestimoniModal() {
@@ -1313,8 +1340,12 @@
       document.getElementById('testimoni-modal').classList.add('hidden');
     }
 
-    document.getElementById('testimoni-form').addEventListener('submit', function(e) {
+    document.getElementById('testimoni-form').addEventListener('submit', async function(e) {
       e.preventDefault();
+
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalBtnHtml = submitBtn.innerHTML;
+
       const name = document.getElementById('testi-name').value.trim();
       const handle = document.getElementById('testi-handle').value.trim();
       const rating = parseInt(document.getElementById('testi-rating').value, 10) || 5;
@@ -1322,21 +1353,35 @@
 
       if (!name || !handle || !message) return;
 
-      const now = new Date();
-      const dateStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>Mengirim...</span>`;
 
       try {
-        const saved = JSON.parse(localStorage.getItem('ambanimesqd_testimonials') || '[]');
-        saved.unshift({ name, handle, rating, message, date: dateStr });
-        localStorage.setItem('ambanimesqd_testimonials', JSON.stringify(saved));
-      } catch (err) {}
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/testimonials`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({ name, handle, rating, message })
+        });
 
-      this.reset();
-      closeTestimoniModal();
-      renderTestimonials();
+        if (!res.ok) throw new Error('Gagal menyimpan testimoni');
+
+        this.reset();
+        closeTestimoniModal();
+        await loadTestimonials();
+      } catch (err) {
+        alert('Maaf, testimoni gagal terkirim. Pastikan tabel database sudah dibuat dan koneksi stabil.');
+        console.error(err);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
     });
 
-    renderTestimonials();
+    loadTestimonials();
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
