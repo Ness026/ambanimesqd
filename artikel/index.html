@@ -6,9 +6,10 @@
   <meta name="theme-color" content="#0E0D0A" />
 
   <!-- SEO UTAMA HUB ARTIKEL -->
-  <title>Panduan Editing Anime, Colour Grading &amp; Render 60FPS — AMBANIMESQD</title>
-  <meta name="description" content="Pusat dokumentasi teknis dan tutorial editing video anime AMBANIMESQD. Pelajari cara colour grading Dark Gold, setting render 60FPS tidak pecah, hingga kolaborasi MEP." />
-  <meta name="keywords" content="tutorial editing anime, panduan colour grading anime, setting render 60fps tiktok, belajar alight motion anime, komunitas editor anime indonesia, ambanimesqd" />
+  <title>Panduan Editing Anime, Slow Motion 60FPS &amp; Colour Grading — AMBANIMESQD</title>
+  <meta name="description" content="Pusat dokumentasi teknis dan tutorial editing video anime AMBANIMESQD. Pelajari cara slow motion smooth 60FPS (Flowframes RIFE), colour grading Dark Gold, dan setting render HD TikTok." />
+  <meta name="keywords" content="tutorial editing anime, cara slow motion anime 60fps, panduan colour grading anime, setting render 60fps tiktok, flowframes rife anime, belajar alight motion anime, komunitas editor anime indonesia, ambanimesqd" />
+  <meta name="author" content="AMBANIMESQD Official" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ambanimesqd.dpdns.org/artikel/" />
   <link rel="icon" type="image/jpeg" href="../logo.jpeg" />
@@ -20,16 +21,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ambanimesqd.dpdns.org/artikel/" />
   <meta property="og:title" content="Panduan Editing Anime &amp; Knowledge Base — AMBANIMESQD" />
-  <meta property="og:description" content="Kumpulan tutorial teknis colour grading, konfigurasi render 60FPS, dan standar produksi kreator AMBANIMESQD." />
+  <meta property="og:description" content="Kumpulan tutorial teknis slow motion 60FPS, colour grading sinematik, konfigurasi render HD, dan standar produksi kreator AMBANIMESQD." />
   <meta property="og:image" content="https://ambanimesqd.dpdns.org/logo.jpeg" />
 
   <!-- TWITTER CARDS -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Panduan Editing Anime &amp; Knowledge Base — AMBANIMESQD" />
-  <meta name="twitter:description" content="Kumpulan tutorial teknis colour grading, konfigurasi render 60FPS, dan standar produksi kreator AMBANIMESQD." />
+  <meta name="twitter:description" content="Kumpulan tutorial teknis slow motion 60FPS, colour grading sinematik, dan konfigurasi render HD kreator AMBANIMESQD." />
   <meta name="twitter:image" content="https://ambanimesqd.dpdns.org/logo.jpeg" />
 
-  <!-- SCHEMA MARKUP JSON-LD -->
+  <!-- SCHEMA MARKUP JSON-LD (COLLECTIONPAGE, ITEMLIST & BREADCRUMB) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,10 +40,33 @@
         "@id": "https://ambanimesqd.dpdns.org/artikel/#collection",
         "url": "https://ambanimesqd.dpdns.org/artikel/",
         "name": "Panduan Editing Anime & Knowledge Base — AMBANIMESQD",
-        "description": "Pusat dokumentasi teknis colour grading anime, pengaturan export 60FPS, dan workflow produksi video edit komunitas AMBANIMESQD.",
+        "description": "Pusat dokumentasi teknis slow motion anime 60FPS, colour grading anime, pengaturan export 60FPS, dan workflow produksi video edit komunitas AMBANIMESQD.",
         "inLanguage": "id-ID",
         "isPartOf": {
           "@id": "https://ambanimesqd.dpdns.org/#website"
+        },
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "url": "https://ambanimesqd.dpdns.org/artikel/cara-slow-motion-anime-smooth-60fps.html",
+              "name": "Cara Membuat Slow Motion Anime Smooth 60FPS Tanpa Patah-Patah (PC & HP)"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "url": "https://ambanimesqd.dpdns.org/artikel/cara-colour-grading-anime.html",
+              "name": "Panduan Pengaturan Colour Grading Anime agar Tajam & Sinematik di TikTok"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "url": "https://ambanimesqd.dpdns.org/artikel/setting-render-60fps-tidak-pecah.html",
+              "name": "Konfigurasi Export Video Edit Anime 60FPS agar Tetap Jernih Tanpa Kompresi"
+            }
+          ]
         }
       },
       {
@@ -73,134 +97,438 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       background-color: #0E0D0A;
       color: #F5F2EB;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
+
     .font-serif-title {
       font-family: 'Cinzel', serif;
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 44px -14px rgba(216, 168, 90, 0.22);
+    }
+
+    /* Prinsip IMK / HCI: Indikator fokus keyboard kontras tinggi */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #D8A85A;
+      outline-offset: 2px;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-[#D8A85A] selection:text-[#0E0D0A]">
 
-  <!-- NAVBAR -->
-  <header class="sticky top-0 z-40 bg-[#0E0D0A]/92 backdrop-blur-md border-b border-[#2C2519] px-4 py-3">
-    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
-      <a href="../index.html" class="flex items-center gap-2.5 min-w-0">
-        <img src="../logo.jpeg" width="34" height="34" alt="Logo AMBANIMESQD" class="w-8 h-8 rounded-lg border border-[#D8A85A]/75 object-cover bg-[#E6D3B8] shrink-0" />
-        <span class="font-serif-title text-sm sm:text-base font-extrabold tracking-widest text-[#D8A85A] truncate">AMBANIMESQD</span>
+  <!-- NAVBAR RESPONSIF (HCI: Fitts's Law Touch Target & Anti-Potong Mobile) -->
+  <header class="sticky top-0 z-40 bg-[#0E0D0A]/95 backdrop-blur-md border-b border-[#2C2519] px-3 sm:px-5 py-2.5 sm:py-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <!-- Identitas Brand -->
+      <a href="../index.html" class="flex items-center gap-1.5 sm:gap-2.5 min-w-0 group py-1">
+        <img
+          src="../logo.jpeg"
+          width="36"
+          height="36"
+          alt="Logo AMBANIMESQD"
+          class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg border border-[#D8A85A]/75 object-cover bg-[#E6D3B8] shrink-0"
+        />
+        <span class="font-serif-title text-[11px] sm:text-base md:text-lg font-extrabold tracking-normal sm:tracking-widest text-[#D8A85A] group-hover:text-[#e5b96e] transition whitespace-nowrap">
+          AMBANIMESQD
+        </span>
       </a>
 
-      <nav aria-label="Navigasi Utama" class="flex items-center gap-2">
-        <a href="../vault.html" class="inline-flex items-center min-h-[36px] px-3 py-1.5 rounded-full bg-[#1A1813] border border-[#3A3122] hover:border-[#D8A85A] text-xs font-semibold text-[#D8A85A] transition">
-          CREATORS
+      <!-- Aksi Navigasi Utama -->
+      <nav aria-label="Navigasi Utama" class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <a
+          href="../vault.html"
+          class="inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[40px] px-2 sm:px-3.5 py-1.5 rounded-full bg-[#1A1813] border border-[#3A3122] hover:border-[#D8A85A] active:scale-[0.98] text-[10px] sm:text-xs font-semibold text-[#D8A85A] whitespace-nowrap shrink-0 transition"
+        >
+          <svg class="w-3.5 h-3.5 hidden sm:block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <span>CREATORS</span>
         </a>
-        <a href="https://discord.gg/TYUWxbkYMs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[36px] px-3.5 py-1.5 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs font-bold transition">
-          Join Discord
+
+        <a
+          href="https://discord.gg/TYUWxbkYMs"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-4 py-1.5 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] active:scale-[0.98] text-[#11100D] text-[10px] sm:text-xs font-bold whitespace-nowrap shrink-0 shadow-md transition"
+        >
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          <span>Join Discord</span>
         </a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto w-full px-4 pt-6 pb-16 space-y-8">
+  <main class="max-w-5xl mx-auto w-full px-4 pt-5 sm:pt-7 pb-16 space-y-8 sm:space-y-10">
 
-    <!-- BREADCRUMB -->
-    <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-[#9E988C]">
-      <a href="../index.html" class="hover:text-[#D8A85A] transition">Beranda</a>
-      <span>/</span>
-      <span class="text-[#D8A85A] font-medium">Panduan Editing</span>
+    <!-- BREADCRUMB VISUAL -->
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-[#9E988C]">
+      <a href="../index.html" class="inline-flex items-center gap-1.5 py-1 hover:text-[#D8A85A] transition">
+        <svg class="w-3.5 h-3.5 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Beranda</span>
+      </a>
+      <svg class="w-3.5 h-3.5 text-[#5E584E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+      <span class="text-[#D8A85A] font-semibold">Panduan Editing</span>
     </nav>
 
-    <!-- HERO SECTION -->
-    <section class="bg-gradient-to-br from-[#1C1812] via-[#15130F] to-[#100E0B] border border-[#3A3122] rounded-2xl p-6 sm:p-8 space-y-3">
-      <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-[#D8A85A]">
-        AMBANIMESQD KNOWLEDGE BASE
-      </span>
-      <h1 class="font-serif-title text-2xl sm:text-3xl font-extrabold text-[#F5F2EB]">
-        Panduan Teknis Editing Anime &amp; Produksi Kreator
-      </h1>
-      <p class="text-xs sm:text-sm text-[#B8B2A6] leading-relaxed max-w-2xl">
-        Dokumentasi standar produksi yang disusun oleh tim kurator AMBANIMESQD untuk membantu editor meningkatkan ketajaman warna, kelancaran frame rate, dan kualitas publikasi di TikTok.
-      </p>
+    <!-- HERO SECTION KNOWLEDGE BASE -->
+    <section class="relative bg-gradient-to-br from-[#1C1812] via-[#15130F] to-[#100E0B] border border-[#3A3122] rounded-2xl p-5 sm:p-8 space-y-5 gold-glow overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#D8A85A]/10 blur-3xl"></div>
+
+      <div class="relative space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#241E14] border border-[#3A3122] text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#D8A85A]">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          <span>AMBANIMESQD KNOWLEDGE BASE</span>
+        </div>
+
+        <h1 class="font-serif-title text-xl sm:text-3xl font-extrabold text-[#F5F2EB] leading-snug">
+          Panduan Teknis Editing Anime &amp; Produksi Kreator
+        </h1>
+
+        <p class="text-xs sm:text-sm text-[#B8B2A6] leading-relaxed max-w-2xl">
+          Dokumentasi standar produksi yang disusun oleh tim kurator AMBANIMESQD untuk membantu editor meningkatkan ketajaman warna, kelancaran <em class="text-[#F5F2EB]">frame rate</em> 60FPS, dan kualitas publikasi di TikTok.
+        </p>
+      </div>
+
+      <!-- 3 Indikator Topik Visual (Informatif & Scannable) -->
+      <div class="relative grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+        <div class="flex items-center gap-2.5 bg-[#12100C]/90 border border-[#2C2519] rounded-xl px-3.5 py-2.5">
+          <div class="w-8 h-8 rounded-lg bg-[#241E14] border border-[#3A3122] flex items-center justify-center text-[#D8A85A] shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-[#F5F2EB]">Frame Interpolation</div>
+            <div class="text-[11px] text-[#9E988C] truncate">Flowframes RIFE &amp; Optical Flow</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 bg-[#12100C]/90 border border-[#2C2519] rounded-xl px-3.5 py-2.5">
+          <div class="w-8 h-8 rounded-lg bg-[#241E14] border border-[#3A3122] flex items-center justify-center text-[#D8A85A] shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-[#F5F2EB]">Colour Grading</div>
+            <div class="text-[11px] text-[#9E988C] truncate">Tone Curve &amp; Dark Gold CC</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 bg-[#12100C]/90 border border-[#2C2519] rounded-xl px-3.5 py-2.5">
+          <div class="w-8 h-8 rounded-lg bg-[#241E14] border border-[#3A3122] flex items-center justify-center text-[#D8A85A] shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-[#F5F2EB]">Export &amp; Bitrate</div>
+            <div class="text-[11px] text-[#9E988C] truncate">Render 1080p 60FPS Anti-Kompresi</div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- DAFTAR ARTIKEL AKTIF -->
-    <section class="space-y-4">
-      <h2 class="font-serif-title text-lg sm:text-xl font-bold text-[#F5F2EB]">
-        Panduan Terpublikasi
-      </h2>
+    <!-- DAFTAR ARTIKEL TERPUBLIKASI + FILTER KATEGORI (HCI: Recognition & Control) -->
+    <section aria-labelledby="heading-panduan" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <h2 id="heading-panduan" class="font-serif-title text-lg sm:text-xl font-bold text-[#F5F2EB]">
+            Panduan Terpublikasi
+          </h2>
+        </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <a href="./cara-colour-grading-anime.html" class="group bg-[#161410] border border-[#3A3122] hover:border-[#D8A85A] rounded-2xl p-6 flex flex-col justify-between space-y-4 transition">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#D8A85A]">
-              <span>COLOUR GRADING</span>
-              <span>09 DES 2026</span>
+        <!-- Filter Kategori Interaktif -->
+        <div role="group" aria-label="Filter Kategori Panduan" class="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            data-filter="all"
+            aria-pressed="true"
+            onclick="filterGuides('all', this)"
+            class="filter-btn inline-flex items-center justify-center min-h-[36px] px-3 py-1.5 rounded-lg bg-[#D8A85A] text-[#11100D] text-xs font-bold cursor-pointer transition"
+          >
+            Semua (3)
+          </button>
+          <button
+            type="button"
+            data-filter="fps"
+            aria-pressed="false"
+            onclick="filterGuides('fps', this)"
+            class="filter-btn inline-flex items-center justify-center min-h-[36px] px-3 py-1.5 rounded-lg bg-[#161410] border border-[#3A3122] hover:border-[#D8A85A] text-[#B8B2A6] hover:text-[#F5F2EB] text-xs font-semibold cursor-pointer transition"
+          >
+            60FPS &amp; Render
+          </button>
+          <button
+            type="button"
+            data-filter="cc"
+            aria-pressed="false"
+            onclick="filterGuides('cc', this)"
+            class="filter-btn inline-flex items-center justify-center min-h-[36px] px-3 py-1.5 rounded-lg bg-[#161410] border border-[#3A3122] hover:border-[#D8A85A] text-[#B8B2A6] hover:text-[#F5F2EB] text-xs font-semibold cursor-pointer transition"
+          >
+            Colour Grading
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid 3 Artikel -->
+      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+
+        <!-- ARTIKEL 1 (BARU): SLOW MOTION ANIME SMOOTH 60FPS -->
+        <a
+          href="./cara-slow-motion-anime-smooth-60fps.html"
+          data-category="fps"
+          class="guide-card group relative bg-[#161410] border border-[#3A3122] hover:border-[#D8A85A] hover:-translate-y-0.5 active:scale-[0.99] rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5 cursor-pointer transition"
+        >
+          <div class="space-y-3">
+            <!-- Header Kartu: Ikon + Kategori + Tanggal -->
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#241E14] border border-[#3A3122] text-[10px] font-bold uppercase tracking-wider text-[#D8A85A]">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+                <span>60FPS &amp; SLOWMO</span>
+              </span>
+
+              <span class="inline-flex items-center gap-1 text-[11px] font-medium text-[#9E988C] shrink-0">
+                <svg class="w-3.5 h-3.5 text-[#D8A85A]/80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span>10 DES 2026</span>
+              </span>
             </div>
-            <h3 class="font-bold text-base sm:text-lg text-[#F5F2EB] group-hover:text-[#D8A85A] transition">
+
+            <h3 class="font-bold text-base sm:text-[17px] text-[#F5F2EB] group-hover:text-[#D8A85A] leading-snug transition">
+              Cara Membuat Slow Motion Anime Smooth 60FPS Tanpa Patah-Patah (PC &amp; HP)
+            </h3>
+
+            <p class="text-xs sm:text-[13px] text-[#B8B2A6] leading-relaxed">
+              Pengaturan Flowframes RIFE 4.6 (Frame De-duplication &amp; Scene Detection) di PC serta teknik Optical Flow dan kurva velocity Alight Motion agar gerakan klip mulus tanpa artifact.
+            </p>
+          </div>
+
+          <div class="pt-3.5 border-t border-[#2C2519] flex items-center justify-between text-xs font-bold text-[#D8A85A]">
+            <span>Baca Tutorial Slow-Mo 60FPS</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- ARTIKEL 2: COLOUR GRADING ANIME -->
+        <a
+          href="./cara-colour-grading-anime.html"
+          data-category="cc"
+          class="guide-card group relative bg-[#161410] border border-[#3A3122] hover:border-[#D8A85A] hover:-translate-y-0.5 active:scale-[0.99] rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5 cursor-pointer transition"
+        >
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#241E14] border border-[#3A3122] text-[10px] font-bold uppercase tracking-wider text-[#D8A85A]">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" y1="21" x2="4" y2="14"/>
+                  <line x1="4" y1="10" x2="4" y2="3"/>
+                  <line x1="12" y1="21" x2="12" y2="12"/>
+                  <line x1="12" y1="8" x2="12" y2="3"/>
+                  <line x1="20" y1="21" x2="20" y2="16"/>
+                  <line x1="20" y1="12" x2="20" y2="3"/>
+                  <line x1="1" y1="14" x2="7" y2="14"/>
+                  <line x1="9" y1="8" x2="15" y2="8"/>
+                  <line x1="17" y1="16" x2="23" y2="16"/>
+                </svg>
+                <span>COLOUR GRADING</span>
+              </span>
+
+              <span class="inline-flex items-center gap-1 text-[11px] font-medium text-[#9E988C] shrink-0">
+                <svg class="w-3.5 h-3.5 text-[#D8A85A]/80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span>09 DES 2026</span>
+              </span>
+            </div>
+
+            <h3 class="font-bold text-base sm:text-[17px] text-[#F5F2EB] group-hover:text-[#D8A85A] leading-snug transition">
               Panduan Pengaturan Colour Grading Anime agar Tajam &amp; Sinematik di TikTok
             </h3>
-            <p class="text-xs sm:text-sm text-[#B8B2A6] leading-relaxed">
+
+            <p class="text-xs sm:text-[13px] text-[#B8B2A6] leading-relaxed">
               Formulasi Tone Curve (S-Curve &amp; lifted blacks), keseimbangan suhu warna Dark Gold, serta pengaturan Sharpen agar line-art tetap bersih.
             </p>
           </div>
-          <div class="pt-3 border-t border-[#2C2519] text-xs font-bold text-[#D8A85A]">
-            Baca Panduan Colour Grading →
+
+          <div class="pt-3.5 border-t border-[#2C2519] flex items-center justify-between text-xs font-bold text-[#D8A85A]">
+            <span>Baca Panduan Colour Grading</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
           </div>
         </a>
 
-        <a href="./setting-render-60fps-tidak-pecah.html" class="group bg-[#161410] border border-[#3A3122] hover:border-[#D8A85A] rounded-2xl p-6 flex flex-col justify-between space-y-4 transition">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#D8A85A]">
-              <span>TUTORIAL RENDER</span>
-              <span>09 DES 2026</span>
+        <!-- ARTIKEL 3: SETTING RENDER 60FPS -->
+        <a
+          href="./setting-render-60fps-tidak-pecah.html"
+          data-category="fps"
+          class="guide-card group relative bg-[#161410] border border-[#3A3122] hover:border-[#D8A85A] hover:-translate-y-0.5 active:scale-[0.99] rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5 cursor-pointer transition"
+        >
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#241E14] border border-[#3A3122] text-[10px] font-bold uppercase tracking-wider text-[#D8A85A]">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span>TUTORIAL RENDER</span>
+              </span>
+
+              <span class="inline-flex items-center gap-1 text-[11px] font-medium text-[#9E988C] shrink-0">
+                <svg class="w-3.5 h-3.5 text-[#D8A85A]/80 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span>09 DES 2026</span>
+              </span>
             </div>
-            <h3 class="font-bold text-base sm:text-lg text-[#F5F2EB] group-hover:text-[#D8A85A] transition">
+
+            <h3 class="font-bold text-base sm:text-[17px] text-[#F5F2EB] group-hover:text-[#D8A85A] leading-snug transition">
               Konfigurasi Export Video Edit Anime 60FPS agar Tetap Jernih Tanpa Kompresi
             </h3>
-            <p class="text-xs sm:text-sm text-[#B8B2A6] leading-relaxed">
+
+            <p class="text-xs sm:text-[13px] text-[#B8B2A6] leading-relaxed">
               Standar resolusi 1080×1920 60FPS, pengaturan bitrate optimal pada Alight Motion, CapCut, &amp; After Effects, serta alur unggah HD.
             </p>
           </div>
-          <div class="pt-3 border-t border-[#2C2519] text-xs font-bold text-[#D8A85A]">
-            Baca Tutorial Export 60FPS →
+
+          <div class="pt-3.5 border-t border-[#2C2519] flex items-center justify-between text-xs font-bold text-[#D8A85A]">
+            <span>Baca Tutorial Export 60FPS</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
           </div>
         </a>
+
       </div>
     </section>
 
     <!-- KONVERSI KE SERVER DISCORD -->
-    <section class="bg-gradient-to-br from-[#1E1911] to-[#13110D] border border-[#D8A85A]/55 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="space-y-1">
-        <h2 class="font-serif-title text-base sm:text-lg font-bold text-[#F5F2EB]">
-          Butuh Bedah Project File &amp; Diskusi Langsung?
-        </h2>
-        <p class="text-xs sm:text-sm text-[#B8B2A6] leading-relaxed">
-          Gabung ke server Discord AMBANIMESQD untuk bertanya langsung seputar graph keyframe, interpolasi 60FPS, dan mendapatkan akses preset CC terbaru.
-        </p>
+    <section class="bg-gradient-to-br from-[#1E1911] to-[#13110D] border border-[#D8A85A]/55 rounded-2xl p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5 gold-glow">
+      <div class="flex items-start gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-[#241E14] border border-[#D8A85A]/50 flex items-center justify-center text-[#D8A85A] shrink-0 mt-0.5">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+        </div>
+
+        <div class="space-y-1">
+          <h2 class="font-serif-title text-base sm:text-lg font-bold text-[#F5F2EB]">
+            Butuh Bedah Project File &amp; Diskusi Langsung?
+          </h2>
+          <p class="text-xs sm:text-sm text-[#B8B2A6] leading-relaxed">
+            Gabung ke server Discord AMBANIMESQD untuk bertanya langsung seputar graph keyframe, interpolasi 60FPS, dan mendapatkan akses preset CC terbaru.
+          </p>
+        </div>
       </div>
-      <a href="https://discord.gg/TYUWxbkYMs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition">
-        Gabung Discord Resmi
+
+      <a
+        href="https://discord.gg/TYUWxbkYMs"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] active:scale-[0.98] text-[#11100D] text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 shadow-lg transition"
+      >
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+        </svg>
+        <span>Gabung Discord Resmi</span>
       </a>
     </section>
+
   </main>
 
   <!-- FOOTER -->
   <footer class="border-t border-[#2C2519] bg-[#0B0A08] py-7 px-4 text-center text-xs text-[#8E877B]">
-    <div class="max-w-4xl mx-auto space-y-2">
+    <div class="max-w-5xl mx-auto space-y-2.5">
       <div class="font-serif-title font-bold text-[#D8A85A] tracking-widest">AMBANIMESQD OFFICIAL PORTAL</div>
-      <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#B8B2A6]">
-        <a href="../index.html" class="hover:text-[#D8A85A]">Beranda</a>
+      <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-[11px] text-[#B8B2A6]">
+        <a href="../index.html" class="hover:text-[#D8A85A] transition">Beranda</a>
         <span>•</span>
-        <a href="../vault.html" class="hover:text-[#D8A85A]">Creator Portfolio</a>
+        <a href="../vault.html" class="hover:text-[#D8A85A] transition">Creator Portfolio</a>
         <span>•</span>
-        <a href="../about.html" class="hover:text-[#D8A85A]">Tentang Kami</a>
+        <a href="../jadwal.html" class="hover:text-[#D8A85A] transition">Jadwal Anime</a>
+        <span>•</span>
+        <a href="../member.html" class="hover:text-[#D8A85A] transition">Direktori Member</a>
+        <span>•</span>
+        <a href="../about.html" class="hover:text-[#D8A85A] transition">Tentang Kami</a>
       </div>
-      <p>© 2025–2026 AMBANIMESQD Community.</p>
+      <p>© 2025–2026 AMBANIMESQD Community. Seluruh hak cipta dilindungi.</p>
     </div>
   </footer>
+
+  <!-- SCRIPT FILTER KATEGORI PANDUAN -->
+  <script>
+    function filterGuides(category, activeBtn) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.guide-card');
+
+      buttons.forEach(btn => {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.className = 'filter-btn inline-flex items-center justify-center min-h-[36px] px-3 py-1.5 rounded-lg bg-[#161410] border border-[#3A3122] hover:border-[#D8A85A] text-[#B8B2A6] hover:text-[#F5F2EB] text-xs font-semibold cursor-pointer transition';
+      });
+
+      activeBtn.setAttribute('aria-pressed', 'true');
+      activeBtn.className = 'filter-btn inline-flex items-center justify-center min-h-[36px] px-3 py-1.5 rounded-lg bg-[#D8A85A] text-[#11100D] text-xs font-bold cursor-pointer transition';
+
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+          card.classList.add('flex');
+        } else {
+          card.classList.add('hidden');
+          card.classList.remove('flex');
+        }
+      });
+    }
+  </script>
 
 </body>
 </html>

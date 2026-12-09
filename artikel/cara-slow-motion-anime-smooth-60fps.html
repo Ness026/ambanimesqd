@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0E0D0A" />
+
+  <!-- SEO UTAMA ARTIKEL -->
+  <title>Cara Membuat Slow Motion Anime Smooth 60FPS Tanpa Patah-Patah (PC &amp; HP) — AMBANIMESQD</title>
+  <meta name="description" content="Panduan lengkap membuat slow motion anime smooth 60FPS di PC (Flowframes RIFE 4.6) dan HP (Optical Flow &amp; kurva velocity Alight Motion/CapCut) tanpa wajah meleleh atau artifact." />
+  <meta name="keywords" content="cara slow motion anime 60fps, tutorial flowframes anime, setting deduplication flowframes, frame interpolation anime rife, slowmo smooth alight motion, optical flow capcut anime, mentahan anime 60fps, ambanimesqd" />
+  <meta name="author" content="LYTHNESS — AMBANIMESQD" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://ambanimesqd.dpdns.org/artikel/cara-slow-motion-anime-smooth-60fps.html" />
+  <link rel="icon" type="image/jpeg" href="../logo.jpeg" />
+  <link rel="apple-touch-icon" href="../logo.jpeg" />
+
+  <!-- OPEN GRAPH -->
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="AMBANIMESQD" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://ambanimesqd.dpdns.org/artikel/cara-slow-motion-anime-smooth-60fps.html" />
+  <meta property="og:title" content="Cara Membuat Slow Motion Anime Smooth 60FPS Tanpa Patah-Patah (PC &amp; HP)" />
+  <meta property="og:description" content="Racikan pengaturan Flowframes RIFE (De-duplication &amp; Scene Detection) dan Optical Flow Alight Motion agar gerakan slow-motion klip anime mulus 60FPS tanpa artifact." />
+  <meta property="og:image" content="https://ambanimesqd.dpdns.org/logo.jpeg" />
+  <meta property="article:published_time" content="2026-12-10T05:00:00+07:00" />
+  <meta property="article:modified_time" content="2026-12-10T05:40:00+07:00" />
+  <meta property="article:author" content="https://lythness.devs.surf/" />
+  <meta property="article:section" content="Tutorial Editing" />
+
+  <!-- TWITTER CARDS -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cara Membuat Slow Motion Anime Smooth 60FPS Tanpa Patah-Patah" />
+  <meta name="twitter:description" content="Panduan teknis AI Frame Interpolation (Flowframes RIFE) &amp; Optical Flow untuk klip editing anime 60FPS oleh LYTHNESS." />
+  <meta name="twitter:image" content="https://ambanimesqd.dpdns.org/logo.jpeg" />
+
+  <!-- SCHEMA MARKUP JSON-LD (ARTICLE + E-E-A-T PERSON AUTHOR, BREADCRUMB & FAQPAGE) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://ambanimesqd.dpdns.org/artikel/cara-slow-motion-anime-smooth-60fps.html#article",
+        "headline": "Cara Membuat Slow Motion Anime Smooth 60FPS Tanpa Patah-Patah (PC & HP)",
+        "description": "Panduan lengkap membuat slow motion anime smooth 60FPS di PC (Flowframes RIFE 4.6) dan HP (Optical Flow & kurva velocity Alight Motion/CapCut) tanpa artifact.",
+        "image": "https://ambanimesqd.dpdns.org/logo.jpeg",
+        "datePublished": "2026-12-10T05:00:00+07:00",
+        "dateModified": "2026-12-10T05:40:00+07:00",
+        "inLanguage": "id-ID",
+        "articleSection": "Tutorial Editing Anime",
+        "keywords": "slow motion anime 60fps, flowframes rife anime, frame deduplication, optical flow alight motion",
+        "author": {
+          "@type": "Person",
+          "@id": "https://lythness.devs.surf/#person",
+          "name": "LYTHNESS",
+          "alternateName": "@ness.senpai",
+          "url": "https://lythness.devs.surf/",
+          "jobTitle": "Founder & Lead Anime Video Editor",
+          "affiliation": {
+            "@type": "Organization",
+            "name": "AMBANIMESQD",
+            "url": "https://ambanimesqd.dpdns.org/"
+          },
+          "sameAs": [
+            "https://www.tiktok.com/@ness.senpai",
+            "https://lythness.devs.surf/"
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://ambanimesqd.dpdns.org/#organization",
+          "name": "AMBANIMESQD",
+          "url": "https://ambanimesqd.dpdns.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://ambanimesqd.dpdns.org/logo.jpeg"
+          }
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://ambanimesqd.dpdns.org/artikel/cara-slow-motion-anime-smooth-60fps.html"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Beranda",
+            "item": "https://ambanimesqd.dpdns.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Panduan Editing",
+            "item": "https://ambanimesqd.dpdns.org/artikel/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Cara Membuat Slow Motion Anime Smooth 60FPS",
+            "item": "https://ambanimesqd.dpdns.org/artikel/cara-slow-motion-anime-smooth-60fps.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Kenapa klip anime terlihat patah-patah saat diperlambat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Animasi Jepang umumnya digambar pada 8 hingga 12 gambar unik per detik (teknik animated on twos atau on threes) di dalam container 23.976 FPS. Saat diperlambat tanpa frame interpolation, satu gambar diam bertahan terlalu lama sehingga gerakan terlihat tersendat."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apa fungsi Frame De-duplication di Flowframes untuk anime?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Frame De-duplication menghapus frame kembar yang berulang pada klip anime sebelum proses interpolasi AI berjalan, sehingga RIFE dapat menghitung pergerakan asli antar-pose dan menghasilkan gerakan 60FPS yang mulus."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kenapa wajah karakter anime meleleh atau berbayang saat di-slowmo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Efek meleleh (morphing artifact) terjadi akibat tiga hal: klip masih memiliki teks subtitle hardcoded, sensitivitas Scene Detection terlalu rendah sehingga dua adegan berbeda digabung, atau adegan pertarungan memiliki smear frame ekstrem yang membingungkan algoritma AI."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah laptop tanpa GPU NVIDIA tetap bisa menjalankan Flowframes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bisa. Pilih mesin interpolasi RIFE-NCNN-Vulkan di dalam Flowframes karena berjalan menggunakan Vulkan API yang mendukung GPU terintegrasi Intel maupun AMD Radeon."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-obsidian: #0E0D0A;
+      --bg-surface: #161410;
+      --border-subtle: #2C2519;
+      --border-gold: #3A3122;
+      --gold-primary: #D8A85A;
+      --text-primary: #F5F2EB;
+      --text-secondary: #B8B2A6;
+      --text-muted: #8E877B;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-title {
+      font-family: 'Cinzel', serif;
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 44px -14px rgba(216, 168, 90, 0.22);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid #D8A85A;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-[#D8A85A] selection:text-[#0E0D0A]">
+
+  <!-- HEADER / NAVBAR -->
+  <header class="sticky top-0 z-40 bg-[#0E0D0A]/92 backdrop-blur-md border-b border-[#2C2519] px-3 sm:px-5 py-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <a href="../index.html" class="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0 group">
+        <img src="../logo.jpeg" width="36" height="36" alt="Logo AMBANIMESQD" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-[#D8A85A]/75 object-cover bg-[#E6D3B8] shrink-0" />
+        <span class="font-serif-title text-xs sm:text-base md:text-lg font-extrabold tracking-wider sm:tracking-widest text-[#D8A85A] truncate">
+          AMBANIMESQD
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi Artikel" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="./" class="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold rounded-full bg-[#1C1812] border border-[#D8A85A]/55 text-[#D8A85A] hover:bg-[#D8A85A] hover:text-[#11100D] whitespace-nowrap transition">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>PANDUAN</span>
+        </a>
+
+        <a href="../vault.html" class="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold rounded-full bg-[#1A1813] border border-[#3A3122] text-[#E5E0D5] hover:border-[#D8A85A] hover:text-[#D8A85A] whitespace-nowrap transition">
+          <span>CREATORS</span>
+        </a>
+
+        <a href="../index.html" class="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold rounded-full bg-[#1A1813] border border-[#3A3122] text-[#E5E0D5] hover:border-[#D8A85A] hover:text-[#D8A85A] whitespace-nowrap transition">
+          <span>BERANDA</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto w-full px-4 mt-6 sm:mt-8 space-y-8 pb-16">
+
+    <!-- BREADCRUMB -->
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-[#8E877B]">
+      <a href="../index.html" class="hover:text-[#D8A85A] transition">Beranda</a>
+      <span>/</span>
+      <a href="./" class="hover:text-[#D8A85A] transition">Panduan Editing</a>
+      <span>/</span>
+      <span class="text-[#D8A85A] font-medium">Slow Motion Anime 60FPS</span>
+    </nav>
+
+    <!-- ARTIKEL UTAMA -->
+    <article class="bg-gradient-to-b from-[#1A1610] to-[#13110D] border border-[#3A3122] rounded-2xl p-5 sm:p-9 space-y-7 gold-glow">
+      
+      <!-- Header Artikel -->
+      <header class="space-y-4 border-b border-[#2C2519] pb-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-[#241E14] border border-[#3A3122] text-[10px] sm:text-[11px] font-bold tracking-widest text-[#D8A85A] uppercase">
+            FRAME INTERPOLATION &amp; 60FPS
+          </span>
+          <span class="text-xs text-[#8E877B]">
+            • Oleh <a href="https://tiktok.com/@ness.senpai" target="_blank" rel="noopener noreferrer" class="text-[#D8A85A] font-semibold hover:underline">LYTHNESS</a> • Diperbarui 10 Desember 2026
+          </span>
+        </div>
+
+        <h1 class="font-serif-title text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#F5F2EB] leading-tight">
+          Cara Membuat Slow Motion Anime Smooth 60FPS Tanpa Patah-Patah (PC &amp; HP)
+        </h1>
+
+        <p class="text-xs sm:text-sm text-[#B8B2A6] leading-relaxed">
+          Panduan teknis menggandakan jumlah frame klip anime mentah menggunakan AI Frame Interpolation (<strong class="text-[#F5F2EB]">Flowframes RIFE 4.6</strong>) di PC maupun fitur <strong class="text-[#F5F2EB]">Optical Flow</strong> di ponsel agar transisi gerakan terasa cair, tajam, dan bebas efek meleleh (<em class="text-[#F5F2EB]">morphing artifact</em>).
+        </p>
+
+        <!-- Daftar Isi (SERP Jump Links) -->
+        <nav aria-label="Daftar Isi Artikel" class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#D8A85A]">Daftar Isi Panduan</div>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#B8B2A6] list-decimal list-inside">
+            <li><a href="#penyebab-patah" class="hover:text-[#D8A85A] transition">Penyebab Klip Anime Patah-Patah</a></li>
+            <li><a href="#tutorial-flowframes" class="hover:text-[#D8A85A] transition">Metode PC: Flowframes RIFE 4.6</a></li>
+            <li><a href="#tutorial-mobile" class="hover:text-[#D8A85A] transition">Metode HP: Optical Flow &amp; Kurva Velocity</a></li>
+            <li><a href="#ringkasan-setting" class="hover:text-[#D8A85A] transition">Tabel Ringkasan Konfigurasi</a></li>
+            <li><a href="#troubleshooting-artifact" class="hover:text-[#D8A85A] transition">Cara Mengatasi Wajah Meleleh &amp; Artifact</a></li>
+            <li><a href="#faq-artikel" class="hover:text-[#D8A85A] transition">Pertanyaan Umum (FAQ)</a></li>
+          </ol>
+        </nav>
+      </header>
+
+      <!-- Bagian 1: Masalah Dasar Frame Rate Anime -->
+      <section id="penyebab-patah" class="space-y-3 text-xs sm:text-sm text-[#D6D0C4] leading-relaxed scroll-mt-24">
+        <h2 class="font-serif-title text-lg sm:text-xl font-bold text-[#D8A85A]">
+          1. Mengapa Klip Anime Terlihat Patah-Patah Saat Diperlambat?
+        </h2>
+        <p>
+          Sebagian besar serial anime Jepang memang dikemas dalam file video <strong class="text-[#F5F2EB]">23.976 FPS</strong>, namun jumlah gambar unik yang digambar animator sebenarnya berkisar antara <strong class="text-[#F5F2EB]">8 hingga 12 frame per detik</strong> (teknik <em>animated on twos</em> atau <em>on threes</em>). Artinya, satu gambar yang sama ditahan selama dua hingga tiga frame berturut-turut.
+        </p>
+        <p>
+          Ketika kamu langsung menurunkan kecepatan klip (<em>speed ramp</em>) ke 40% atau 50% di aplikasi editing biasa, jeda antar-gambar tersebut ikut melar. Untuk mengatasinya, dibutuhkan algoritma <strong class="text-[#F5F2EB]">Frame Interpolation</strong> yang membaca vektor pergerakan dan menyisipkan frame transisi baru di antara dua pose karakter.
+        </p>
+      </section>
+
+      <!-- Bagian 2: Tutorial Flowframes (PC) -->
+      <section id="tutorial-flowframes" class="space-y-4 text-xs sm:text-sm text-[#D6D0C4] leading-relaxed scroll-mt-24">
+        <h2 class="font-serif-title text-lg sm:text-xl font-bold text-[#D8A85A]">
+          2. Metode PC: AI Frame Interpolation dengan Flowframes (RIFE)
+        </h2>
+        <p>
+          Untuk kualitas tertinggi sebelum masuk ke tahap komposisi atau <em>colour grading</em>, <strong class="text-[#F5F2EB]">Flowframes</strong> dengan mesin AI <strong class="text-[#F5F2EB]">RIFE (Real-Time Intermediate Flow Estimation)</strong> merupakan standar utama yang digunakan kreator AMV dan editor TikTok.
+        </p>
+
+        <div class="space-y-3">
+          <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-1.5">
+            <h3 class="font-bold text-[#F5F2EB] text-sm">Langkah A — Pilih Model AI RIFE yang Sesuai Hardware</h3>
+            <p class="text-xs text-[#B8B2A6]">
+              Pada tab <strong class="text-[#D8A85A]">Interpolation AI</strong>, gunakan <strong class="text-[#F5F2EB]">RIFE-CUDA</strong> (untuk kartu grafis NVIDIA) atau <strong class="text-[#F5F2EB]">RIFE-NCNN-Vulkan</strong> (untuk GPU AMD, Intel Integrated Graphics, maupun laptop tanpa GPU diskrit). Pilih versi model <strong class="text-[#F5F2EB]">RIFE 4.6</strong> karena lebih akurat mempertahankan garis tepi (<em>lineart</em>) mata dan wajah karakter anime.
+            </p>
+          </div>
+
+          <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-1.5">
+            <h3 class="font-bold text-[#F5F2EB] text-sm">Langkah B — Aktifkan Frame De-duplication (Kunci Utama Anime)</h3>
+            <p class="text-xs text-[#B8B2A6]">
+              Buka menu <strong class="text-[#D8A85A]">Settings → Frame De-duplication</strong> dan ubah ke mode <strong class="text-[#F5F2EB]">Fast (Accurate)</strong> dengan ambang sensitivitas standar (<code class="text-[#D8A85A]">1.5</code>). Fitur ini otomatis membuang frame kembar bawaan anime sebelum interpolasi dimulai, sehingga gerakan 60FPS terasa benar-benar mengalir tanpa tersendat.
+            </p>
+          </div>
+
+          <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-1.5">
+            <h3 class="font-bold text-[#F5F2EB] text-sm">Langkah C — Atur Scene Detection &amp; Kualitas Output 60FPS</h3>
+            <p class="text-xs text-[#B8B2A6]">
+              Pastikan <strong class="text-[#F5F2EB]">Scene Detection</strong> aktif (sensitivitas sekitar <code class="text-[#D8A85A]">12–15</code>) agar AI tidak menggabungkan dua sudut kamera berbeda yang memicu efek meleleh saat perpindahan <em>cut</em>. Setel faktor interpolasi ke <strong class="text-[#F5F2EB]">2x</strong> atau <strong class="text-[#F5F2EB]">3x</strong> (target <strong class="text-[#F5F2EB]">60 FPS</strong>), lalu simpan dengan format <strong class="text-[#F5F2EB]">MP4 H.264 (CRF 14–16)</strong> supaya file mentahan tetap jernih.
+            </p>
+          </div>
+        </div>
+
+        <!-- Cheat-Sheet UI Panel Flowframes (Zero External Image) -->
+        <div class="bg-[#12100C] border border-[#3A3122] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-[#2C2519] pb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#D8A85A]">Preset Cepat Flowframes Anime</span>
+            <span class="text-[11px] text-[#8E877B]">Target: 23.976 FPS → 60 FPS</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+            <div class="bg-[#181511] border border-[#2C2519] rounded-lg p-2.5">
+              <div class="text-[10px] text-[#8E877B] uppercase">AI Model</div>
+              <div class="font-bold text-[#F5F2EB] mt-0.5">RIFE 4.6</div>
+            </div>
+            <div class="bg-[#181511] border border-[#2C2519] rounded-lg p-2.5">
+              <div class="text-[10px] text-[#8E877B] uppercase">De-duplication</div>
+              <div class="font-bold text-[#D8A85A] mt-0.5">Fast (1.5)</div>
+            </div>
+            <div class="bg-[#181511] border border-[#2C2519] rounded-lg p-2.5">
+              <div class="text-[10px] text-[#8E877B] uppercase">Scene Detect</div>
+              <div class="font-bold text-[#F5F2EB] mt-0.5">ON (12–15)</div>
+            </div>
+            <div class="bg-[#181511] border border-[#2C2519] rounded-lg p-2.5">
+              <div class="text-[10px] text-[#8E877B] uppercase">Encoding</div>
+              <div class="font-bold text-[#F5F2EB] mt-0.5">H.264 CRF 15</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 3: Alternatif Mobile (Alight Motion & CapCut) -->
+      <section id="tutorial-mobile" class="space-y-3 text-xs sm:text-sm text-[#D6D0C4] leading-relaxed scroll-mt-24">
+        <h2 class="font-serif-title text-lg sm:text-xl font-bold text-[#D8A85A]">
+          3. Metode HP: Optical Flow &amp; Kurva Velocity (Alight Motion / CapCut)
+        </h2>
+        <p>
+          Jika seluruh proses editing dikerjakan langsung melalui smartphone, kombinasi antara <strong class="text-[#F5F2EB]">Optical Flow</strong> dan pembentukan kurva kecepatan akan memberikan hasil paling mendekati interpolasi AI di PC:
+        </p>
+        <ul class="space-y-2 list-disc list-inside text-[#B8B2A6]">
+          <li>
+            <strong class="text-[#F5F2EB]">Awali dengan Mentahan 60FPS Bersih:</strong> Gunakan klip sumber yang sudah diinterpolasi 60FPS (tersedia gratis di Gudang Bahan Edit AMBANIMESQD) agar prosesor HP tidak terbebani kalkulasi berat saat pratinjau.
+          </li>
+          <li>
+            <strong class="text-[#F5F2EB]">Aktifkan Optical Flow:</strong> Pada menu kecepatan/waktu (<em>Time Remapping</em> di Alight Motion atau <em>Smooth Slow-Mo</em> di CapCut), pilih mode <strong class="text-[#F5F2EB]">Optical Flow</strong> dan hindari mode <em>Frame Blending</em> biasa karena akan memunculkan bayangan ganda (<em>ghosting</em>).
+          </li>
+          <li>
+            <strong class="text-[#F5F2EB]">Bentuk Kurva Velocity (Ease-In &amp; Ease-Out):</strong> Hindari memotong kecepatan secara patah di satu titik. Buat puncak kecepatan tinggi tepat pada ketukan <em>beat</em> pertama, lalu turunkan kurva secara melengkung landai ke arah 45%–60% agar momentum gerakan karakter terasa hidup.
+          </li>
+        </ul>
+
+        <!-- Diagram Vektor SVG Kurva Velocity (Zero External Image) -->
+        <div class="bg-[#12100C] border border-[#3A3122] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold uppercase tracking-wider text-[#D8A85A]">Pola Kurva Velocity (Beat → Smooth Slow-Mo)</span>
+            <span class="text-[#8E877B]">Optical Flow: ON</span>
+          </div>
+          <svg viewBox="0 0 600 170" class="w-full h-auto bg-[#0E0D0A] rounded-lg border border-[#2C2519]" role="img" aria-label="Diagram grafik kurva velocity dari beat cepat melandai ke slow motion 50 persen">
+            <!-- Grid garis bantu -->
+            <line x1="40" y1="30" x2="570" y2="30" stroke="#231E15" stroke-dasharray="4 4" />
+            <line x1="40" y1="85" x2="570" y2="85" stroke="#2C2519" stroke-dasharray="4 4" />
+            <line x1="40" y1="140" x2="570" y2="140" stroke="#231E15" stroke-dasharray="4 4" />
+            <!-- Label Sumbu Y -->
+            <text x="10" y="34" fill="#8E877B" font-size="10" font-family="sans-serif">250%</text>
+            <text x="10" y="89" fill="#8E877B" font-size="10" font-family="sans-serif">100%</text>
+            <text x="14" y="144" fill="#8E877B" font-size="10" font-family="sans-serif">45%</text>
+            <!-- Kurva Velocity -->
+            <path d="M 45 85 C 80 85, 95 28, 125 28 C 175 28, 220 135, 360 138 L 560 138" fill="none" stroke="#D8A85A" stroke-width="3" stroke-linecap="round" />
+            <!-- Titik Keyframe -->
+            <circle cx="125" cy="28" r="5" fill="#F5F2EB" stroke="#D8A85A" stroke-width="2.5" />
+            <circle cx="360" cy="138" r="5" fill="#D8A85A" />
+            <!-- Keterangan Titik -->
+            <text x="136" y="32" fill="#F5F2EB" font-size="11" font-weight="bold" font-family="sans-serif">Puncak Beat (Speed Spike)</text>
+            <text x="330" y="124" fill="#D8A85A" font-size="11" font-weight="bold" font-family="sans-serif">Ease-Out Landai (Slow-Mo Stabil)</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Bagian 4: Tabel Ringkasan Parameter -->
+      <section id="ringkasan-setting" class="space-y-3 scroll-mt-24">
+        <h2 class="font-serif-title text-lg sm:text-xl font-bold text-[#D8A85A]">
+          4. Ringkasan Konfigurasi Rekomendasi
+        </h2>
+        <div class="overflow-x-auto rounded-xl border border-[#3A3122]">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[#1F1B14] text-[#D8A85A] uppercase tracking-wider border-b border-[#3A3122]">
+              <tr>
+                <th class="py-3 px-4">Parameter</th>
+                <th class="py-3 px-4">Rekomendasi Setting</th>
+                <th class="py-3 px-4">Fungsi Utama</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#2C2519] bg-[#12100C] text-[#D6D0C4]">
+              <tr>
+                <td class="py-3 px-4 font-semibold text-[#F5F2EB]">Model AI</td>
+                <td class="py-3 px-4">RIFE 4.6 (CUDA / NCNN)</td>
+                <td class="py-3 px-4">Menjaga ketajaman garis wajah &amp; mata anime</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-[#F5F2EB]">De-duplication</td>
+                <td class="py-3 px-4">Fast / Accurate (Threshold 1.5)</td>
+                <td class="py-3 px-4">Menghapus frame kembar agar gerakan tidak patah</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-[#F5F2EB]">Scene Detection</td>
+                <td class="py-3 px-4">Aktif (Sensitivitas 12–15)</td>
+                <td class="py-3 px-4">Mencegah efek meleleh saat perpindahan kamera</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-[#F5F2EB]">Kualitas Output</td>
+                <td class="py-3 px-4">MP4 H.264 • CRF 14–16 • 60FPS</td>
+                <td class="py-3 px-4">Mempertahankan detail sebelum tahap Colour Grading</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Bagian 5: Troubleshooting Artifact & Wajah Meleleh -->
+      <section id="troubleshooting-artifact" class="space-y-3 text-xs sm:text-sm text-[#D6D0C4] leading-relaxed scroll-mt-24">
+        <h2 class="font-serif-title text-lg sm:text-xl font-bold text-[#D8A85A]">
+          5. Cara Mengatasi Wajah Meleleh &amp; Artifact Saat Interpolasi
+        </h2>
+        <p>
+          Jika hasil render 60FPS masih memunculkan distorsi visual di bagian tepi karakter, periksa tiga penyebab teknis berikut:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-1.5">
+            <div class="text-xs font-bold text-[#D8A85A]">1. Hindari Klip Hardsub</div>
+            <p class="text-xs text-[#B8B2A6] leading-relaxed">
+              Teks subtitle yang menempel di video (<em>hardsub</em>) akan ikut ditarik oleh AI dan merusak latar di belakangnya. Selalu gunakan mentahan <em>raw clean</em> tanpa teks.
+            </p>
+          </div>
+          <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-1.5">
+            <div class="text-xs font-bold text-[#D8A85A]">2. Potong Klip Per Adegan</div>
+            <p class="text-xs text-[#B8B2A6] leading-relaxed">
+              Jangan memasukkan satu episode penuh ke Flowframes. Potong hanya bagian <em>scene</em> 5–15 detik yang ingin diedit agar deteksi perpindahan adegan tetap presisi.
+            </p>
+          </div>
+          <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-1.5">
+            <div class="text-xs font-bold text-[#D8A85A]">3. Atasi Smear Frame Cepat</div>
+            <p class="text-xs text-[#B8B2A6] leading-relaxed">
+              Pada adegan pertarungan berkecepatan tinggi dengan efek kilatan putih (<em>impact frame</em>), turunkan sensitivitas <em>Scene Detection</em> ke angka <code class="text-[#D8A85A]">10</code> supaya transisi tidak patah.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 6: FAQ Visible (Selaras 100% dengan FAQPage JSON-LD) -->
+      <section id="faq-artikel" class="space-y-3 pt-2 border-t border-[#2C2519] scroll-mt-24">
+        <h2 class="font-serif-title text-lg sm:text-xl font-bold text-[#D8A85A]">
+          6. Pertanyaan yang Sering Diajukan (FAQ)
+        </h2>
+        <div class="space-y-2.5">
+          <details class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 cursor-pointer">
+            <summary class="text-xs sm:text-sm font-semibold text-[#F5F2EB]">Kenapa klip anime terlihat patah-patah saat diperlambat?</summary>
+            <p class="mt-2 text-xs text-[#B8B2A6] leading-relaxed">
+              Animasi Jepang umumnya digambar pada 8 hingga 12 gambar unik per detik (teknik <em>animated on twos</em> atau <em>on threes</em>) di dalam container 23.976 FPS. Saat diperlambat tanpa <em>frame interpolation</em>, satu gambar diam bertahan terlalu lama sehingga gerakan terlihat tersendat.
+            </p>
+          </details>
+
+          <details class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 cursor-pointer">
+            <summary class="text-xs sm:text-sm font-semibold text-[#F5F2EB]">Apa fungsi Frame De-duplication di Flowframes untuk anime?</summary>
+            <p class="mt-2 text-xs text-[#B8B2A6] leading-relaxed">
+              <em>Frame De-duplication</em> menghapus frame kembar yang berulang pada klip anime sebelum proses interpolasi AI berjalan, sehingga RIFE dapat menghitung pergerakan asli antar-pose dan menghasilkan gerakan 60FPS yang mulus.
+            </p>
+          </details>
+
+          <details class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 cursor-pointer">
+            <summary class="text-xs sm:text-sm font-semibold text-[#F5F2EB]">Kenapa wajah karakter anime meleleh atau berbayang saat di-slowmo?</summary>
+            <p class="mt-2 text-xs text-[#B8B2A6] leading-relaxed">
+              Efek meleleh (<em>morphing artifact</em>) terjadi akibat tiga hal: klip masih memiliki teks subtitle <em>hardcoded</em>, sensitivitas <em>Scene Detection</em> terlalu rendah sehingga dua adegan berbeda digabung, atau adegan pertarungan memiliki <em>smear frame</em> ekstrem yang membingungkan algoritma AI.
+            </p>
+          </details>
+
+          <details class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 cursor-pointer">
+            <summary class="text-xs sm:text-sm font-semibold text-[#F5F2EB]">Apakah laptop tanpa GPU NVIDIA tetap bisa menjalankan Flowframes?</summary>
+            <p class="mt-2 text-xs text-[#B8B2A6] leading-relaxed">
+              Bisa. Pilih mesin interpolasi <strong class="text-[#F5F2EB]">RIFE-NCNN-Vulkan</strong> di dalam Flowframes karena berjalan menggunakan Vulkan API yang mendukung GPU terintegrasi Intel maupun AMD Radeon.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Author E-E-A-T Card -->
+      <aside aria-label="Profil Penulis" class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="../logo.jpeg" width="44" height="44" alt="LYTHNESS — Founder AMBANIMESQD" class="w-11 h-11 rounded-full border border-[#D8A85A]/70 object-cover bg-[#E6D3B8] shrink-0" />
+          <div>
+            <div class="text-xs font-bold text-[#F5F2EB]">Ditulis oleh LYTHNESS (<a href="https://tiktok.com/@ness.senpai" target="_blank" rel="noopener noreferrer" class="text-[#D8A85A] hover:underline">@ness.senpai</a>)</div>
+            <p class="text-[11px] text-[#9E988C] mt-0.5">
+              Founder &amp; Lead Video Editor AMBANIMESQD. Spesialis frame interpolation 60FPS, colour grading sinematik, dan kurasi aset editing anime.
+            </p>
+          </div>
+        </div>
+        <a href="https://lythness.devs.surf/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[36px] px-3.5 py-1.5 rounded-lg bg-[#1E1A13] border border-[#3A3122] hover:border-[#D8A85A] text-[11px] font-semibold text-[#D8A85A] whitespace-nowrap shrink-0 transition">
+          Profil Kreator →
+        </a>
+      </aside>
+
+      <!-- CTA Gudang Mentahan & Discord -->
+      <div class="bg-[#12100C] border border-[#D8A85A]/50 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h3 class="text-sm font-bold text-[#F5F2EB]">Butuh Mentahan Anime 60FPS Siap Pakai?</h3>
+          <p class="text-xs text-[#B8B2A6]">
+            Unduh koleksi <em>raw scene</em> anime HD 60FPS tanpa subtitle secara gratis dari arsip komunitas AMBANIMESQD.
+          </p>
+        </div>
+        <a href="../index.html#bahan-edit" class="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] font-bold text-xs whitespace-nowrap shrink-0 transition">
+          <span>Buka Gudang Bahan Edit</span>
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+
+    </article>
+
+    <!-- ARTIKEL TERKAIT (INTERNAL LINKING SEO) -->
+    <section aria-label="Panduan Editing Terkait" class="space-y-3.5">
+      <h2 class="font-serif-title text-lg font-bold text-[#F5F2EB]">
+        Panduan Editing Lainnya
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <a href="./cara-colour-grading-anime.html" class="bg-[#161410] border border-[#3A3122] hover:border-[#D8A85A] rounded-xl p-4 space-y-1.5 transition">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#D8A85A]">COLOUR GRADING</span>
+          <h3 class="font-bold text-sm text-[#F5F2EB]">
+            Panduan Pengaturan Colour Grading Anime agar Tajam &amp; Sinematik di TikTok
+          </h3>
+        </a>
+
+        <a href="./setting-render-60fps-tidak-pecah.html" class="bg-[#161410] border border-[#3A3122] hover:border-[#D8A85A] rounded-xl p-4 space-y-1.5 transition">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#D8A85A]">TUTORIAL RENDER</span>
+          <h3 class="font-bold text-sm text-[#F5F2EB]">
+            Konfigurasi Export Video Edit Anime 60FPS agar Tetap Jernih Tanpa Kompresi
+          </h3>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER RESMI -->
+  <footer class="border-t border-[#2C2519] bg-[#0B0A08] py-8 px-4 text-center text-xs text-[#8E877B]">
+    <div class="max-w-5xl mx-auto space-y-2.5">
+      <div class="font-serif-title font-bold text-[#D8A85A] tracking-widest">
+        AMBANIMESQD OFFICIAL PORTAL
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-[#B8B2A6]">
+        <a href="../index.html" class="hover:text-[#D8A85A] transition">Beranda</a>
+        <span>•</span>
+        <a href="../vault.html" class="hover:text-[#D8A85A] transition">Creator Portfolio</a>
+        <span>•</span>
+        <a href="./" class="hover:text-[#D8A85A] transition">Panduan Editing</a>
+        <span>•</span>
+        <a href="../jadwal.html" class="hover:text-[#D8A85A] transition">Jadwal Anime</a>
+        <span>•</span>
+        <a href="../member.html" class="hover:text-[#D8A85A] transition">Direktori Member</a>
+      </div>
+      <p>© 2025–2026 AMBANIMESQD Community. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
