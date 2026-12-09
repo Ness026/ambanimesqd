@@ -111,6 +111,7 @@
       background-color: var(--bg-obsidian);
       color: #F5F2EB;
       font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
     }
 
     .font-serif-title {
@@ -133,6 +134,7 @@
       box-shadow: 0 22px 48px -20px rgba(216, 168, 90, 0.16), inset 0 1px 0 0 rgba(216, 168, 90, 0.25);
     }
 
+    /* HCI: High-visibility focus indicator */
     a:focus-visible, button:focus-visible, input:focus-visible {
       outline: 2px solid #D8A85A;
       outline-offset: 2px;
@@ -141,32 +143,40 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-[#D8A85A] selection:text-[#0E0D0A]">
 
-  <!-- HEADER / NAVBAR -->
-  <header class="sticky top-0 z-40 bg-[#0E0D0A]/92 backdrop-blur-md border-b border-[#2C2519] px-4 py-3">
-    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
-      <a href="./index.html" class="flex items-center gap-2.5 min-w-0">
-        <img src="./logo.jpeg" width="36" height="36" alt="Logo AMBANIMESQD" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-[#D8A85A]/75 object-cover bg-[#E6D3B8] shrink-0" />
-        <span class="font-serif-title text-xs sm:text-base font-extrabold tracking-widest text-[#D8A85A] truncate">AMBANIMESQD</span>
+  <!-- HEADER / NAVBAR RESPONSIF (HCI: Fitts's Law & Zero Truncation on Mobile) -->
+  <header class="sticky top-0 z-40 bg-[#0E0D0A]/95 backdrop-blur-md border-b border-[#2C2519] px-3 sm:px-5 py-2.5 sm:py-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <!-- Brand Identity -->
+      <a href="./index.html" class="flex items-center gap-2 shrink-0 group">
+        <img src="./logo.jpeg" width="36" height="36" alt="Logo AMBANIMESQD" class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg border border-[#D8A85A]/75 object-cover bg-[#E6D3B8] shrink-0" />
+        <span class="font-serif-title text-[11px] sm:text-base font-extrabold tracking-wide sm:tracking-widest text-[#D8A85A] whitespace-nowrap">
+          AMBANIMESQD
+        </span>
       </a>
 
-      <nav aria-label="Navigasi Vault" class="flex items-center gap-2">
-        <a href="./index.html" class="inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-full bg-[#1A1813] border border-[#3A3122] hover:border-[#D8A85A] text-xs font-semibold text-[#E5E0D5] hover:text-[#D8A85A] transition">
-          Beranda
+      <!-- Navigasi Utama -->
+      <nav aria-label="Navigasi Vault" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="./index.html" class="inline-flex items-center justify-center gap-1 min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-full bg-[#1A1813] border border-[#3A3122] hover:border-[#D8A85A] text-[11px] sm:text-xs font-semibold text-[#E5E0D5] hover:text-[#D8A85A] whitespace-nowrap transition">
+          <svg class="w-3.5 h-3.5 text-[#D8A85A] shrink-0 hidden xs:inline-block sm:inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Beranda</span>
         </a>
-        <a href="./artikel/" class="hidden sm:inline-flex items-center min-h-[38px] px-3 py-1.5 rounded-full bg-[#1A1813] border border-[#3A3122] hover:border-[#D8A85A] text-xs font-semibold text-[#E5E0D5] hover:text-[#D8A85A] transition">
-          Panduan CC
+
+        <a href="./artikel/" class="hidden md:inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#1A1813] border border-[#3A3122] hover:border-[#D8A85A] text-xs font-semibold text-[#E5E0D5] hover:text-[#D8A85A] whitespace-nowrap transition">
+          <svg class="w-3.5 h-3.5 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Panduan CC</span>
         </a>
-        <a href="https://discord.gg/TYUWxbkYMs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs font-bold transition">
-          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+
+        <a href="https://discord.gg/TYUWxbkYMs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-[11px] sm:text-xs font-bold whitespace-nowrap shadow-md transition">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
           <span>Join Discord</span>
         </a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto w-full px-4 pt-6 pb-16 space-y-8">
+  <main class="max-w-5xl mx-auto w-full px-4 pt-5 sm:pt-6 pb-16 space-y-7 sm:space-y-8">
 
-    <!-- BREADCRUMB -->
+    <!-- BREADCRUMB NAVIGASI -->
     <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-[#9E988C]">
       <a href="./index.html" class="hover:text-[#D8A85A] transition">Beranda</a>
       <span>/</span>
@@ -174,13 +184,13 @@
     </nav>
 
     <!-- HERO SECTION EKSKLUSIF -->
-    <section class="relative bg-gradient-to-br from-[#1E1912] via-[#15130F] to-[#0F0D0A] border border-[#3A3122] rounded-2xl p-6 sm:p-9 gold-glow overflow-hidden space-y-5">
+    <section class="relative bg-gradient-to-br from-[#1E1912] via-[#15130F] to-[#0F0D0A] border border-[#3A3122] rounded-2xl p-5 sm:p-9 gold-glow overflow-hidden space-y-5">
       <div class="pointer-events-none absolute -top-28 -right-24 w-80 h-80 rounded-full bg-[#D8A85A]/12 blur-3xl"></div>
       <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#8E1C1C]/10 blur-3xl"></div>
 
       <div class="relative flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#2C2519] pb-5">
         <div class="space-y-2.5 max-w-2xl">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#241E14] border border-[#D8A85A]/45 text-[10px] sm:text-[11px] font-bold tracking-widest text-[#D8A85A] uppercase">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#241E14] border border-[#D8A85A]/45 text-[10px] sm:text-[11px] font-bold tracking-wider sm:tracking-widest text-[#D8A85A] uppercase">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"/></svg>
             <span>EXCLUSIVE CREATOR VAULT &amp; CC ARCHIVE</span>
           </div>
@@ -195,35 +205,42 @@
         </div>
 
         <div class="flex items-center gap-2.5 shrink-0">
-          <div class="px-3.5 py-2 rounded-xl bg-[#12100C] border border-[#3A3122] text-right">
-            <div id="creator-count" class="text-sm font-extrabold text-[#D8A85A]">2 Curated</div>
-            <div class="text-[10px] uppercase tracking-wider text-[#9E988C]">Verified Creators</div>
+          <div class="px-4 py-2.5 rounded-xl bg-[#12100C] border border-[#3A3122] flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-[#241E14] border border-[#D8A85A]/40 flex items-center justify-center text-[#D8A85A] shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <div id="creator-count" class="text-sm font-extrabold text-[#D8A85A] leading-none">2 Curated</div>
+              <div class="text-[10px] uppercase tracking-wider text-[#9E988C] mt-1">Verified Creators</div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- SEARCH & FILTER BAR -->
+      <!-- SEARCH & FILTER BAR (HCI: Clear Signifiers & No Clipped Placeholder) -->
       <div class="relative flex flex-col sm:flex-row gap-3">
         <div class="relative flex-1">
           <svg class="w-4 h-4 text-[#8E877B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input
             id="creator-search"
             type="search"
-            placeholder="Cari nama kreator, @username, role, atau spesialisasi..."
-            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0E0D0A] border border-[#3A3122] focus:border-[#D8A85A] focus:outline-none text-xs sm:text-sm text-[#F5F2EB]"
+            aria-label="Cari kreator"
+            placeholder="Cari kreator, @username, atau skill..."
+            class="w-full min-h-[42px] pl-10 pr-4 py-2 rounded-xl bg-[#0E0D0A] border border-[#3A3122] focus:border-[#D8A85A] focus:outline-none text-xs sm:text-sm text-[#F5F2EB] placeholder:text-[#7E786D]"
           />
         </div>
-        <div id="filter-buttons" class="flex flex-wrap items-center gap-1.5">
-          <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl bg-[#D8A85A] text-[#11100D] text-xs font-bold transition">Semua</button>
-          <button type="button" data-filter="Owner" class="filter-btn px-3.5 py-2 rounded-xl bg-[#1A1813] border border-[#3A3122] text-[#E5E0D5] hover:border-[#D8A85A] text-xs font-semibold transition">Owner</button>
-          <button type="button" data-filter="Admin" class="filter-btn px-3.5 py-2 rounded-xl bg-[#1A1813] border border-[#3A3122] text-[#E5E0D5] hover:border-[#D8A85A] text-xs font-semibold transition">Admin</button>
-          <button type="button" data-filter="Colour Grading" class="filter-btn px-3.5 py-2 rounded-xl bg-[#1A1813] border border-[#3A3122] text-[#E5E0D5] hover:border-[#D8A85A] text-xs font-semibold transition">Colour Grading</button>
-          <button type="button" data-filter="Transitions" class="filter-btn px-3.5 py-2 rounded-xl bg-[#1A1813] border border-[#3A3122] text-[#E5E0D5] hover:border-[#D8A85A] text-xs font-semibold transition">Transitions</button>
+
+        <div id="filter-buttons" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-filter="all" class="filter-btn min-h-[40px] px-3.5 py-2 rounded-xl bg-[#D8A85A] text-[#11100D] text-xs font-bold whitespace-nowrap transition">Semua</button>
+          <button type="button" data-filter="Owner" class="filter-btn min-h-[40px] px-3.5 py-2 rounded-xl bg-[#1A1813] border border-[#3A3122] text-[#E5E0D5] hover:border-[#D8A85A] text-xs font-semibold whitespace-nowrap transition">Owner</button>
+          <button type="button" data-filter="Admin" class="filter-btn min-h-[40px] px-3.5 py-2 rounded-xl bg-[#1A1813] border border-[#3A3122] text-[#E5E0D5] hover:border-[#D8A85A] text-xs font-semibold whitespace-nowrap transition">Admin</button>
+          <button type="button" data-filter="Colour Grading" class="filter-btn min-h-[40px] px-3.5 py-2 rounded-xl bg-[#1A1813] border border-[#3A3122] text-[#E5E0D5] hover:border-[#D8A85A] text-xs font-semibold whitespace-nowrap transition">Colour Grading</button>
+          <button type="button" data-filter="Transitions" class="filter-btn min-h-[40px] px-3.5 py-2 rounded-xl bg-[#1A1813] border border-[#3A3122] text-[#E5E0D5] hover:border-[#D8A85A] text-xs font-semibold whitespace-nowrap transition">Transitions</button>
         </div>
       </div>
     </section>
 
-    <!-- CREATOR GRID (PRE-RENDERED HTML UNTUK SEO + HYDRATION DARI creators.json) -->
+    <!-- CREATOR GRID (PRE-RENDERED HTML UNTUK SEO + AUTO TIKTOK AVATAR + HYDRATION DARI creators.json) -->
     <section aria-label="Etalase Kreator Terkurasi">
       <div id="creator-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
@@ -233,21 +250,36 @@
             <!-- Header Profil & Role Badge -->
             <div class="flex items-start justify-between gap-3 border-b border-[#2C2519] pb-4">
               <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-13 h-13 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#2B2316] to-[#15120D] border border-[#D8A85A]/80 flex items-center justify-center font-serif-title text-lg sm:text-xl font-extrabold text-[#D8A85A] shadow-inner shrink-0">
-                  LY
+                <!-- Avatar Container: Monogram + Auto TikTok Profile Photo -->
+                <div class="relative w-13 h-13 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#2B2316] to-[#15120D] border border-[#D8A85A]/85 flex items-center justify-center font-serif-title text-lg sm:text-xl font-extrabold text-[#D8A85A] shadow-inner overflow-hidden shrink-0">
+                  <span>LY</span>
+                  <img
+                    data-tiktok-avatar="ness.senpai"
+                    src="https://unavatar.io/tiktok/ness.senpai?fallback=false"
+                    width="56"
+                    height="56"
+                    alt="Foto Profil TikTok LYTHNESS (@ness.senpai)"
+                    onload="if(this.naturalWidth>1){this.classList.remove('opacity-0')}"
+                    onerror="this.remove()"
+                    class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300"
+                  />
                 </div>
+
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-1.5">
                     <span class="px-2 py-0.5 rounded bg-[#D8A85A]/15 border border-[#D8A85A]/50 text-[10px] font-extrabold uppercase tracking-wider text-[#D8A85A]">Owner</span>
                     <span class="px-2 py-0.5 rounded bg-[#1D1913] border border-[#3A3122] text-[10px] font-semibold text-[#B8B2A6]">Anime</span>
                   </div>
                   <h2 class="font-serif-title text-lg sm:text-xl font-extrabold text-[#F5F2EB] truncate mt-1">LYTHNESS</h2>
-                  <a href="https://tiktok.com/@ness.senpai" target="_blank" rel="noopener noreferrer" class="text-xs text-[#D8A85A] hover:underline font-medium truncate inline-block">@ness.senpai</a>
+                  <a href="https://tiktok.com/@ness.senpai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-[#D8A85A] hover:underline font-medium truncate">
+                    <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    <span>@ness.senpai</span>
+                  </a>
                 </div>
               </div>
 
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#241E14] border border-[#D8A85A]/50 text-[10px] font-bold text-[#D8A85A] shrink-0">
-                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#241E14] border border-[#D8A85A]/50 text-[10px] font-bold text-[#D8A85A] whitespace-nowrap shrink-0">
+                <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                 <span>Verified</span>
               </span>
             </div>
@@ -258,29 +290,35 @@
                 Founder &amp; Owner of AMBANIMESQD. Specializing in atmospheric anime colour grading, tone curve calibration, and signature dark cinematic aesthetics.
               </p>
 
-              <div class="grid grid-cols-2 gap-2.5">
-                <div class="bg-[#110F0C] border border-[#2C2519] rounded-xl px-3 py-2">
-                  <div class="text-[10px] uppercase tracking-wider text-[#8E877B]">Editing Strength</div>
-                  <div class="text-xs font-bold text-[#F5F2EB] mt-0.5 truncate">Colour Grading (CC)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="bg-[#110F0C] border border-[#2C2519] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <div class="min-w-0">
+                    <div class="text-[10px] uppercase tracking-wider text-[#8E877B]">Editing Strength</div>
+                    <div class="text-xs font-bold text-[#F5F2EB] mt-0.5 truncate">Colour Grading (CC)</div>
+                  </div>
                 </div>
-                <div class="bg-[#110F0C] border border-[#2C2519] rounded-xl px-3 py-2">
-                  <div class="text-[10px] uppercase tracking-wider text-[#8E877B]">Software</div>
-                  <div class="text-xs font-bold text-[#F5F2EB] mt-0.5 truncate">CapCut &amp; Alight Motion</div>
+                <div class="bg-[#110F0C] border border-[#2C2519] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  <div class="min-w-0">
+                    <div class="text-[10px] uppercase tracking-wider text-[#8E877B]">Software</div>
+                    <div class="text-xs font-bold text-[#F5F2EB] mt-0.5 truncate">CapCut &amp; Alight Motion</div>
+                  </div>
                 </div>
               </div>
             </div>
 
             <!-- INTERACTIVE COLOUR GRADING COMPARISON LAB -->
             <div class="bg-[#100E0B] border border-[#3A3122] rounded-xl p-3.5 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#D8A85A]">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
                   <span>CC Comparison Lab</span>
                 </span>
-                <div class="flex items-center gap-1">
-                  <button type="button" data-cc-tab data-creator-id="creator-001" data-cc-index="0" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#1C1812] text-[#B8B2A6] hover:text-[#F5F2EB] border border-[#2C2519] transition">Original</button>
-                  <button type="button" data-cc-tab data-creator-id="creator-001" data-cc-index="1" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#D8A85A] text-[#11100D] border border-[#D8A85A] transition">Cinema CC</button>
-                  <button type="button" data-cc-tab data-creator-id="creator-001" data-cc-index="2" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#1C1812] text-[#B8B2A6] hover:text-[#F5F2EB] border border-[#2C2519] transition">Dark Blue CC</button>
+                <div class="grid grid-cols-3 gap-1 w-full sm:w-auto">
+                  <button type="button" data-cc-tab data-creator-id="creator-001" data-cc-index="0" class="min-h-[32px] px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#1C1812] text-[#B8B2A6] hover:text-[#F5F2EB] border border-[#2C2519] whitespace-nowrap transition">Original</button>
+                  <button type="button" data-cc-tab data-creator-id="creator-001" data-cc-index="1" class="min-h-[32px] px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#D8A85A] text-[#11100D] border border-[#D8A85A] whitespace-nowrap transition">Cinema CC</button>
+                  <button type="button" data-cc-tab data-creator-id="creator-001" data-cc-index="2" class="min-h-[32px] px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#1C1812] text-[#B8B2A6] hover:text-[#F5F2EB] border border-[#2C2519] whitespace-nowrap transition">Dark Blue CC</button>
                 </div>
               </div>
 
@@ -301,12 +339,15 @@
                     class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
                   />
                 </div>
-                <div class="p-2.5 bg-[#14120E] border-t border-[#2C2519] flex items-center justify-between gap-2">
+                <div class="p-2.5 sm:p-3 bg-[#14120E] border-t border-[#2C2519] flex items-center justify-between gap-2.5">
                   <div class="min-w-0">
                     <div data-cc-title="creator-001" class="text-xs font-bold text-[#F5F2EB] truncate">Cinema Colour Grading — LYTHNESS</div>
                     <div data-cc-caption="creator-001" class="text-[11px] text-[#9E988C] truncate">Warm Cinematic Tone &amp; Contrast Calibration by @ness.senpai</div>
                   </div>
-                  <span class="px-2 py-1 rounded bg-[#241E14] text-[10px] font-bold text-[#D8A85A] shrink-0">Perbesar</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#241E14] border border-[#D8A85A]/45 text-[10px] font-bold text-[#D8A85A] whitespace-nowrap shrink-0">
+                    <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                    <span>Perbesar</span>
+                  </span>
                 </div>
               </button>
             </div>
@@ -314,9 +355,9 @@
             <!-- FEATURED TIKTOK VIDEO SHOWCASE -->
             <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-3.5 flex items-center justify-between gap-3">
               <div class="min-w-0">
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-[#D8A85A]">Featured Work</span>
-                  <span class="px-2 py-0.5 rounded-full bg-[#D8A85A]/15 text-[#D8A85A] text-[10px] font-extrabold">3.2M Views</span>
+                  <span class="px-2 py-0.5 rounded-full bg-[#D8A85A]/15 text-[#D8A85A] text-[10px] font-extrabold whitespace-nowrap">3.2M Views</span>
                 </div>
                 <div class="text-xs sm:text-sm font-bold text-[#F5F2EB] truncate mt-0.5">Signature Colour Grading Showcase</div>
               </div>
@@ -328,9 +369,9 @@
                 data-video-url="https://www.tiktok.com/@ness.senpai/video/7582869525507411220?_r=1&_t=ZS-9C2BcB2LVEF"
                 data-creator-name="LYTHNESS (@ness.senpai)"
                 data-views="3.2M"
-                class="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs font-bold shrink-0 transition"
+                class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs font-bold whitespace-nowrap shrink-0 transition"
               >
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                 <span>Putar</span>
               </button>
             </div>
@@ -345,12 +386,14 @@
           </div>
 
           <!-- Footer Actions -->
-          <div class="pt-3 border-t border-[#2C2519] flex items-center justify-between gap-2">
-            <a href="https://tiktok.com/@ness.senpai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-[#1E1A13] border border-[#D8A85A]/60 hover:bg-[#D8A85A] text-[#D8A85A] hover:text-[#11100D] text-xs font-bold transition">
+          <div class="pt-3.5 border-t border-[#2C2519] flex flex-wrap items-center justify-between gap-2.5">
+            <a href="https://tiktok.com/@ness.senpai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-[#1E1A13] border border-[#D8A85A]/60 hover:bg-[#D8A85A] text-[#D8A85A] hover:text-[#11100D] text-xs font-bold whitespace-nowrap transition">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
               <span>Profil TikTok</span>
             </a>
-            <a href="./index.html#bahan-edit" class="text-xs font-semibold text-[#D8A85A] hover:underline">
-              Unduh Preset CC Kurasi →
+            <a href="./index.html#bahan-edit" class="inline-flex items-center gap-1 text-xs font-semibold text-[#D8A85A] hover:underline whitespace-nowrap">
+              <span>Unduh Preset CC Kurasi</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
           </div>
         </article>
@@ -361,21 +404,36 @@
             <!-- Header Profil & Role Badge -->
             <div class="flex items-start justify-between gap-3 border-b border-[#2C2519] pb-4">
               <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#2B2316] to-[#15120D] border border-[#D8A85A]/80 flex items-center justify-center font-serif-title text-lg sm:text-xl font-extrabold text-[#D8A85A] shadow-inner shrink-0">
-                  RZ
+                <!-- Avatar Container: Monogram + Auto TikTok Profile Photo -->
+                <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#2B2316] to-[#15120D] border border-[#D8A85A]/85 flex items-center justify-center font-serif-title text-lg sm:text-xl font-extrabold text-[#D8A85A] shadow-inner overflow-hidden shrink-0">
+                  <span>RZ</span>
+                  <img
+                    data-tiktok-avatar="riza.dryzxie"
+                    src="https://unavatar.io/tiktok/riza.dryzxie?fallback=false"
+                    width="56"
+                    height="56"
+                    alt="Foto Profil TikTok Riza (@riza.dryzxie)"
+                    onload="if(this.naturalWidth>1){this.classList.remove('opacity-0')}"
+                    onerror="this.remove()"
+                    class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300"
+                  />
                 </div>
+
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-1.5">
                     <span class="px-2 py-0.5 rounded bg-[#D8A85A]/15 border border-[#D8A85A]/50 text-[10px] font-extrabold uppercase tracking-wider text-[#D8A85A]">Admin</span>
                     <span class="px-2 py-0.5 rounded bg-[#1D1913] border border-[#3A3122] text-[10px] font-semibold text-[#B8B2A6]">Anime</span>
                   </div>
                   <h2 class="font-serif-title text-lg sm:text-xl font-extrabold text-[#F5F2EB] truncate mt-1">Riza</h2>
-                  <a href="https://tiktok.com/@riza.dryzxie" target="_blank" rel="noopener noreferrer" class="text-xs text-[#D8A85A] hover:underline font-medium truncate inline-block">@riza.dryzxie</a>
+                  <a href="https://tiktok.com/@riza.dryzxie" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-[#D8A85A] hover:underline font-medium truncate">
+                    <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    <span>@riza.dryzxie</span>
+                  </a>
                 </div>
               </div>
 
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#241E14] border border-[#D8A85A]/50 text-[10px] font-bold text-[#D8A85A] shrink-0">
-                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#241E14] border border-[#D8A85A]/50 text-[10px] font-bold text-[#D8A85A] whitespace-nowrap shrink-0">
+                <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                 <span>Verified</span>
               </span>
             </div>
@@ -386,21 +444,30 @@
                 Community Admin at AMBANIMESQD. Focused on seamless anime transitions, rhythmic pacing, and high-energy visual flow.
               </p>
 
-              <div class="grid grid-cols-2 gap-2.5">
-                <div class="bg-[#110F0C] border border-[#2C2519] rounded-xl px-3 py-2">
-                  <div class="text-[10px] uppercase tracking-wider text-[#8E877B]">Editing Strength</div>
-                  <div class="text-xs font-bold text-[#F5F2EB] mt-0.5 truncate">Seamless Transitions</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="bg-[#110F0C] border border-[#2C2519] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <div class="min-w-0">
+                    <div class="text-[10px] uppercase tracking-wider text-[#8E877B]">Editing Strength</div>
+                    <div class="text-xs font-bold text-[#F5F2EB] mt-0.5 truncate">Seamless Transitions</div>
+                  </div>
                 </div>
-                <div class="bg-[#110F0C] border border-[#2C2519] rounded-xl px-3 py-2">
-                  <div class="text-[10px] uppercase tracking-wider text-[#8E877B]">Software</div>
-                  <div class="text-xs font-bold text-[#F5F2EB] mt-0.5 truncate">CapCut &amp; Alight Motion</div>
+                <div class="bg-[#110F0C] border border-[#2C2519] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  <div class="min-w-0">
+                    <div class="text-[10px] uppercase tracking-wider text-[#8E877B]">Software</div>
+                    <div class="text-xs font-bold text-[#F5F2EB] mt-0.5 truncate">CapCut &amp; Alight Motion</div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <!-- EDITORIAL FOCUS PANEL (WHEN NO CC GALLERY) -->
+            <!-- EDITORIAL FOCUS PANEL -->
             <div class="bg-[#100E0B] border border-[#2C2519] rounded-xl p-4 space-y-2">
-              <div class="text-[10px] font-bold uppercase tracking-widest text-[#D8A85A]">Signature Style &amp; Role</div>
+              <div class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#D8A85A]">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span>Signature Style &amp; Role</span>
+              </div>
               <p class="text-xs text-[#9E988C] leading-relaxed">
                 Mengawal kurasi ritme transisi, sinkronisasi beat audio, serta koordinasi proyek kolaborasi Multi-Editor Project (MEP) di server Discord AMBANIMESQD.
               </p>
@@ -409,9 +476,9 @@
             <!-- FEATURED TIKTOK VIDEO SHOWCASE -->
             <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-3.5 flex items-center justify-between gap-3">
               <div class="min-w-0">
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-[#D8A85A]">Featured Work</span>
-                  <span class="px-2 py-0.5 rounded-full bg-[#D8A85A]/15 text-[#D8A85A] text-[10px] font-extrabold">3.1K Views</span>
+                  <span class="px-2 py-0.5 rounded-full bg-[#D8A85A]/15 text-[#D8A85A] text-[10px] font-extrabold whitespace-nowrap">3.1K Views</span>
                 </div>
                 <div class="text-xs sm:text-sm font-bold text-[#F5F2EB] truncate mt-0.5">Featured Transition Edit</div>
               </div>
@@ -423,9 +490,9 @@
                 data-video-url="https://www.tiktok.com/@riza.dryzxie/video/7612050083135245586?_r=1&_t=ZS-9C1yfvvqT28"
                 data-creator-name="Riza (@riza.dryzxie)"
                 data-views="3.1K"
-                class="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs font-bold shrink-0 transition"
+                class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs font-bold whitespace-nowrap shrink-0 transition"
               >
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                 <span>Putar</span>
               </button>
             </div>
@@ -440,12 +507,14 @@
           </div>
 
           <!-- Footer Actions -->
-          <div class="pt-3 border-t border-[#2C2519] flex items-center justify-between gap-2">
-            <a href="https://tiktok.com/@riza.dryzxie" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-[#1E1A13] border border-[#D8A85A]/60 hover:bg-[#D8A85A] text-[#D8A85A] hover:text-[#11100D] text-xs font-bold transition">
+          <div class="pt-3.5 border-t border-[#2C2519] flex flex-wrap items-center justify-between gap-2.5">
+            <a href="https://tiktok.com/@riza.dryzxie" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-[#1E1A13] border border-[#D8A85A]/60 hover:bg-[#D8A85A] text-[#D8A85A] hover:text-[#11100D] text-xs font-bold whitespace-nowrap transition">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
               <span>Profil TikTok</span>
             </a>
-            <a href="https://discord.gg/TYUWxbkYMs" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#D8A85A] hover:underline">
-              Kolaborasi MEP di Discord →
+            <a href="https://discord.gg/TYUWxbkYMs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-[#D8A85A] hover:underline whitespace-nowrap">
+              <span>Kolaborasi MEP di Discord</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
           </div>
         </article>
@@ -454,10 +523,11 @@
     </section>
 
     <!-- BANNER KONVERSI KE SERVER DISCORD -->
-    <section class="bg-gradient-to-br from-[#1E1911] to-[#13110D] border border-[#D8A85A]/60 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 gold-glow">
+    <section class="bg-gradient-to-br from-[#1E1911] to-[#13110D] border border-[#D8A85A]/60 rounded-2xl p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 gold-glow">
       <div class="space-y-2 max-w-2xl">
-        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-[#D8A85A]">
-          OPEN MEMBER &amp; CREATOR SPOTLIGHT
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#D8A85A]">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"/></svg>
+          <span>OPEN MEMBER &amp; CREATOR SPOTLIGHT</span>
         </span>
         <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-[#F5F2EB]">
           Ingin Karya &amp; Preset CC Anda Tampil di Vault Eksklusif Ini?
@@ -468,10 +538,11 @@
       </div>
 
       <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
-        <a href="https://discord.gg/TYUWxbkYMs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs sm:text-sm font-bold shadow-lg transition">
+        <a href="https://discord.gg/TYUWxbkYMs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs sm:text-sm font-bold whitespace-nowrap shadow-lg transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
           <span>Gabung Server Discord</span>
         </a>
-        <a href="./index.html#open-member" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-xl bg-[#1A1813] border border-[#3A3122] hover:border-[#D8A85A] text-[#F5F2EB] text-xs sm:text-sm font-semibold transition">
+        <a href="./index.html#open-member" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-xl bg-[#1A1813] border border-[#3A3122] hover:border-[#D8A85A] text-[#F5F2EB] text-xs sm:text-sm font-semibold whitespace-nowrap transition">
           Syarat Kurasi Kreator
         </a>
       </div>
@@ -498,39 +569,52 @@
     </div>
   </footer>
 
-  <!-- MODAL LIGHTBOX KOMPARASI COLOUR GRADING (CC) -->
-  <div id="cc-modal" class="fixed inset-0 z-50 hidden bg-black/88 backdrop-blur-sm p-4 flex items-center justify-center">
-    <div onclick="event.stopPropagation()" class="relative max-w-2xl w-full bg-[#161410] border border-[#D8A85A]/70 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-2xl">
+  <!-- MODAL LIGHTBOX KOMPARASI COLOUR GRADING (CC) — FIXED CLICK & RESPONSIVE SEGMENTED TABS -->
+  <div id="cc-modal" class="fixed inset-0 z-50 hidden bg-black/88 backdrop-blur-sm p-3 sm:p-4 flex items-center justify-center">
+    <div class="relative max-w-2xl w-full bg-[#161410] border border-[#D8A85A]/70 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <!-- Top Header Modal -->
       <div class="flex items-center justify-between gap-2 border-b border-[#2C2519] pb-3">
-        <div class="flex flex-wrap items-center gap-1.5" id="cc-modal-tabs"></div>
-        <button type="button" id="cc-modal-close" class="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs font-bold shrink-0 transition">
+        <div class="inline-flex items-center gap-2 min-w-0">
+          <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          <span class="font-serif-title text-xs sm:text-sm font-bold text-[#D8A85A] tracking-wider truncate">CC Comparison Lab</span>
+        </div>
+        <button type="button" id="cc-modal-close" class="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs font-bold whitespace-nowrap shrink-0 transition">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           <span>Tutup</span>
         </button>
       </div>
+
+      <!-- Segmented Control Tabs (Original / Cinema CC / Dark Blue CC) -->
+      <div id="cc-modal-tabs" class="grid grid-cols-3 gap-1.5 bg-[#0E0D0A] p-1.5 rounded-xl border border-[#2C2519]"></div>
+
+      <!-- Preview Image -->
       <div class="rounded-xl overflow-hidden bg-[#0A0907] border border-[#2C2519]">
-        <img id="cc-modal-img" src="" alt="Preview Colour Grading" class="w-full max-h-[65vh] object-contain mx-auto" />
+        <img id="cc-modal-img" src="" alt="Preview Colour Grading" class="w-full max-h-[58vh] object-contain mx-auto" />
       </div>
-      <div>
+
+      <!-- Title & Caption -->
+      <div class="space-y-1">
         <h3 id="cc-modal-title" class="text-sm sm:text-base font-bold text-[#F5F2EB]"></h3>
-        <p id="cc-modal-caption" class="text-xs text-[#B8B2A6] mt-0.5"></p>
+        <p id="cc-modal-caption" class="text-xs text-[#B8B2A6] leading-relaxed"></p>
       </div>
     </div>
   </div>
 
   <!-- MODAL PEMUTAR VIDEO TIKTOK -->
-  <div id="video-modal" class="fixed inset-0 z-50 hidden bg-black/88 backdrop-blur-sm p-4 flex items-center justify-center">
-    <div onclick="event.stopPropagation()" class="relative max-w-md w-full bg-[#161410] border border-[#D8A85A]/70 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-2xl">
+  <div id="video-modal" class="fixed inset-0 z-50 hidden bg-black/88 backdrop-blur-sm p-3 sm:p-4 flex items-center justify-center">
+    <div class="relative max-w-md w-full bg-[#161410] border border-[#D8A85A]/70 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-2xl">
       <div class="flex items-center justify-between gap-2 border-b border-[#2C2519] pb-3">
         <div class="min-w-0">
           <div id="video-modal-creator" class="text-[11px] font-bold text-[#D8A85A] truncate"></div>
           <h3 id="video-modal-title" class="text-sm font-bold text-[#F5F2EB] truncate"></h3>
         </div>
-        <button type="button" id="video-modal-close" class="inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded-lg bg-[#1E1A13] border border-[#3A3122] hover:border-[#D8A85A] text-xs font-bold text-[#F5F2EB] shrink-0 transition">
+        <button type="button" id="video-modal-close" class="inline-flex items-center justify-center gap-1 min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#1E1A13] border border-[#3A3122] hover:border-[#D8A85A] text-xs font-bold text-[#F5F2EB] whitespace-nowrap shrink-0 transition">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           <span>Tutup</span>
         </button>
       </div>
 
-      <div class="w-full aspect-[9/15] max-h-[65vh] rounded-xl overflow-hidden bg-[#0A0907] border border-[#2C2519]">
+      <div class="w-full aspect-[9/15] max-h-[62vh] rounded-xl overflow-hidden bg-[#0A0907] border border-[#2C2519]">
         <iframe
           id="video-modal-iframe"
           src=""
@@ -542,17 +626,20 @@
       </div>
 
       <div class="flex items-center justify-between gap-2 pt-1">
-        <span id="video-modal-views" class="text-xs font-bold text-[#D8A85A]"></span>
-        <a id="video-modal-external" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-1.5 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs font-bold transition">
-          <span>Buka di Aplikasi TikTok</span>
+        <span id="video-modal-views" class="text-xs font-bold text-[#D8A85A] truncate"></span>
+        <a id="video-modal-external" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs font-bold whitespace-nowrap shrink-0 transition">
+          <span>Buka di TikTok</span>
         </a>
       </div>
     </div>
   </div>
 
-  <!-- SCRIPT INTERAKTIF (CC COMPARISON LAB, TIKTOK EMBED MODAL & creators.json HYDRATION) -->
+  <!-- SCRIPT INTERAKTIF (AUTO TIKTOK AVATAR, CC COMPARISON LAB, TIKTOK EMBED MODAL & creators.json) -->
   <script>
-    // Data default selaras dengan creators.json agar tombol interaktif langsung aktif seketika
+    const AVATAR_CACHE_KEY = 'ambanimesqd_tiktok_avatars_v1';
+    const AVATAR_CACHE_TTL = 24 * 60 * 60 * 1000; // 24 jam
+
+    // Data default selaras dengan creators.json
     let creatorsData = [
       {
         id: 'creator-001',
@@ -627,10 +714,73 @@
       }[m]));
     }
 
+    function cleanHandle(username) {
+      return String(username || '').trim().replace(/^@+/, '').toLowerCase();
+    }
+
     function getInitials(name) {
       const parts = String(name || 'AM').trim().split(/\s+/);
       if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
       return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function getAvatarCache() {
+      try {
+        return JSON.parse(localStorage.getItem(AVATAR_CACHE_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function setAvatarCache(handle, url) {
+      try {
+        const cache = getAvatarCache();
+        cache[handle] = { url, ts: Date.now() };
+        localStorage.setItem(AVATAR_CACHE_KEY, JSON.stringify(cache));
+      } catch (e) {}
+    }
+
+    // Otomatis ambil foto profil TikTok untuk setiap kreator di halaman
+    async function hydrateTikTokAvatars() {
+      const imgs = document.querySelectorAll('img[data-tiktok-avatar]');
+      const cache = getAvatarCache();
+
+      imgs.forEach(async (img) => {
+        const handle = cleanHandle(img.dataset.tiktokAvatar);
+        if (!handle) return;
+
+        // 1. Cek cache lokal terlebih dahulu
+        const cached = cache[handle];
+        if (cached && cached.url && (Date.now() - cached.ts < AVATAR_CACHE_TTL)) {
+          img.src = cached.url;
+          img.classList.remove('opacity-0');
+          return;
+        }
+
+        // 2. Fallback proxy untuk mengekstrak avatarLarger/avatarMedium langsung dari halaman profil TikTok
+        try {
+          const profileUrl = encodeURIComponent(`https://www.tiktok.com/@${handle}`);
+          const res = await fetch(`https://api.allorigins.win/get?url=${profileUrl}`);
+          if (!res.ok) return;
+          const data = await res.json();
+          const html = data.contents || '';
+
+          const match = html.match(/"avatarLarger"\s*:\s*"([^"]+)"/) || html.match(/"avatarMedium"\s*:\s*"([^"]+)"/);
+          if (match && match[1]) {
+            const decodedUrl = match[1].replace(/\\u002F/g, '/').replace(/\\/g, '');
+            if (decodedUrl.startsWith('http')) {
+              setAvatarCache(handle, decodedUrl);
+              // Perbarui gambar jika masih ada di DOM
+              document.querySelectorAll(`img[data-tiktok-avatar="${handle}"]`).forEach((targetImg) => {
+                targetImg.src = decodedUrl;
+                targetImg.classList.remove('opacity-0');
+              });
+            }
+          }
+        } catch (e) {
+          // Tetap biarkan unavatar.io atau monogram bekerja jika proxy dibatasi
+        }
+      });
     }
 
     function renderCreators(list) {
@@ -648,12 +798,15 @@
         return;
       }
 
+      const cache = getAvatarCache();
+
       grid.innerHTML = list.map((c) => {
         const id = escapeHtml(c.id || '');
         const name = escapeHtml(c.displayName || 'Creator');
         const handleRaw = c.tiktokUsername || '';
         const handle = handleRaw.startsWith('@') ? handleRaw : (handleRaw ? '@' + handleRaw : '');
-        const tiktokUrl = escapeHtml(c.tiktokUrl || 'https://www.tiktok.com/@officialambanime');
+        const cleanUser = cleanHandle(handleRaw);
+        const tiktokUrl = escapeHtml(c.tiktokUrl || (cleanUser ? `https://www.tiktok.com/@${cleanUser}` : 'https://www.tiktok.com/@officialambanime'));
         const role = escapeHtml(c.serverRole || 'Creator');
         const specialty = escapeHtml(c.specialty || 'Anime');
         const strength = escapeHtml(c.editingStrength || 'Anime Edit');
@@ -664,29 +817,49 @@
         const featured = Array.isArray(c.featuredVideos) && c.featuredVideos.length > 0 ? c.featuredVideos[0] : null;
         const initials = escapeHtml(getInitials(c.displayName));
 
-        const avatarHtml = c.avatar
-          ? `<img src="${escapeHtml(c.avatar)}" width="56" height="56" alt="${name}" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border border-[#D8A85A]/80 object-cover bg-[#1C1812] shrink-0" />`
-          : `<div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#2B2316] to-[#15120D] border border-[#D8A85A]/80 flex items-center justify-center font-serif-title text-lg sm:text-xl font-extrabold text-[#D8A85A] shadow-inner shrink-0">${initials}</div>`;
+        // Tentukan sumber avatar: manual avatar di JSON -> cache lokal -> auto-fetch TikTok via unavatar.io + proxy
+        const cachedUrl = (cleanUser && cache[cleanUser] && (Date.now() - cache[cleanUser].ts < AVATAR_CACHE_TTL))
+          ? cache[cleanUser].url
+          : '';
+        const resolvedAvatarSrc = c.avatar ? escapeHtml(c.avatar) : (cachedUrl ? escapeHtml(cachedUrl) : (cleanUser ? `https://unavatar.io/tiktok/${encodeURIComponent(cleanUser)}?fallback=false` : ''));
+        const imgOpacityClass = (c.avatar || cachedUrl) ? 'opacity-100' : 'opacity-0';
 
-        // Default CC index: pilih index 1 (Cinema CC) jika ada, kalau tidak index 0
+        const avatarHtml = `
+          <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#2B2316] to-[#15120D] border border-[#D8A85A]/85 flex items-center justify-center font-serif-title text-lg sm:text-xl font-extrabold text-[#D8A85A] shadow-inner overflow-hidden shrink-0">
+            <span>${initials}</span>
+            ${resolvedAvatarSrc ? `
+              <img
+                data-tiktok-avatar="${escapeHtml(cleanUser)}"
+                src="${resolvedAvatarSrc}"
+                width="56"
+                height="56"
+                alt="Foto Profil TikTok ${name}"
+                onload="if(this.naturalWidth>1){this.classList.remove('opacity-0')}"
+                onerror="this.remove()"
+                class="absolute inset-0 w-full h-full object-cover ${imgOpacityClass} transition-opacity duration-300"
+              />
+            ` : ''}
+          </div>
+        `;
+
         const defaultCcIdx = ccGallery.length > 1 ? 1 : 0;
         const activeCc = ccGallery[defaultCcIdx];
 
         const ccSectionHtml = ccGallery.length > 0
           ? `
             <div class="bg-[#100E0B] border border-[#3A3122] rounded-xl p-3.5 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#D8A85A]">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
                   <span>CC Comparison Lab</span>
                 </span>
-                <div class="flex flex-wrap items-center gap-1">
+                <div class="grid grid-cols-3 gap-1 w-full sm:w-auto">
                   ${ccGallery.map((item, idx) => {
                     const isActive = idx === defaultCcIdx;
                     const activeCls = isActive
                       ? 'bg-[#D8A85A] text-[#11100D] border-[#D8A85A]'
                       : 'bg-[#1C1812] text-[#B8B2A6] hover:text-[#F5F2EB] border-[#2C2519]';
-                    return `<button type="button" data-cc-tab data-creator-id="${id}" data-cc-index="${idx}" class="px-2.5 py-1 rounded-lg text-[10px] font-bold border transition ${activeCls}">${escapeHtml(item.label)}</button>`;
+                    return `<button type="button" data-cc-tab data-creator-id="${id}" data-cc-index="${idx}" class="min-h-[32px] px-2.5 py-1 rounded-lg text-[10px] font-bold border whitespace-nowrap transition ${activeCls}">${escapeHtml(item.label)}</button>`;
                   }).join('')}
                 </div>
               </div>
@@ -708,19 +881,25 @@
                     class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
                   />
                 </div>
-                <div class="p-2.5 bg-[#14120E] border-t border-[#2C2519] flex items-center justify-between gap-2">
+                <div class="p-2.5 sm:p-3 bg-[#14120E] border-t border-[#2C2519] flex items-center justify-between gap-2.5">
                   <div class="min-w-0">
                     <div data-cc-title="${id}" class="text-xs font-bold text-[#F5F2EB] truncate">${escapeHtml(activeCc.title)}</div>
                     <div data-cc-caption="${id}" class="text-[11px] text-[#9E988C] truncate">${escapeHtml(activeCc.caption)}</div>
                   </div>
-                  <span class="px-2 py-1 rounded bg-[#241E14] text-[10px] font-bold text-[#D8A85A] shrink-0">Perbesar</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#241E14] border border-[#D8A85A]/45 text-[10px] font-bold text-[#D8A85A] whitespace-nowrap shrink-0">
+                    <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                    <span>Perbesar</span>
+                  </span>
                 </div>
               </button>
             </div>
           `
           : `
             <div class="bg-[#100E0B] border border-[#2C2519] rounded-xl p-4 space-y-2">
-              <div class="text-[10px] font-bold uppercase tracking-widest text-[#D8A85A]">Signature Style &amp; Role</div>
+              <div class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#D8A85A]">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span>Signature Style &amp; Role</span>
+              </div>
               <p class="text-xs text-[#9E988C] leading-relaxed">
                 Mengawal kurasi ritme transisi, sinkronisasi beat audio, serta koordinasi proyek kolaborasi Multi-Editor Project (MEP) di server Discord AMBANIMESQD.
               </p>
@@ -731,9 +910,9 @@
           ? `
             <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-3.5 flex items-center justify-between gap-3">
               <div class="min-w-0">
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-[#D8A85A]">Featured Work</span>
-                  ${featured.views ? `<span class="px-2 py-0.5 rounded-full bg-[#D8A85A]/15 text-[#D8A85A] text-[10px] font-extrabold">${escapeHtml(featured.views)} Views</span>` : ''}
+                  ${featured.views ? `<span class="px-2 py-0.5 rounded-full bg-[#D8A85A]/15 text-[#D8A85A] text-[10px] font-extrabold whitespace-nowrap">${escapeHtml(featured.views)} Views</span>` : ''}
                 </div>
                 <div class="text-xs sm:text-sm font-bold text-[#F5F2EB] truncate mt-0.5">${escapeHtml(featured.title)}</div>
               </div>
@@ -745,9 +924,9 @@
                 data-video-url="${escapeHtml(featured.tiktokUrl || tiktokUrl)}"
                 data-creator-name="${name} (${escapeHtml(handle)})"
                 data-views="${escapeHtml(featured.views || '')}"
-                class="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs font-bold shrink-0 transition"
+                class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs font-bold whitespace-nowrap shrink-0 transition"
               >
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                 <span>Putar</span>
               </button>
             </div>
@@ -755,8 +934,8 @@
           : '';
 
         const secondaryLink = ccGallery.length > 0
-          ? `<a href="./index.html#bahan-edit" class="text-xs font-semibold text-[#D8A85A] hover:underline">Unduh Preset CC Kurasi →</a>`
-          : `<a href="https://discord.gg/TYUWxbkYMs" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#D8A85A] hover:underline">Kolaborasi MEP di Discord →</a>`;
+          ? `<a href="./index.html#bahan-edit" class="inline-flex items-center gap-1 text-xs font-semibold text-[#D8A85A] hover:underline whitespace-nowrap"><span>Unduh Preset CC Kurasi</span><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>`
+          : `<a href="https://discord.gg/TYUWxbkYMs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-[#D8A85A] hover:underline whitespace-nowrap"><span>Kolaborasi MEP di Discord</span><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>`;
 
         return `
           <article data-creator-id="${id}" class="luxury-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between space-y-5">
@@ -770,12 +949,15 @@
                       <span class="px-2 py-0.5 rounded bg-[#1D1913] border border-[#3A3122] text-[10px] font-semibold text-[#B8B2A6]">${specialty}</span>
                     </div>
                     <h2 class="font-serif-title text-lg sm:text-xl font-extrabold text-[#F5F2EB] truncate mt-1">${name}</h2>
-                    <a href="${tiktokUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-[#D8A85A] hover:underline font-medium truncate inline-block">${escapeHtml(handle)}</a>
+                    <a href="${tiktokUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-[#D8A85A] hover:underline font-medium truncate">
+                      <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                      <span>${escapeHtml(handle)}</span>
+                    </a>
                   </div>
                 </div>
 
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#241E14] border border-[#D8A85A]/50 text-[10px] font-bold text-[#D8A85A] shrink-0">
-                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#241E14] border border-[#D8A85A]/50 text-[10px] font-bold text-[#D8A85A] whitespace-nowrap shrink-0">
+                  <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                   <span>Verified</span>
                 </span>
               </div>
@@ -783,14 +965,20 @@
               <div class="space-y-3">
                 <p class="text-xs sm:text-sm text-[#C8C2B6] leading-relaxed">${bio}</p>
 
-                <div class="grid grid-cols-2 gap-2.5">
-                  <div class="bg-[#110F0C] border border-[#2C2519] rounded-xl px-3 py-2">
-                    <div class="text-[10px] uppercase tracking-wider text-[#8E877B]">Editing Strength</div>
-                    <div class="text-xs font-bold text-[#F5F2EB] mt-0.5 truncate">${strength}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="bg-[#110F0C] border border-[#2C2519] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <div class="min-w-0">
+                      <div class="text-[10px] uppercase tracking-wider text-[#8E877B]">Editing Strength</div>
+                      <div class="text-xs font-bold text-[#F5F2EB] mt-0.5 truncate">${strength}</div>
+                    </div>
                   </div>
-                  <div class="bg-[#110F0C] border border-[#2C2519] rounded-xl px-3 py-2">
-                    <div class="text-[10px] uppercase tracking-wider text-[#8E877B]">Software</div>
-                    <div class="text-xs font-bold text-[#F5F2EB] mt-0.5 truncate">${software}</div>
+                  <div class="bg-[#110F0C] border border-[#2C2519] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    <div class="min-w-0">
+                      <div class="text-[10px] uppercase tracking-wider text-[#8E877B]">Software</div>
+                      <div class="text-xs font-bold text-[#F5F2EB] mt-0.5 truncate">${software}</div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -806,8 +994,9 @@
               </div>
             </div>
 
-            <div class="pt-3 border-t border-[#2C2519] flex items-center justify-between gap-2">
-              <a href="${tiktokUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-[#1E1A13] border border-[#D8A85A]/60 hover:bg-[#D8A85A] text-[#D8A85A] hover:text-[#11100D] text-xs font-bold transition">
+            <div class="pt-3.5 border-t border-[#2C2519] flex flex-wrap items-center justify-between gap-2.5">
+              <a href="${tiktokUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-[#1E1A13] border border-[#D8A85A]/60 hover:bg-[#D8A85A] text-[#D8A85A] hover:text-[#11100D] text-xs font-bold whitespace-nowrap transition">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
                 <span>Profil TikTok</span>
               </a>
               ${secondaryLink}
@@ -815,6 +1004,8 @@
           </article>
         `;
       }).join('');
+
+      hydrateTikTokAvatars();
     }
 
     // Switch Tab Komparasi CC di dalam kartu kreator
@@ -858,9 +1049,9 @@
 
       tabsContainer.innerHTML = creator.ccGallery.map((item, idx) => {
         const active = idx === ccIndex
-          ? 'bg-[#D8A85A] text-[#11100D] border-[#D8A85A]'
-          : 'bg-[#1C1812] text-[#B8B2A6] hover:text-[#F5F2EB] border-[#3A3122]';
-        return `<button type="button" data-cc-modal-tab data-creator-id="${escapeHtml(creatorId)}" data-cc-index="${idx}" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${active}">${escapeHtml(item.label)}</button>`;
+          ? 'bg-[#D8A85A] text-[#11100D] shadow-sm'
+          : 'bg-transparent text-[#B8B2A6] hover:text-[#F5F2EB]';
+        return `<button type="button" data-cc-modal-tab data-creator-id="${escapeHtml(creatorId)}" data-cc-index="${idx}" class="min-h-[36px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition ${active}">${escapeHtml(item.label)}</button>`;
       }).join('');
 
       updateCcModalContent(creator, ccIndex);
@@ -878,11 +1069,11 @@
       document.querySelectorAll('[data-cc-modal-tab]').forEach((btn) => {
         const idx = parseInt(btn.dataset.ccIndex, 10);
         if (idx === ccIndex) {
-          btn.classList.remove('bg-[#1C1812]', 'text-[#B8B2A6]', 'border-[#3A3122]');
-          btn.classList.add('bg-[#D8A85A]', 'text-[#11100D]', 'border-[#D8A85A]');
+          btn.classList.remove('bg-transparent', 'text-[#B8B2A6]');
+          btn.classList.add('bg-[#D8A85A]', 'text-[#11100D]', 'shadow-sm');
         } else {
-          btn.classList.remove('bg-[#D8A85A]', 'text-[#11100D]', 'border-[#D8A85A]');
-          btn.classList.add('bg-[#1C1812]', 'text-[#B8B2A6]', 'border-[#3A3122]');
+          btn.classList.remove('bg-[#D8A85A]', 'text-[#11100D]', 'shadow-sm');
+          btn.classList.add('bg-transparent', 'text-[#B8B2A6]');
         }
       });
     }
@@ -913,7 +1104,7 @@
       modal.classList.add('hidden');
     }
 
-    // Event Delegation untuk semua tombol interaktif (bekerja pada HTML statis & hasil fetch)
+    // Event Delegation Global (Semua tombol tab CC, Lightbox, & Video Modal bekerja 100%)
     document.addEventListener('click', (e) => {
       const ccTab = e.target.closest('[data-cc-tab]');
       if (ccTab) {
@@ -947,9 +1138,17 @@
       }
     });
 
-    document.getElementById('cc-modal').addEventListener('click', closeCcModal);
+    // Tutup modal hanya jika mengklik area gelap (backdrop) di luar kotak modal
+    const ccModalEl = document.getElementById('cc-modal');
+    ccModalEl.addEventListener('click', (e) => {
+      if (e.target === ccModalEl) closeCcModal();
+    });
     document.getElementById('cc-modal-close').addEventListener('click', closeCcModal);
-    document.getElementById('video-modal').addEventListener('click', closeVideoModal);
+
+    const videoModalEl = document.getElementById('video-modal');
+    videoModalEl.addEventListener('click', (e) => {
+      if (e.target === videoModalEl) closeVideoModal();
+    });
     document.getElementById('video-modal-close').addEventListener('click', closeVideoModal);
 
     document.addEventListener('keydown', (e) => {
@@ -996,7 +1195,7 @@
       });
     });
 
-    // Sinkronisasi otomatis dengan creators.json
+    // Sinkronisasi otomatis dengan creators.json (dari builder-kreator.html)
     async function syncCreatorsJson() {
       try {
         const res = await fetch('./creators.json?t=' + Date.now());
@@ -1012,6 +1211,7 @@
       }
     }
 
+    hydrateTikTokAvatars();
     syncCreatorsJson();
   </script>
 
