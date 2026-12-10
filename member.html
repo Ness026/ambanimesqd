@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -108,12 +108,42 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       background: radial-gradient(circle at top, #241911 0%, var(--bg-dark) 65%);
       color: var(--ivory);
       font-family: "Poppins", sans-serif;
       min-height: 100vh;
       padding: 1.5rem 1rem 4rem;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid #D8A85A;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     .container { max-width: 1140px; margin: 0 auto; }
@@ -126,11 +156,14 @@
     }
 
     .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       color: var(--gold);
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 500;
-      padding: 0.4rem 0.9rem;
+      padding: 0.5rem 1rem;
       border: 1px solid var(--gold-soft);
       border-radius: 999px;
       background: rgba(27, 20, 14, 0.8);
@@ -181,6 +214,8 @@
 
     .search-box {
       flex: 1 1 260px;
+      min-width: 0;
+      min-height: 44px;
       padding: 0.65rem 1rem;
       border-radius: 10px;
       border: 1px solid var(--gold-soft);
@@ -188,7 +223,6 @@
       color: var(--ivory);
       font-family: inherit;
       font-size: 0.9rem;
-      outline: none;
     }
 
     .search-box:focus { border-color: var(--gold); }
@@ -200,7 +234,11 @@
     }
 
     .filter-btn {
-      padding: 0.45rem 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
       border-radius: 999px;
       border: 1px solid var(--gold-soft);
       background: var(--bg-card);
@@ -218,11 +256,12 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
       gap: 1.25rem;
     }
 
     .card {
+      min-width: 0;
       background: linear-gradient(160deg, #1f1710 0%, #140f0b 100%);
       border: 1px solid var(--gold-soft);
       border-radius: 14px;
@@ -242,6 +281,11 @@
       display: flex;
       align-items: center;
       gap: 0.9rem;
+      min-width: 0;
+    }
+
+    .card-top > div {
+      min-width: 0;
     }
 
     .avatar {
@@ -259,6 +303,7 @@
       color: var(--gold);
       font-weight: 600;
       letter-spacing: 0.5px;
+      font-variant-numeric: tabular-nums;
     }
 
     .member-name {
@@ -266,11 +311,13 @@
       font-weight: 600;
       color: var(--ivory);
       line-height: 1.25;
+      overflow-wrap: anywhere;
     }
 
     .member-user {
       font-size: 0.8rem;
       color: var(--muted);
+      overflow-wrap: anywhere;
     }
 
     .roles-wrap {
@@ -299,6 +346,11 @@
       border-radius: 8px;
     }
 
+    .meta-item {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
     .meta-item span {
       display: block;
       font-size: 0.7rem;
@@ -310,6 +362,7 @@
       color: #dcd5cb;
       line-height: 1.45;
       white-space: pre-line;
+      overflow-wrap: anywhere;
       border-top: 1px solid rgba(212, 175, 55, 0.14);
       padding-top: 0.65rem;
     }
@@ -336,6 +389,9 @@
     }
 
     .site-footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       color: var(--muted);
       text-decoration: none;
       transition: color 0.2s;
@@ -355,7 +411,7 @@
     <header>
       <h1>DIREKTORI MEMBER AMBANIMESQD</h1>
       <p>Arsip Kartu Identitas Resmi Anggota Komunitas</p>
-      <div class="badge-count" id="total-badge">Memuat data member...</div>
+      <div class="badge-count tabular-nums" id="total-badge">Memuat data member...</div>
     </header>
 
     <div class="controls">
@@ -450,6 +506,7 @@
         const img = document.createElement("img");
         img.className = "avatar";
         img.loading = "lazy";
+        img.decoding = "async";
         img.src = m.avatar_url || "https://cdn.discordapp.com/embed/avatars/0.png";
         img.alt = m.display_name || `Member #${m.member_number}`;
         img.onerror = () => { img.src = "https://cdn.discordapp.com/embed/avatars/0.png"; };

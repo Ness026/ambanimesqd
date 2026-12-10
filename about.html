@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -128,6 +128,10 @@
       font-family: 'Cinzel', serif;
     }
 
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
     .gold-glow {
       box-shadow: 0 0 50px -16px rgba(216, 168, 90, 0.24);
     }
@@ -147,19 +151,34 @@
 
     /* Prinsip IMK / HCI: Indikator fokus keyboard kontras tinggi */
     a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid #F2CE88;
+    button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid #D8A85A;
       outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-[#D8A85A] selection:text-[#0E0D0A]">
+<body class="min-h-screen overflow-x-hidden flex flex-col justify-between antialiased selection:bg-[#D8A85A] selection:text-[#0E0D0A]">
 
   <!-- NAVBAR RESPONSIF (IKON MASKOT ASLI PRESISI + ANTI-POTONG MOBILE) -->
   <header class="sticky top-0 z-40 bg-[#0E0D0A]/95 backdrop-blur-md border-b border-[#2C2519] px-2.5 sm:px-5 py-2.5 sm:py-3">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
       <!-- Identitas Brand dengan Crop Presisi pada Maskot Kucing Berbaret -->
-      <a href="./index.html" class="flex items-center gap-2 sm:gap-2.5 shrink-0 group py-0.5" aria-label="Beranda AMBANIMESQD">
+      <a href="./index.html" class="flex items-center gap-2 sm:gap-2.5 min-h-[44px] shrink-0 group py-0.5" aria-label="Beranda AMBANIMESQD">
         <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl p-[1.5px] bg-gradient-to-br from-[#F5D58E] via-[#C89342] to-[#8C6226] shadow-sm shrink-0">
           <div class="w-full h-full rounded-[10px] overflow-hidden bg-[#E6D3B8]">
             <img
@@ -181,21 +200,21 @@
       <nav aria-label="Navigasi Utama" class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <a
           href="./artikel/"
-          class="hidden md:inline-flex items-center justify-center min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold text-[#C4BEB2] hover:text-[#D8A85A] transition whitespace-nowrap"
+          class="hidden md:inline-flex items-center justify-center min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold text-[#C4BEB2] hover:text-[#D8A85A] transition whitespace-nowrap"
         >
           Panduan Editing
         </a>
 
         <a
           href="./jadwal.html"
-          class="hidden lg:inline-flex items-center justify-center min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-semibold text-[#C4BEB2] hover:text-[#D8A85A] transition whitespace-nowrap"
+          class="hidden lg:inline-flex items-center justify-center min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold text-[#C4BEB2] hover:text-[#D8A85A] transition whitespace-nowrap"
         >
           Jadwal Anime
         </a>
 
         <a
           href="./vault.html"
-          class="inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 py-1.5 rounded-full bg-[#1A1813] border border-[#3A3122] hover:border-[#D8A85A] active:scale-[0.98] text-[10px] sm:text-xs font-semibold text-[#D8A85A] whitespace-nowrap shrink-0 transition"
+          class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2.5 sm:px-3.5 py-1.5 rounded-full bg-[#1A1813] border border-[#3A3122] hover:border-[#D8A85A] active:scale-[0.98] text-[10px] sm:text-xs font-semibold text-[#D8A85A] whitespace-nowrap shrink-0 transition"
         >
           <svg class="w-3.5 h-3.5 hidden sm:block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
@@ -207,7 +226,7 @@
           href="https://discord.gg/TYUWxbkYMs"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#D8A85A] to-[#E6BC72] hover:from-[#e5b96e] hover:to-[#f0ca86] active:scale-[0.98] text-[#11100D] text-[10px] sm:text-xs font-bold whitespace-nowrap shrink-0 shadow-md transition"
+          class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-2.5 sm:px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#D8A85A] to-[#E6BC72] hover:from-[#e5b96e] hover:to-[#f0ca86] active:scale-[0.98] text-[#11100D] text-[10px] sm:text-xs font-bold whitespace-nowrap shrink-0 shadow-md transition"
         >
           <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
@@ -222,7 +241,7 @@
 
     <!-- BREADCRUMB VISUAL (IMK: Orientasi Lokasi Pengguna) -->
     <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-[#A39D90]">
-      <a href="./index.html" class="inline-flex items-center gap-1.5 py-1 hover:text-[#D8A85A] transition">
+      <a href="./index.html" class="inline-flex items-center gap-1.5 min-h-[44px] py-1 hover:text-[#D8A85A] transition">
         <svg class="w-3.5 h-3.5 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
           <polyline points="9 22 9 12 15 12 15 22"/>
@@ -264,18 +283,18 @@
 
       <!-- Judul & Deskripsi Kolektif -->
       <div class="space-y-2.5 max-w-2xl mx-auto">
-        <h1 class="font-serif-title text-xl sm:text-3xl md:text-[34px] font-extrabold text-[#F5F2EB] leading-tight">
+        <h1 class="font-serif-title text-xl sm:text-3xl md:text-[34px] font-extrabold text-[#F5F2EB] leading-tight break-words">
           Tentang Kolektif <span class="text-[#D8A85A]">AMBANIMESQD</span>
         </h1>
 
-        <p class="text-xs sm:text-sm text-[#C4BEB2] leading-relaxed">
+        <p class="text-xs sm:text-sm text-[#C4BEB2] leading-relaxed break-words">
           AMBANIMESQD adalah kolektif kreatif editor video anime dan kreator konten TikTok Indonesia yang berfokus pada pengembangan kualitas visual, distribusi aset editing gratis, dan kolaborasi antar-kreator tanpa sekat senioritas.
         </p>
       </div>
 
       <!-- 4 Kartu Ringkasan Identitas (IMK: Recognition Over Recall) -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-1 text-left">
-        <div class="bg-[#161410]/95 border border-[#2C2519] rounded-2xl p-3.5 sm:p-4 space-y-1">
+        <div class="bg-[#161410]/95 border border-[#2C2519] rounded-2xl p-3.5 sm:p-4 space-y-1 min-w-0">
           <div class="flex items-center gap-1.5 text-[#D8A85A]">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10"/>
@@ -283,22 +302,22 @@
             </svg>
             <span class="text-[10px] font-bold uppercase tracking-wider text-[#A39D90]">Berdiri Sejak</span>
           </div>
-          <div class="text-xs sm:text-sm font-extrabold text-[#F5F2EB]">08 Feb 2025</div>
-          <p class="text-[11px] text-[#9E988C] leading-snug">Aktif membangun ekosistem editor anime Indonesia.</p>
+          <div class="text-xs sm:text-sm font-extrabold text-[#F5F2EB] tabular-nums">08 Feb 2025</div>
+          <p class="text-[11px] text-[#9E988C] leading-snug break-words">Aktif membangun ekosistem editor anime Indonesia.</p>
         </div>
 
-        <div class="bg-[#161410]/95 border border-[#2C2519] rounded-2xl p-3.5 sm:p-4 space-y-1">
+        <div class="bg-[#161410]/95 border border-[#2C2519] rounded-2xl p-3.5 sm:p-4 space-y-1 min-w-0">
           <div class="flex items-center gap-1.5 text-[#D8A85A]">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="5 3 19 12 5 21 5 3"/>
             </svg>
             <span class="text-[10px] font-bold uppercase tracking-wider text-[#A39D90]">Standar Output</span>
           </div>
-          <div class="text-xs sm:text-sm font-extrabold text-[#F5F2EB]">1080p • 60FPS</div>
-          <p class="text-[11px] text-[#9E988C] leading-snug">Interpolasi RIFE mulus &amp; Dark Gold colour grading.</p>
+          <div class="text-xs sm:text-sm font-extrabold text-[#F5F2EB] tabular-nums">1080p • 60FPS</div>
+          <p class="text-[11px] text-[#9E988C] leading-snug break-words">Interpolasi RIFE mulus &amp; Dark Gold colour grading.</p>
         </div>
 
-        <div class="bg-[#161410]/95 border border-[#2C2519] rounded-2xl p-3.5 sm:p-4 space-y-1">
+        <div class="bg-[#161410]/95 border border-[#2C2519] rounded-2xl p-3.5 sm:p-4 space-y-1 min-w-0">
           <div class="flex items-center gap-1.5 text-[#D8A85A]">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -307,11 +326,11 @@
             </svg>
             <span class="text-[10px] font-bold uppercase tracking-wider text-[#A39D90]">Akses Resource</span>
           </div>
-          <div class="text-xs sm:text-sm font-extrabold text-[#F5F2EB]">100% Gratis</div>
-          <p class="text-[11px] text-[#9E988C] leading-snug">Preset XML/AEP, mentahan klip, dan paket SFX terbuka.</p>
+          <div class="text-xs sm:text-sm font-extrabold text-[#F5F2EB] tabular-nums">100% Gratis</div>
+          <p class="text-[11px] text-[#9E988C] leading-snug break-words">Preset XML/AEP, mentahan klip, dan paket SFX terbuka.</p>
         </div>
 
-        <div class="bg-[#161410]/95 border border-[#2C2519] rounded-2xl p-3.5 sm:p-4 space-y-1">
+        <div class="bg-[#161410]/95 border border-[#2C2519] rounded-2xl p-3.5 sm:p-4 space-y-1 min-w-0">
           <div class="flex items-center gap-1.5 text-[#D8A85A]">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
@@ -322,7 +341,7 @@
             <span class="text-[10px] font-bold uppercase tracking-wider text-[#A39D90]">Kultur Komunitas</span>
           </div>
           <div class="text-xs sm:text-sm font-extrabold text-[#F5F2EB]">Tanpa Senioritas</div>
-          <p class="text-[11px] text-[#9E988C] leading-snug">Kolaborasi MEP terbuka bagi pemula maupun veteran.</p>
+          <p class="text-[11px] text-[#9E988C] leading-snug break-words">Kolaborasi MEP terbuka bagi pemula maupun veteran.</p>
         </div>
       </div>
     </section>
@@ -358,6 +377,8 @@
                       onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g1%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23241E14%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%230E0D0A%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22120%22 height=%22120%22 fill=%22url(%23g1)%22/%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2252%22 fill=%22none%22 stroke=%22%23D8A85A%22 stroke-opacity=%220.25%22 stroke-width=%221.5%22/%3E%3Ctext x=%2260%22 y=%2268%22 text-anchor=%22middle%22 fill=%22%23F2CE88%22 font-family=%22Georgia,serif%22 font-size=%2234%22 font-weight=%22bold%22%3ELN%3C/text%3E%3C/svg%3E';"
                       width="86"
                       height="86"
+                      loading="lazy"
+                      decoding="async"
                       alt="Foto Profil TikTok LYTHNESS (@ness.senpai)"
                       class="w-full h-full rounded-full object-cover object-top block bg-[#1C1812]"
                     />
@@ -374,16 +395,16 @@
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#241E14] border border-[#3A3122] text-[10px] font-bold uppercase tracking-wider text-[#D8A85A]">
                   <span>FOUNDER &amp; LEAD CURATOR</span>
                 </span>
-                <h3 class="font-bold text-base sm:text-lg text-[#F5F2EB] leading-snug">
+                <h3 class="font-bold text-base sm:text-lg text-[#F5F2EB] leading-snug break-words">
                   LYTHNESS
                 </h3>
-                <div class="text-xs font-semibold text-[#D8A85A]">
+                <div class="text-xs font-semibold text-[#D8A85A] break-words">
                   @ness.senpai
                 </div>
               </div>
             </div>
 
-            <p class="text-xs sm:text-[13px] text-[#C4BEB2] leading-relaxed">
+            <p class="text-xs sm:text-[13px] text-[#C4BEB2] leading-relaxed break-words">
               Inisiator ekosistem web AMBANIMESQD, kurator utama paket preset Dark Gold CC &amp; mentahan 60FPS, serta arsitek sistem identifikasi member Discord.
             </p>
           </div>
@@ -393,7 +414,7 @@
               href="https://www.tiktok.com/@ness.senpai"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-[#1F1B14] border border-[#3A3122] hover:border-[#D8A85A] active:scale-[0.98] font-semibold text-[#D8A85A] whitespace-nowrap transition"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-[#1F1B14] border border-[#3A3122] hover:border-[#D8A85A] active:scale-[0.98] font-semibold text-[#D8A85A] whitespace-nowrap transition"
             >
               <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
@@ -405,7 +426,7 @@
               href="https://lythness.devs.surf/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-[#1F1B14] border border-[#3A3122] hover:border-[#D8A85A] active:scale-[0.98] font-semibold text-[#F5F2EB] hover:text-[#D8A85A] whitespace-nowrap transition"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-[#1F1B14] border border-[#3A3122] hover:border-[#D8A85A] active:scale-[0.98] font-semibold text-[#F5F2EB] hover:text-[#D8A85A] whitespace-nowrap transition"
             >
               <svg class="w-3.5 h-3.5 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"/>
@@ -430,6 +451,8 @@
                       onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g2%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23241E14%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%230E0D0A%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22120%22 height=%22120%22 fill=%22url(%23g2)%22/%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2252%22 fill=%22none%22 stroke=%22%23D8A85A%22 stroke-opacity=%220.25%22 stroke-width=%221.5%22/%3E%3Ctext x=%2260%22 y=%2268%22 text-anchor=%22middle%22 fill=%22%23F2CE88%22 font-family=%22Georgia,serif%22 font-size=%2234%22 font-weight=%22bold%22%3ERZ%3C/text%3E%3C/svg%3E';"
                       width="86"
                       height="86"
+                      loading="lazy"
+                      decoding="async"
                       alt="Foto Profil TikTok Riza (@riza.dryzxie)"
                       class="w-full h-full rounded-full object-cover object-top block bg-[#1C1812]"
                     />
@@ -446,16 +469,16 @@
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#241E14] border border-[#3A3122] text-[10px] font-bold uppercase tracking-wider text-[#D8A85A]">
                   <span>CO-FOUNDER &amp; CREATOR</span>
                 </span>
-                <h3 class="font-bold text-base sm:text-lg text-[#F5F2EB] leading-snug">
+                <h3 class="font-bold text-base sm:text-lg text-[#F5F2EB] leading-snug break-words">
                   Riza
                 </h3>
-                <div class="text-xs font-semibold text-[#D8A85A]">
+                <div class="text-xs font-semibold text-[#D8A85A] break-words">
                   @riza.dryzxie
                 </div>
               </div>
             </div>
 
-            <p class="text-xs sm:text-[13px] text-[#C4BEB2] leading-relaxed">
+            <p class="text-xs sm:text-[13px] text-[#C4BEB2] leading-relaxed break-words">
               Co-founder yang mengawal kurasi karya visual komunitas, koordinasi proyek kolaborasi MEP, dan pengawasan standar etika anggota.
             </p>
           </div>
@@ -465,7 +488,7 @@
               href="https://www.tiktok.com/@riza.dryzxie"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-[#1F1B14] border border-[#3A3122] hover:border-[#D8A85A] active:scale-[0.98] font-semibold text-[#D8A85A] whitespace-nowrap transition"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl bg-[#1F1B14] border border-[#3A3122] hover:border-[#D8A85A] active:scale-[0.98] font-semibold text-[#D8A85A] whitespace-nowrap transition"
             >
               <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
@@ -732,16 +755,16 @@
   <footer class="border-t border-[#2C2519] bg-[#0B0A08] py-7 px-4 text-center text-xs text-[#8E877B]">
     <div class="max-w-5xl mx-auto space-y-2.5">
       <div class="font-serif-title font-bold text-[#D8A85A] tracking-widest">AMBANIMESQD OFFICIAL PORTAL</div>
-      <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-[11px] text-[#B8B2A6]">
-        <a href="./index.html" class="hover:text-[#D8A85A] transition">Beranda</a>
-        <span>•</span>
-        <a href="./vault.html" class="hover:text-[#D8A85A] transition">Creator Portfolio</a>
-        <span>•</span>
-        <a href="./artikel/" class="hover:text-[#D8A85A] transition">Panduan Editing</a>
-        <span>•</span>
-        <a href="./jadwal.html" class="hover:text-[#D8A85A] transition">Jadwal Anime</a>
-        <span>•</span>
-        <a href="./member.html" class="hover:text-[#D8A85A] transition">Direktori Member</a>
+      <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-0 text-[11px] text-[#B8B2A6]">
+        <a href="./index.html" class="inline-flex items-center min-h-[44px] hover:text-[#D8A85A] transition">Beranda</a>
+        <span aria-hidden="true">•</span>
+        <a href="./vault.html" class="inline-flex items-center min-h-[44px] hover:text-[#D8A85A] transition">Creator Portfolio</a>
+        <span aria-hidden="true">•</span>
+        <a href="./artikel/" class="inline-flex items-center min-h-[44px] hover:text-[#D8A85A] transition">Panduan Editing</a>
+        <span aria-hidden="true">•</span>
+        <a href="./jadwal.html" class="inline-flex items-center min-h-[44px] hover:text-[#D8A85A] transition">Jadwal Anime</a>
+        <span aria-hidden="true">•</span>
+        <a href="./member.html" class="inline-flex items-center min-h-[44px] hover:text-[#D8A85A] transition">Direktori Member</a>
       </div>
       <p>© 2025–2026 AMBANIMESQD Community. Seluruh hak cipta dilindungi.</p>
     </div>
