@@ -216,9 +216,20 @@
       outline: 2px solid #D8A85A;
       outline-offset: 2px;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-[#D8A85A] selection:text-[#0E0D0A]">
+<body class="min-h-screen overflow-x-hidden flex flex-col justify-between selection:bg-[#D8A85A] selection:text-[#0E0D0A]">
 
   <!-- =====================================================================
        1. HEADER / NAVBAR RESPONSIF (HCI: Fitts's Law Touch Targets >= 44px)
@@ -226,7 +237,7 @@
   <header class="sticky top-0 z-40 bg-[#0E0D0A]/94 backdrop-blur-md border-b border-[#2C2519] px-3 sm:px-5 py-2.5">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
       <!-- Brand Identity -->
-      <a href="#" class="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0 group">
+      <a href="#" class="flex items-center gap-2 sm:gap-2.5 min-w-0 min-h-[44px] shrink-0 group">
         <img src="./logo.jpeg" width="38" height="38" alt="Logo AMBANIMESQD"
              class="w-9 h-9 rounded-xl border border-[#D8A85A]/75 group-hover:border-[#D8A85A] object-cover bg-[#E6D3B8] shrink-0 transition-colors" />
         <div class="min-w-0">
@@ -325,7 +336,7 @@
           <div class="text-[11px] font-bold uppercase tracking-widest text-[#D8A85A]">Ekosistem &amp; Portofolio</div>
           <ul class="space-y-1 text-xs text-[#B8B2A6]">
             <li>
-              <a href="./jadwal.html" class="flex items-center gap-2.5 min-h-[42px] py-2 px-3 rounded-xl bg-[#1C1812] border border-[#D8A85A]/50 text-[#D8A85A] font-semibold hover:border-[#D8A85A] transition">
+              <a href="./jadwal.html" class="flex items-center gap-2.5 min-h-[44px] py-2 px-3 rounded-xl bg-[#1C1812] border border-[#D8A85A]/50 text-[#D8A85A] font-semibold hover:border-[#D8A85A] transition">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
                   <rect x="3" y="3" width="7" height="7" rx="1"/>
                   <rect x="14" y="3" width="7" height="7" rx="1"/>
@@ -336,25 +347,25 @@
               </a>
             </li>
             <li>
-              <a href="./vault.html" class="flex items-center gap-2.5 min-h-[42px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
+              <a href="./vault.html" class="flex items-center gap-2.5 min-h-[44px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
                 <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 <span>Creator Portfolio &amp; Vault</span>
               </a>
             </li>
             <li>
-              <a href="#open-member" onclick="toggleDrawer(false)" class="flex items-center gap-2.5 min-h-[42px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
+              <a href="#open-member" onclick="toggleDrawer(false)" class="flex items-center gap-2.5 min-h-[44px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
                 <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
                 <span>Program Open Member &amp; Spotlight</span>
               </a>
             </li>
             <li>
-              <a href="./member.html" class="flex items-center gap-2.5 min-h-[42px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
+              <a href="./member.html" class="flex items-center gap-2.5 min-h-[44px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
                 <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></svg>
                 <span>Direktori &amp; Kartu Identitas Member</span>
               </a>
             </li>
             <li>
-              <a href="./about.html" class="flex items-center gap-2.5 min-h-[42px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
+              <a href="./about.html" class="flex items-center gap-2.5 min-h-[44px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
                 <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 <span>Tentang AMBANIMESQD</span>
               </a>
@@ -367,31 +378,31 @@
           <div class="text-[11px] font-bold uppercase tracking-widest text-[#D8A85A]">Rekrutmen, Aset &amp; Kontak</div>
           <ul class="space-y-1 text-xs text-[#B8B2A6]">
             <li>
-              <a href="#join-member" onclick="toggleDrawer(false)" class="flex items-center gap-2.5 min-h-[42px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
+              <a href="#join-member" onclick="toggleDrawer(false)" class="flex items-center gap-2.5 min-h-[44px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
                 <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
                 <span>Kanal Discord &amp; Grup WhatsApp</span>
               </a>
             </li>
             <li>
-              <a href="#rules-section" onclick="toggleDrawer(false)" class="flex items-center gap-2.5 min-h-[42px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
+              <a href="#rules-section" onclick="toggleDrawer(false)" class="flex items-center gap-2.5 min-h-[44px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
                 <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 <span>Standar Etika Komunitas (Rules)</span>
               </a>
             </li>
             <li>
-              <a href="#bahan-edit" onclick="toggleDrawer(false)" class="flex items-center gap-2.5 min-h-[42px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
+              <a href="#bahan-edit" onclick="toggleDrawer(false)" class="flex items-center gap-2.5 min-h-[44px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
                 <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
                 <span>Gudang Bahan Edit &amp; CC</span>
               </a>
             </li>
             <li>
-              <a href="./artikel/" class="flex items-center gap-2.5 min-h-[42px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
+              <a href="./artikel/" class="flex items-center gap-2.5 min-h-[44px] py-2 px-3 rounded-xl hover:bg-[#1C1812] hover:text-[#D8A85A] transition">
                 <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                 <span>Panduan Teknis Editing</span>
               </a>
             </li>
             <li>
-              <a href="https://lythness.devs.surf/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 min-h-[42px] py-2 px-3 rounded-xl hover:bg-[#1C1812] text-[#D8A85A] font-medium transition">
+              <a href="https://lythness.devs.surf/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 min-h-[44px] py-2 px-3 rounded-xl hover:bg-[#1C1812] text-[#D8A85A] font-medium transition">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 <span>Chat Website Owner (LYTHNESS)</span>
               </a>
@@ -1091,7 +1102,7 @@
           </p>
         </div>
 
-        <a href="./artikel/" class="inline-flex items-center gap-1.5 min-h-[40px] text-xs font-bold text-[#D8A85A] hover:underline shrink-0">
+        <a href="./artikel/" class="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-bold text-[#D8A85A] hover:underline shrink-0">
           <span>Semua Panduan Editing</span>
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -1100,17 +1111,17 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <a href="./artikel/cara-colour-grading-anime.html" class="group card-surface rounded-xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
-            <div class="flex items-center justify-between text-[11px] text-[#D8A85A] font-bold uppercase tracking-wider">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-[#D8A85A] font-bold uppercase tracking-wider">
               <span>COLOUR GRADING</span>
               <span class="inline-flex items-center gap-1">
                 <span>Baca Panduan CC</span>
                 <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </span>
             </div>
-            <h3 class="font-bold text-base text-[#F5F2EB] group-hover:text-[#D8A85A] transition-colors">
+            <h3 class="font-bold text-base text-[#F5F2EB] group-hover:text-[#D8A85A] transition-colors break-words">
               Panduan Pengaturan Colour Grading Anime agar Tajam &amp; Sinematik di TikTok
             </h3>
-            <p class="text-xs text-[#B8B2A6] leading-relaxed">
+            <p class="text-xs text-[#B8B2A6] leading-relaxed break-words">
               Langkah sistematis mengatur kurva pencahayaan (tone curve), ketajaman detail, dan keseimbangan warna hangat khas editor AMBANIMESQD.
             </p>
           </div>
@@ -1118,17 +1129,17 @@
 
         <a href="./artikel/setting-render-60fps-tidak-pecah.html" class="group card-surface rounded-xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
-            <div class="flex items-center justify-between text-[11px] text-[#D8A85A] font-bold uppercase tracking-wider">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-[#D8A85A] font-bold uppercase tracking-wider">
               <span>TUTORIAL RENDER</span>
               <span class="inline-flex items-center gap-1">
                 <span>Baca Tutorial Export 60FPS</span>
                 <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </span>
             </div>
-            <h3 class="font-bold text-base text-[#F5F2EB] group-hover:text-[#D8A85A] transition-colors">
+            <h3 class="font-bold text-base text-[#F5F2EB] group-hover:text-[#D8A85A] transition-colors break-words">
               Konfigurasi Export Video Edit Anime 60FPS agar Tetap Jernih Tanpa Kompresi
             </h3>
-            <p class="text-xs text-[#B8B2A6] leading-relaxed">
+            <p class="text-xs text-[#B8B2A6] leading-relaxed break-words">
               Standar pengaturan resolusi, bitrate, dan frame rate optimal supaya hasil render tetap tajam setelah dipublikasikan ke TikTok.
             </p>
           </div>
@@ -1154,7 +1165,7 @@
           </p>
         </div>
 
-        <a href="./about.html" class="inline-flex items-center gap-1.5 min-h-[40px] text-xs font-bold text-[#D8A85A] hover:underline shrink-0">
+        <a href="./about.html" class="inline-flex items-center gap-1.5 min-h-[44px] text-xs font-bold text-[#D8A85A] hover:underline shrink-0">
           <span>Profil Lengkap &amp; Standar Editorial</span>
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -1199,30 +1210,42 @@
       </div>
 
       <div class="space-y-2.5">
-        <details class="bg-[#1D1A14] border border-[#2C2519] hover:border-[#3A3122] rounded-xl p-4 cursor-pointer transition">
-          <summary class="text-xs sm:text-sm font-semibold text-[#F5F2EB]">Apa itu AMBANIMESQD?</summary>
-          <p class="mt-2 text-xs sm:text-sm text-[#B8B2A6] leading-relaxed">
+        <details class="group bg-[#1D1A14] border border-[#2C2519] hover:border-[#3A3122] rounded-xl px-4 py-1.5 transition">
+          <summary class="flex items-center justify-between gap-3 min-h-[44px] py-2 text-xs sm:text-sm font-semibold text-[#F5F2EB] cursor-pointer list-none break-words">
+            <span>Apa itu AMBANIMESQD?</span>
+            <svg class="w-4 h-4 text-[#D8A85A] shrink-0 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p class="pb-2.5 text-xs sm:text-sm text-[#B8B2A6] leading-relaxed break-words">
             Komunitas kreator konten anime dan editor video Indonesia yang berdiri sejak 8 Februari 2025 sebagai pusat berbagi aset editing, database rating per episode, kurasi portofolio kreator, dan kolaborasi karya.
           </p>
         </details>
 
-        <details class="bg-[#1D1A14] border border-[#2C2519] hover:border-[#3A3122] rounded-xl p-4 cursor-pointer transition">
-          <summary class="text-xs sm:text-sm font-semibold text-[#F5F2EB]">Bagaimana cara agar profil saya ditampilkan di website AMBANIMESQD?</summary>
-          <p class="mt-2 text-xs sm:text-sm text-[#B8B2A6] leading-relaxed">
+        <details class="group bg-[#1D1A14] border border-[#2C2519] hover:border-[#3A3122] rounded-xl px-4 py-1.5 transition">
+          <summary class="flex items-center justify-between gap-3 min-h-[44px] py-2 text-xs sm:text-sm font-semibold text-[#F5F2EB] cursor-pointer list-none break-words">
+            <span>Bagaimana cara agar profil saya ditampilkan di website AMBANIMESQD?</span>
+            <svg class="w-4 h-4 text-[#D8A85A] shrink-0 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p class="pb-2.5 text-xs sm:text-sm text-[#B8B2A6] leading-relaxed break-words">
             Bergabunglah di server Discord resmi kami, berpartisipasi aktif dalam komunitas, konsisten mengunggah karya di TikTok menggunakan tagar <strong class="text-[#F5F2EB]">#ambanimesqd</strong>, serta turut membagikan mentahan atau aset editing di server resmi untuk dikurasi ke halaman Creator Portfolio.
           </p>
         </details>
 
-        <details class="bg-[#1D1A14] border border-[#2C2519] hover:border-[#3A3122] rounded-xl p-4 cursor-pointer transition">
-          <summary class="text-xs sm:text-sm font-semibold text-[#F5F2EB]">Apakah bergabung dan mengakses aset di sini gratis?</summary>
-          <p class="mt-2 text-xs sm:text-sm text-[#B8B2A6] leading-relaxed">
+        <details class="group bg-[#1D1A14] border border-[#2C2519] hover:border-[#3A3122] rounded-xl px-4 py-1.5 transition">
+          <summary class="flex items-center justify-between gap-3 min-h-[44px] py-2 text-xs sm:text-sm font-semibold text-[#F5F2EB] cursor-pointer list-none break-words">
+            <span>Apakah bergabung dan mengakses aset di sini gratis?</span>
+            <svg class="w-4 h-4 text-[#D8A85A] shrink-0 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p class="pb-2.5 text-xs sm:text-sm text-[#B8B2A6] leading-relaxed break-words">
             Ya, sepenuhnya gratis. Seluruh anggota dapat mengunduh pack mentahan, preset CC, mengecek rating episode, dan berpartisipasi dalam grup komunitas tanpa biaya pendaftaran.
           </p>
         </details>
 
-        <details class="bg-[#1D1A14] border border-[#2C2519] hover:border-[#3A3122] rounded-xl p-4 cursor-pointer transition">
-          <summary class="text-xs sm:text-sm font-semibold text-[#F5F2EB]">Apakah editor pemula dapat bergabung?</summary>
-          <p class="mt-2 text-xs sm:text-sm text-[#B8B2A6] leading-relaxed">
+        <details class="group bg-[#1D1A14] border border-[#2C2519] hover:border-[#3A3122] rounded-xl px-4 py-1.5 transition">
+          <summary class="flex items-center justify-between gap-3 min-h-[44px] py-2 text-xs sm:text-sm font-semibold text-[#F5F2EB] cursor-pointer list-none break-words">
+            <span>Apakah editor pemula dapat bergabung?</span>
+            <svg class="w-4 h-4 text-[#D8A85A] shrink-0 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <p class="pb-2.5 text-xs sm:text-sm text-[#B8B2A6] leading-relaxed break-words">
             Tentu saja. Semua tingkatan editor—baik pengguna CapCut, Alight Motion, maupun After Effects—sangat disambut untuk saling belajar dan berkembang bersama.
           </p>
         </details>
@@ -1274,18 +1297,18 @@
       <div class="font-serif-title font-bold text-[#D8A85A] tracking-widest">
         AMBANIMESQD OFFICIAL PORTAL
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-[#B8B2A6]">
-        <a href="./jadwal.html" class="hover:text-[#D8A85A] transition">Rating Per Episode &amp; Jadwal</a>
-        <span>•</span>
-        <a href="./vault.html" class="hover:text-[#D8A85A] transition">Creator Portfolio</a>
-        <span>•</span>
-        <a href="./artikel/" class="hover:text-[#D8A85A] transition">Panduan Editing</a>
-        <span>•</span>
-        <a href="./member.html" class="hover:text-[#D8A85A] transition">Direktori Member</a>
-        <span>•</span>
-        <a href="./about.html" class="hover:text-[#D8A85A] transition">Tentang Kami</a>
-        <span>•</span>
-        <a href="https://discord.gg/TYUWxbkYMs" target="_blank" rel="noopener noreferrer" class="text-[#D8A85A] font-semibold hover:underline">Discord</a>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-0 text-[11px] text-[#B8B2A6]">
+        <a href="./jadwal.html" class="inline-flex items-center min-h-[44px] hover:text-[#D8A85A] transition">Rating Per Episode &amp; Jadwal</a>
+        <span aria-hidden="true">•</span>
+        <a href="./vault.html" class="inline-flex items-center min-h-[44px] hover:text-[#D8A85A] transition">Creator Portfolio</a>
+        <span aria-hidden="true">•</span>
+        <a href="./artikel/" class="inline-flex items-center min-h-[44px] hover:text-[#D8A85A] transition">Panduan Editing</a>
+        <span aria-hidden="true">•</span>
+        <a href="./member.html" class="inline-flex items-center min-h-[44px] hover:text-[#D8A85A] transition">Direktori Member</a>
+        <span aria-hidden="true">•</span>
+        <a href="./about.html" class="inline-flex items-center min-h-[44px] hover:text-[#D8A85A] transition">Tentang Kami</a>
+        <span aria-hidden="true">•</span>
+        <a href="https://discord.gg/TYUWxbkYMs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] text-[#D8A85A] font-semibold hover:underline">Discord</a>
       </div>
       <p>© 2025–2026 AMBANIMESQD Community. Seluruh hak cipta dilindungi.</p>
     </div>
@@ -1297,7 +1320,7 @@
       <img id="lightbox-img" src="" alt="Preview Poster" class="w-full max-h-[75vh] object-contain rounded-xl bg-[#0E0D0A]" />
       <div class="flex items-center justify-between gap-2 px-1">
         <p id="lightbox-caption" class="text-xs text-[#E5E0D5] font-medium leading-snug break-words"></p>
-        <button type="button" onclick="closeLightbox()" class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-lg bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs font-bold shrink-0 transition">
+        <button type="button" onclick="closeLightbox()" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-lg bg-[#D8A85A] hover:bg-[#e5b96e] text-[#11100D] text-xs font-bold shrink-0 transition">
           <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           <span>Tutup</span>
         </button>
@@ -1307,13 +1330,13 @@
 
   <!-- MODAL FORM TULIS TESTIMONI -->
   <div id="testimoni-modal" onclick="closeTestimoniModal()" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-4 flex items-center justify-center">
-    <div onclick="event.stopPropagation()" class="w-full max-w-md bg-[#161410] border border-[#D8A85A]/70 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl">
+    <div onclick="event.stopPropagation()" class="w-full max-w-md max-h-[90vh] overflow-y-auto bg-[#161410] border border-[#D8A85A]/70 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-[#2C2519] pb-3">
         <div class="flex items-center gap-2">
           <svg class="w-5 h-5 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
           <h3 class="font-serif-title text-base font-bold text-[#F5F2EB]">Tulis Testimoni Member</h3>
         </div>
-        <button type="button" onclick="closeTestimoniModal()" aria-label="Tutup Form Testimoni" class="w-10 h-10 inline-flex items-center justify-center rounded-xl text-[#9E988C] hover:text-[#D8A85A] transition">
+        <button type="button" onclick="closeTestimoniModal()" aria-label="Tutup Form Testimoni" class="w-11 h-11 inline-flex items-center justify-center rounded-xl text-[#9E988C] hover:text-[#D8A85A] transition">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
@@ -1341,7 +1364,12 @@
         <div>
           <label for="testi-message" class="block text-xs font-semibold text-[#D8A85A] mb-1">Pesan &amp; Pengalaman Anda</label>
           <textarea id="testi-message" rows="3" required maxlength="220" placeholder="Bagikan pengalaman Anda selama bergabung dan berkarya bersama AMBANIMESQD..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0E0D0A] border border-[#3A3122] focus:border-[#D8A85A] focus:outline-none text-xs sm:text-sm text-[#F5F2EB]"></textarea>
+          <div class="flex justify-end mt-1">
+            <span id="testi-char-count" class="text-[11px] text-[#8E877B] tabular-nums">0 / 220</span>
+          </div>
         </div>
+
+        <div id="testi-status" role="status" aria-live="polite" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium border transition-all duration-200"></div>
 
         <div class="flex items-center justify-end gap-2.5 pt-1">
           <button type="button" onclick="closeTestimoniModal()" class="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl bg-[#1C1812] border border-[#3A3122] hover:border-[#D8A85A]/50 text-xs font-semibold text-[#B8B2A6] transition">
@@ -1359,6 +1387,15 @@
 
   <!-- SCRIPT INTERAKTIF (DRAWER, LIGHTBOX, TESTIMONI SUPABASE, TIKTOK SYNC) -->
   <script>
+    // Body Scroll Lock Helper untuk Drawer & Modal
+    function syncBodyScrollLock() {
+      const hasOpenOverlay = ['nav-drawer', 'lightbox-modal', 'testimoni-modal'].some((id) => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains('hidden');
+      });
+      document.body.style.overflow = hasOpenOverlay ? 'hidden' : '';
+    }
+
     // 1. Drawer Menu
     function toggleDrawer(open) {
       const drawer = document.getElementById('nav-drawer');
@@ -1367,6 +1404,7 @@
       } else {
         drawer.classList.add('hidden');
       }
+      syncBodyScrollLock();
     }
 
     // 2. Lightbox Poster & Rules
@@ -1375,10 +1413,12 @@
       document.getElementById('lightbox-img').src = src;
       document.getElementById('lightbox-caption').textContent = caption;
       modal.classList.remove('hidden');
+      syncBodyScrollLock();
     }
 
     function closeLightbox() {
       document.getElementById('lightbox-modal').classList.add('hidden');
+      syncBodyScrollLock();
     }
 
     // 3. Testimoni Member (Terhubung ke Supabase Data Member Discord Ambanimesqd)
@@ -1466,16 +1506,48 @@
 
             <div class="pt-2 border-t border-[#221D15] flex items-center gap-1.5 text-[11px] text-[#8E877B]">
               <svg class="w-3.5 h-3.5 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              <span>${escapeHtml(displayDate)}</span>
+              <span class="tabular-nums">${escapeHtml(displayDate)}</span>
             </div>
           </article>
         `;
       }).join('');
     }
 
+    function renderTestimonialSkeletons() {
+      const skeletonCard = `
+        <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3 animate-pulse" aria-hidden="true">
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-[#1F1B14] border border-[#2C2519] shrink-0"></div>
+              <div class="flex-1 space-y-1.5">
+                <div class="h-3.5 w-28 rounded bg-[#1F1B14]"></div>
+                <div class="h-3 w-20 rounded bg-[#1A1711]"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1">
+              <div class="w-4 h-4 rounded bg-[#1F1B14]"></div>
+              <div class="w-4 h-4 rounded bg-[#1F1B14]"></div>
+              <div class="w-4 h-4 rounded bg-[#1F1B14]"></div>
+              <div class="w-4 h-4 rounded bg-[#1F1B14]"></div>
+              <div class="w-4 h-4 rounded bg-[#1F1B14]"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="h-3 w-full rounded bg-[#1A1711]"></div>
+              <div class="h-3 w-11/12 rounded bg-[#1A1711]"></div>
+              <div class="h-3 w-4/5 rounded bg-[#1A1711]"></div>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-[#221D15]">
+            <div class="h-3 w-24 rounded bg-[#1A1711]"></div>
+          </div>
+        </div>
+      `;
+      return skeletonCard.repeat(3);
+    }
+
     async function loadTestimonials() {
       const container = document.getElementById('testimoni-list');
-      container.innerHTML = `<div class="col-span-full text-center text-xs text-[#9E988C] py-6">Memuat testimoni member...</div>`;
+      container.innerHTML = renderTestimonialSkeletons();
 
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/testimonials?select=*&order=created_at.desc`, {
@@ -1493,16 +1565,69 @@
       }
     }
 
+    const TESTIMONI_COOLDOWN_KEY = 'ambanimesqd_testi_last_submit';
+    const TESTIMONI_COOLDOWN_MS = 60 * 1000;
+    const testiMessageEl = document.getElementById('testi-message');
+    const testiCharCountEl = document.getElementById('testi-char-count');
+    const testiStatusEl = document.getElementById('testi-status');
+
+    function updateTestiCharCount() {
+      if (testiMessageEl && testiCharCountEl) {
+        testiCharCountEl.textContent = `${testiMessageEl.value.length} / 220`;
+      }
+    }
+
+    function showTestiStatus(message, type) {
+      if (!testiStatusEl) return;
+      testiStatusEl.textContent = message;
+      testiStatusEl.classList.remove(
+        'hidden',
+        'bg-[#13261A]', 'border-[#25D366]/50', 'text-[#6EE7B7]',
+        'bg-[#261313]', 'border-[#8E1C1C]', 'text-[#FCA5A5]'
+      );
+      if (type === 'success') {
+        testiStatusEl.classList.add('bg-[#13261A]', 'border-[#25D366]/50', 'text-[#6EE7B7]');
+      } else {
+        testiStatusEl.classList.add('bg-[#261313]', 'border-[#8E1C1C]', 'text-[#FCA5A5]');
+      }
+    }
+
+    function clearTestiStatus() {
+      if (!testiStatusEl) return;
+      testiStatusEl.textContent = '';
+      testiStatusEl.classList.add('hidden');
+    }
+
+    if (testiMessageEl) {
+      testiMessageEl.addEventListener('input', updateTestiCharCount);
+    }
+
     function openTestimoniModal() {
+      clearTestiStatus();
+      updateTestiCharCount();
       document.getElementById('testimoni-modal').classList.remove('hidden');
+      syncBodyScrollLock();
     }
 
     function closeTestimoniModal() {
       document.getElementById('testimoni-modal').classList.add('hidden');
+      clearTestiStatus();
+      syncBodyScrollLock();
     }
 
     document.getElementById('testimoni-form').addEventListener('submit', async function(e) {
       e.preventDefault();
+      clearTestiStatus();
+
+      try {
+        const lastSubmit = parseInt(localStorage.getItem(TESTIMONI_COOLDOWN_KEY) || '0', 10);
+        const elapsed = Date.now() - lastSubmit;
+        if (lastSubmit && elapsed < TESTIMONI_COOLDOWN_MS) {
+          const remaining = Math.ceil((TESTIMONI_COOLDOWN_MS - elapsed) / 1000);
+          showTestiStatus(`Mohon tunggu ${remaining} detik sebelum mengirim testimoni berikutnya.`, 'error');
+          return;
+        }
+      } catch (storageErr) {}
 
       const submitBtn = this.querySelector('button[type="submit"]');
       const originalBtnHtml = submitBtn.innerHTML;
@@ -1530,11 +1655,19 @@
 
         if (!res.ok) throw new Error('Gagal menyimpan testimoni');
 
+        try {
+          localStorage.setItem(TESTIMONI_COOLDOWN_KEY, String(Date.now()));
+        } catch (storageErr) {}
+
         this.reset();
-        closeTestimoniModal();
+        updateTestiCharCount();
+        showTestiStatus('Testimoni berhasil dikirim! Terima kasih atas kontribusi Anda.', 'success');
         await loadTestimonials();
+        setTimeout(() => {
+          closeTestimoniModal();
+        }, 1200);
       } catch (err) {
-        alert('Maaf, testimoni gagal terkirim. Pastikan tabel database sudah dibuat dan koneksi stabil.');
+        showTestiStatus('Maaf, testimoni gagal terkirim. Pastikan koneksi stabil dan coba lagi.', 'error');
         console.error(err);
       } finally {
         submitBtn.disabled = false;
