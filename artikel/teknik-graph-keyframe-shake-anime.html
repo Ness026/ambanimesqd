@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0E0D0A" />
+
+  <!-- SEO UTAMA ARTIKEL -->
+  <title>Teknik Graph Keyframe &amp; Kamera Shake Dinamis untuk Editing Anime — AMBANIMESQD</title>
+  <meta name="description" content="Panduan teknis merancang kurva Bezier (graph keyframe) dan kamera shake berlapis di Alight Motion &amp; After Effects agar transisi beat editing anime terasa berbobot, presisi, dan sinematik." />
+  <meta name="keywords" content="graph keyframe alight motion, tutorial shake anime jedag jedug halus, kurva bezier amv anime, setting shake after effects anime, motion blur alight motion, preset xml shake ambanimesqd" />
+  <meta name="author" content="LYTHNESS — AMBANIMESQD" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://ambanimesqd.dpdns.org/artikel/teknik-graph-keyframe-shake-anime.html" />
+  <link rel="icon" type="image/jpeg" href="../logo.jpeg" />
+  <link rel="apple-touch-icon" href="../logo.jpeg" />
+
+  <!-- OPEN GRAPH -->
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="AMBANIMESQD" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://ambanimesqd.dpdns.org/artikel/teknik-graph-keyframe-shake-anime.html" />
+  <meta property="og:title" content="Teknik Graph Keyframe &amp; Kamera Shake Dinamis untuk Editing Anime" />
+  <meta property="og:description" content="Formulasi kurva Bezier, layering Position-Scale-Rotation shake, dan sinkronisasi motion blur untuk transisi beat anime yang presisi di Alight Motion &amp; After Effects." />
+  <meta property="og:image" content="https://ambanimesqd.dpdns.org/logo.jpeg" />
+  <meta property="article:published_time" content="2026-12-10T11:35:00+07:00" />
+  <meta property="article:modified_time" content="2026-12-10T11:35:00+07:00" />
+  <meta property="article:author" content="https://lythness.devs.surf/" />
+  <meta property="article:section" content="Motion &amp; Keyframe" />
+
+  <!-- TWITTER CARDS -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Teknik Graph Keyframe &amp; Kamera Shake Dinamis untuk Editing Anime" />
+  <meta name="twitter:description" content="Panduan kurva Bezier dan kamera shake berlapis agar transisi beat editing anime terasa berbobot dan sinematik." />
+  <meta name="twitter:image" content="https://ambanimesqd.dpdns.org/logo.jpeg" />
+
+  <!-- SCHEMA MARKUP JSON-LD (ARTICLE + E-E-A-T PERSON AUTHOR, BREADCRUMB & FAQPAGE) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://ambanimesqd.dpdns.org/artikel/teknik-graph-keyframe-shake-anime.html#article",
+        "headline": "Teknik Graph Keyframe & Kamera Shake Dinamis untuk Editing Anime",
+        "description": "Panduan teknis merancang kurva Bezier (graph keyframe) dan kamera shake berlapis di Alight Motion & After Effects agar transisi beat editing anime terasa berbobot, presisi, dan sinematik.",
+        "image": "https://ambanimesqd.dpdns.org/logo.jpeg",
+        "datePublished": "2026-12-10T11:35:00+07:00",
+        "dateModified": "2026-12-10T11:35:00+07:00",
+        "inLanguage": "id-ID",
+        "articleSection": "Motion & Keyframe",
+        "keywords": "graph keyframe alight motion, kamera shake anime, kurva bezier editing, motion blur amv",
+        "author": {
+          "@type": "Person",
+          "@id": "https://lythness.devs.surf/#person",
+          "name": "LYTHNESS",
+          "alternateName": "@ness.senpai",
+          "url": "https://lythness.devs.surf/",
+          "jobTitle": "Founder & Lead Anime Video Editor",
+          "affiliation": {
+            "@type": "Organization",
+            "name": "AMBANIMESQD",
+            "url": "https://ambanimesqd.dpdns.org/"
+          },
+          "sameAs": [
+            "https://www.tiktok.com/@ness.senpai",
+            "https://lythness.devs.surf/"
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://ambanimesqd.dpdns.org/#organization",
+          "name": "AMBANIMESQD",
+          "url": "https://ambanimesqd.dpdns.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://ambanimesqd.dpdns.org/logo.jpeg"
+          }
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://ambanimesqd.dpdns.org/artikel/teknik-graph-keyframe-shake-anime.html"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Beranda",
+            "item": "https://ambanimesqd.dpdns.org/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Panduan Editing",
+            "item": "https://ambanimesqd.dpdns.org/artikel/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Teknik Graph Keyframe & Kamera Shake",
+            "item": "https://ambanimesqd.dpdns.org/artikel/teknik-graph-keyframe-shake-anime.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Mengapa transisi zoom atau geser pada klip anime terasa kaku jika memakai keyframe standar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keyframe standar bergerak dengan kecepatan konstan (linear) tanpa akselerasi maupun perlambatan alami. Mengatur kurva Bezier dengan hentakan cepat di awal (Snap-In) lalu melandai halus di akhir (Ease-Out) menciptakan ilusi momentum fisik yang selaras dengan ketukan musik."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bagaimana cara membuat efek kamera shake yang kuat tanpa membuat video pusing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gunakan prinsip redaman bertahap (damped decay): berikan amplitudo besar hanya pada 2 hingga 4 frame pertama tepat saat ketukan bass jatuh, lalu turunkan intensitas getaran secara eksponensial hingga kembali ke titik nol sebelum beat berikutnya dimulai."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Berapa pengaturan Motion Blur yang ideal untuk editing anime agar garis wajah tidak buram?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Atur intensitas Motion Blur di kisaran 0.65 hingga 0.85 pada Alight Motion (atau Shutter Angle 140°–165° di After Effects). Nilai ini cukup untuk menyatukan transisi cepat tanpa menghilangkan ketajaman line-art mata karakter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah keyframe transisi sebaiknya diletakkan tepat di puncak gelombang audio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Untuk gerakan yang terasa responsif, letakkan titik awal percepatan 1 frame sebelum puncak transien bass/snare sehingga puncak kecepatan visual terjadi tepat bersamaan dengan hentakan suara."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-obsidian: #0E0D0A;
+      --bg-surface: #161410;
+      --border-subtle: #2C2519;
+      --border-gold: #3A3122;
+      --gold-primary: #D8A85A;
+      --text-primary: #F5F2EB;
+      --text-secondary: #B8B2A6;
+      --text-muted: #8E877B;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-serif-title {
+      font-family: 'Cinzel', serif;
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 44px -14px rgba(216, 168, 90, 0.22);
+    }
+
+    /* Prinsip IMK / HCI: Indikator fokus keyboard kontras tinggi */
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid #D8A85A;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-[#D8A85A] selection:text-[#0E0D0A]">
+
+  <!-- HEADER / NAVBAR RESPONSIF (ANTI-POTONG MOBILE & FITTS'S LAW) -->
+  <header class="sticky top-0 z-40 bg-[#0E0D0A]/95 backdrop-blur-md border-b border-[#2C2519] px-3 sm:px-5 py-2.5 sm:py-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <!-- Identitas Brand -->
+      <a href="../index.html" class="flex items-center gap-1.5 sm:gap-2.5 min-w-0 group py-1">
+        <img
+          src="../logo.jpeg"
+          width="36"
+          height="36"
+          alt="Logo AMBANIMESQD"
+          class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg border border-[#D8A85A]/75 object-cover bg-[#E6D3B8] shrink-0"
+        />
+        <span class="font-serif-title text-[11px] sm:text-base md:text-lg font-extrabold tracking-normal sm:tracking-widest text-[#D8A85A] group-hover:text-[#e5b96e] transition whitespace-nowrap">
+          AMBANIMESQD
+        </span>
+      </a>
+
+      <!-- Aksi Navigasi Utama -->
+      <nav aria-label="Navigasi Utama" class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <a
+          href="./"
+          class="inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 py-1.5 rounded-full bg-[#1C1812] border border-[#3A3122] hover:border-[#D8A85A] active:scale-[0.98] text-[10px] sm:text-xs font-semibold text-[#D8A85A] whitespace-nowrap shrink-0 transition"
+        >
+          <svg class="w-3.5 h-3.5 hidden sm:block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          <span>PANDUAN</span>
+        </a>
+
+        <a
+          href="https://discord.gg/TYUWxbkYMs"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-4 py-1.5 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] active:scale-[0.98] text-[#11100D] text-[10px] sm:text-xs font-bold whitespace-nowrap shrink-0 shadow-md transition"
+        >
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          <span>Join Discord</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto w-full px-4 mt-5 sm:mt-8 space-y-8 pb-16">
+
+    <!-- BREADCRUMB VISUAL -->
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-[#9E988C]">
+      <a href="../index.html" class="inline-flex items-center gap-1 py-1 hover:text-[#D8A85A] transition">
+        <svg class="w-3.5 h-3.5 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Beranda</span>
+      </a>
+      <span aria-hidden="true">/</span>
+      <a href="./" class="py-1 hover:text-[#D8A85A] transition">Panduan Editing</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-[#D8A85A] font-semibold">Graph Keyframe &amp; Shake</span>
+    </nav>
+
+    <!-- ARTIKEL UTAMA -->
+    <article class="bg-gradient-to-b from-[#1A1610] to-[#13110D] border border-[#3A3122] rounded-2xl p-5 sm:p-9 space-y-8 gold-glow">
+      
+      <!-- Header Artikel -->
+      <header class="space-y-4 border-b border-[#2C2519] pb-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#241E14] border border-[#3A3122] text-[10px] sm:text-[11px] font-bold tracking-widest text-[#D8A85A] uppercase">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            <span>MOTION &amp; KEYFRAME</span>
+          </span>
+          <span class="text-xs text-[#9E988C]">
+            • Oleh <a href="https://tiktok.com/@ness.senpai" target="_blank" rel="noopener noreferrer" class="text-[#D8A85A] font-semibold hover:underline">LYTHNESS</a> • 10 Desember 2026
+          </span>
+        </div>
+
+        <h1 class="font-serif-title text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#F5F2EB] leading-tight">
+          Teknik Graph Keyframe &amp; Kamera Shake Dinamis untuk Editing Anime
+        </h1>
+
+        <p class="text-xs sm:text-sm text-[#B8B2A6] leading-relaxed">
+          Kualitas sebuah <em class="text-[#F5F2EB]">anime edit</em> tidak hanya ditentukan oleh kejernihan resolusi atau gradasi warna, melainkan bagaimana setiap gerakan kamera merespons ritme audio. Panduan ini membedah arsitektur <strong class="text-[#F5F2EB]">kurva Bezier (graph keyframe)</strong>, teknik <strong class="text-[#F5F2EB]">kamera shake berlapis</strong>, serta kalibrasi <strong class="text-[#F5F2EB]">Motion Blur</strong> di Alight Motion dan After Effects.
+        </p>
+
+        <!-- Daftar Isi (HCI: Navigation & SERP Jump Links) -->
+        <nav aria-label="Daftar Isi Artikel" class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#D8A85A]">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6"/>
+              <line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/>
+              <line x1="3" y1="6" x2="3.01" y2="6"/>
+              <line x1="3" y1="12" x2="3.01" y2="12"/>
+              <line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+            <span>Struktur Pembahasan</span>
+          </div>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#B8B2A6] list-decimal list-inside">
+            <li><a href="#prinsip-graph" class="py-0.5 inline-block hover:text-[#D8A85A] transition">Anatomi Kurva Bezier (Graph Keyframe)</a></li>
+            <li><a href="#arsitektur-shake" class="py-0.5 inline-block hover:text-[#D8A85A] transition">Kamera Shake Berlapis &amp; Redaman Decay</a></li>
+            <li><a href="#sinkronisasi-audio" class="py-0.5 inline-block hover:text-[#D8A85A] transition">Antisipasi Beat &amp; Kalibrasi Motion Blur</a></li>
+            <li><a href="#tabel-parameter" class="py-0.5 inline-block hover:text-[#D8A85A] transition">Tabel Standar Preset Graph &amp; Shake</a></li>
+            <li><a href="#kesalahan-umum" class="py-0.5 inline-block hover:text-[#D8A85A] transition">Kesalahan Teknis yang Harus Dihindari</a></li>
+            <li><a href="#faq-artikel" class="py-0.5 inline-block hover:text-[#D8A85A] transition">Pertanyaan Umum (FAQ)</a></li>
+          </ol>
+        </nav>
+      </header>
+
+      <!-- Bagian 1: Anatomi Kurva Bezier -->
+      <section id="prinsip-graph" class="space-y-4 text-xs sm:text-sm text-[#D6D0C4] leading-relaxed scroll-mt-24">
+        <h2 class="font-serif-title text-lg sm:text-xl font-bold text-[#D8A85A]">
+          1. Anatomi Kurva Bezier (Graph Keyframe) pada Transisi Beat
+        </h2>
+        <p>
+          Secara bawaan, keyframe berpindah dalam garis lurus (<em class="text-[#F5F2EB]">linear interpolation</em>) yang membuat gerakan zoom, geser, maupun rotasi terasa kaku. Di dunia fisik, setiap objek memiliki massa—ia membutuhkan dorongan kuat untuk melesat lalu melambat secara bertahap sebelum berhenti.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-1.5">
+            <div class="flex items-center gap-2 text-sm font-bold text-[#F5F2EB]">
+              <span class="w-2 h-2 rounded-full bg-[#D8A85A] shrink-0"></span>
+              <span>Kurva Snap-In (Hentakan Masuk)</span>
+            </div>
+            <p class="text-xs text-[#B8B2A6] leading-relaxed">
+              Tarik pegangan (<em class="text-[#F5F2EB]">handle</em>) pertama mendatar ke kanan dan pegangan kedua tegak lurus ke bawah (<code class="text-[#D8A85A]">0.12, 0.92, 0.24, 1.00</code>). Klip akan melompat cepat tepat di ketukan beat pertama lalu meluncur mulus mengisi sisa durasi klip.
+            </p>
+          </div>
+
+          <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-1.5">
+            <div class="flex items-center gap-2 text-sm font-bold text-[#F5F2EB]">
+              <span class="w-2 h-2 rounded-full bg-[#8E877B] shrink-0"></span>
+              <span>Kurva Anticipation (Tarikan Keluar)</span>
+            </div>
+            <p class="text-xs text-[#B8B2A6] leading-relaxed">
+              Digunakan pada 4–6 frame terakhir sebelum pergantian adegan (<code class="text-[#D8A85A]">0.75, 0.00, 0.90, 0.35</code>). Gerakan dimulai perlahan lalu melonjak tajam menuju titik potong klip berikutnya sehingga transisi antar-scene menyatu tanpa jeda.
+            </p>
+          </div>
+        </div>
+
+        <!-- Diagram Vektor SVG 1: Perbandingan Kurva Bezier (Presisi Anti-Potong) -->
+        <div class="bg-[#12100C] border border-[#3A3122] rounded-xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span class="font-bold uppercase tracking-wider text-[#D8A85A]">Visualisasi Kurva Bezier Keyframe</span>
+            <span class="text-[#9E988C]">Cubic-Bezier Handle Comparison</span>
+          </div>
+
+          <svg viewBox="0 0 640 200" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-w-full block bg-[#0E0D0A] rounded-lg border border-[#2C2519]" role="img" aria-label="Diagram perbandingan kurva Bezier Snap-In dengan kurva Linear">
+            <!-- Grid Latar -->
+            <line x1="64" y1="32" x2="596" y2="32" stroke="#231E15" stroke-dasharray="4 4" />
+            <line x1="64" y1="98" x2="596" y2="98" stroke="#231E15" stroke-dasharray="4 4" />
+            <line x1="64" y1="164" x2="596" y2="164" stroke="#2C2519" />
+            <line x1="64" y1="32" x2="64" y2="164" stroke="#2C2519" />
+
+            <!-- Label Sumbu -->
+            <text x="16" y="36" fill="#8E877B" font-size="10" font-family="sans-serif">100%</text>
+            <text x="22" y="102" fill="#8E877B" font-size="10" font-family="sans-serif">50%</text>
+            <text x="28" y="168" fill="#8E877B" font-size="10" font-family="sans-serif">0%</text>
+            <text x="64" y="184" fill="#8E877B" font-size="10" font-family="sans-serif">Keyframe Awal (Beat)</text>
+            <text x="485" y="184" fill="#8E877B" font-size="10" font-family="sans-serif">Keyframe Akhir</text>
+
+            <!-- Garis Referensi Linear -->
+            <line x1="64" y1="164" x2="596" y2="32" stroke="#4A4338" stroke-width="1.5" stroke-dasharray="5 5" />
+            <text x="345" y="114" fill="#8E877B" font-size="10" font-family="sans-serif">Linear (Kaku)</text>
+
+            <!-- Garis Handle Bezier -->
+            <line x1="64" y1="164" x2="128" y2="42" stroke="#D8A85A" stroke-opacity="0.55" stroke-width="1.5" />
+            <line x1="596" y1="32" x2="195" y2="32" stroke="#D8A85A" stroke-opacity="0.55" stroke-width="1.5" />
+
+            <!-- Kurva Utama Snap-In (Gold) -->
+            <path d="M 64 164 C 128 42, 195 32, 596 32" fill="none" stroke="#D8A85A" stroke-width="3" stroke-linecap="round" />
+
+            <!-- Titik Control Handle -->
+            <circle cx="128" cy="42" r="4.5" fill="#0E0D0A" stroke="#D8A85A" stroke-width="2" />
+            <circle cx="195" cy="32" r="4.5" fill="#0E0D0A" stroke="#D8A85A" stroke-width="2" />
+
+            <!-- Titik Keyframe Utama -->
+            <circle cx="64" cy="164" r="5" fill="#F5F2EB" stroke="#D8A85A" stroke-width="2" />
+            <circle cx="596" cy="32" r="5" fill="#F5F2EB" stroke="#D8A85A" stroke-width="2" />
+
+            <!-- Anotasi -->
+            <text x="212" y="52" fill="#D8A85A" font-size="11" font-weight="bold" font-family="sans-serif">Snap-In Ease-Out (0.12, 0.92, 0.24, 1.00)</text>
+            <text x="212" y="68" fill="#B8B2A6" font-size="10" font-family="sans-serif">Akselerasi instan di awal, melandai mulus hingga akhir</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Bagian 2: Arsitektur Kamera Shake Berlapis -->
+      <section id="arsitektur-shake" class="space-y-4 text-xs sm:text-sm text-[#D6D0C4] leading-relaxed scroll-mt-24">
+        <h2 class="font-serif-title text-lg sm:text-xl font-bold text-[#D8A85A]">
+          2. Merancang Kamera Shake Berlapis Tanpa Merusak Fokus Wajah
+        </h2>
+        <p>
+          Kesalahan paling sering pada efek getaran (<em class="text-[#F5F2EB]">camera shake</em>) adalah memakai nilai acak yang konstan dari awal sampai akhir klip. Agar getaran terasa seperti hentakan kamera film aksi, kombinasikan tiga sumbu gerak dengan pola <strong class="text-[#F5F2EB]">redaman eksponensial (<em class="text-[#F5F2EB]">damped decay</em>)</strong>:
+        </p>
+
+        <div class="space-y-3">
+          <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-1.5">
+            <h3 class="font-bold text-[#F5F2EB] text-sm">Layer 1 — Impact Punch (Scale / Zoom)</h3>
+            <p class="text-xs text-[#B8B2A6]">
+              Naikkan skala klip dari <code class="text-[#D8A85A]">100%</code> ke <code class="text-[#D8A85A]">112%–118%</code> tepat pada ketukan bass pertama, lalu kembalikan ke <code class="text-[#D8A85A]">100%</code> menggunakan kurva <em>Snap-In Ease-Out</em>. Dorongan ini menciptakan efek tekanan udara sebelum getaran menyamping bekerja.
+            </p>
+          </div>
+
+          <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-1.5">
+            <h3 class="font-bold text-[#F5F2EB] text-sm">Layer 2 — Oscillate Position (Sumbu X &amp; Y)</h3>
+            <p class="text-xs text-[#B8B2A6]">
+              Pada Alight Motion, gunakan efek <strong class="text-[#F5F2EB]">Oscillate</strong> (sudut <code class="text-[#D8A85A]">45°</code> atau <code class="text-[#D8A85A]">90°</code>, frekuensi <code class="text-[#D8A85A]">12–16 Hz</code>). Pasang keyframe <strong class="text-[#F5F2EB]">Magnitude</strong> dari <code class="text-[#D8A85A]">45–65</code> di awal beat menuju <code class="text-[#D8A85A]">0</code> dalam rentang 8–12 frame. Pastikan efek <strong class="text-[#F5F2EB]">Tiles (Mirror)</strong> aktif di urutan paling atas agar tepi layar tidak hitam saat bergeser.
+            </p>
+          </div>
+
+          <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-1.5">
+            <h3 class="font-bold text-[#F5F2EB] text-sm">Layer 3 — Micro Z-Rotation (Kemiringan Halus)</h3>
+            <p class="text-xs text-[#B8B2A6]">
+              Tambahkan ayunan rotasi tipis antara <code class="text-[#D8A85A]">-2.5°</code> hingga <code class="text-[#D8A85A]">+2.5°</code> yang ikut mereda ke <code class="text-[#D8A85A]">0°</code>. Rotasi ringan ini memberi dimensi tiga dimensi sehingga kamera terasa dipegang langsung oleh operator.
+            </p>
+          </div>
+        </div>
+
+        <!-- Diagram Vektor SVG 2: Gelombang Redaman Shake (Presisi Anti-Potong) -->
+        <div class="bg-[#12100C] border border-[#3A3122] rounded-xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span class="font-bold uppercase tracking-wider text-[#D8A85A]">Pola Redaman Amplitudo (Damped Shake Decay)</span>
+            <span class="text-[#9E988C]">Magnitude: 60 → 0 (10 Frames)</span>
+          </div>
+
+          <svg viewBox="0 0 640 185" preserveAspectRatio="xMidYMid meet" class="w-full h-auto max-w-full block bg-[#0E0D0A] rounded-lg border border-[#2C2519]" role="img" aria-label="Diagram gelombang getaran kamera shake yang mereda dari amplitudo tinggi menuju nol">
+            <!-- Garis Tengah Netral (0) -->
+            <line x1="52" y1="92" x2="604" y2="92" stroke="#3A3122" stroke-dasharray="4 4" />
+            <text x="16" y="42" fill="#8E877B" font-size="10" font-family="sans-serif">+Max</text>
+            <text x="26" y="96" fill="#8E877B" font-size="10" font-family="sans-serif">0</text>
+            <text x="18" y="148" fill="#8E877B" font-size="10" font-family="sans-serif">-Max</text>
+
+            <!-- Amplop Redaman (Envelope) -->
+            <path d="M 65 28 Q 220 75 595 92" fill="none" stroke="#D8A85A" stroke-opacity="0.3" stroke-width="1.2" stroke-dasharray="3 3" />
+            <path d="M 65 156 Q 220 109 595 92" fill="none" stroke="#D8A85A" stroke-opacity="0.3" stroke-width="1.2" stroke-dasharray="3 3" />
+
+            <!-- Gelombang Osilasi Teredam -->
+            <path d="M 52 92 L 68 30 L 96 150 L 128 48 L 164 132 L 204 64 L 248 116 L 296 76 L 348 104 L 404 85 L 464 96 L 530 91 L 604 92" fill="none" stroke="#D8A85A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+
+            <!-- Penanda Fase -->
+            <circle cx="68" cy="30" r="4.5" fill="#F5F2EB" stroke="#D8A85A" stroke-width="2" />
+            <text x="80" y="28" fill="#F5F2EB" font-size="10.5" font-weight="bold" font-family="sans-serif">1. Impact Peak (Frame 1–2)</text>
+            <text x="225" y="54" fill="#D8A85A" font-size="10.5" font-weight="bold" font-family="sans-serif">2. Damping (Redaman Cepat)</text>
+            <text x="435" y="76" fill="#B8B2A6" font-size="10.5" font-family="sans-serif">3. Settle (Stabil di 0)</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Bagian 3: Antisipasi Beat & Motion Blur -->
+      <section id="sinkronisasi-audio" class="space-y-3 text-xs sm:text-sm text-[#D6D0C4] leading-relaxed scroll-mt-24">
+        <h2 class="font-serif-title text-lg sm:text-xl font-bold text-[#D8A85A]">
+          3. Antisipasi Beat Audio &amp; Kalibrasi Motion Blur
+        </h2>
+        <p>
+          Mata manusia memproses perubahan visual sedikit lebih lambat dibandingkan telinga menangkap dentuman frekuensi rendah. Terapkan dua penyempurnaan akhir berikut agar hasil render terasa menyatu dengan musik:
+        </p>
+        <ul class="space-y-2 list-disc list-inside text-[#B8B2A6]">
+          <li>
+            <strong class="text-[#F5F2EB]">Geser Keyframe 1 Frame Lebih Awal (Pre-Beat Anticipation):</strong> Letakkan awal akselerasi tepat <code class="text-[#D8A85A]">1 frame</code> sebelum puncak gelombang audio (<em>transient bass/snare</em>) sehingga puncak kecepatan gerak jatuh persis bersamaan dengan bunyi hentakan.
+          </li>
+          <li>
+            <strong class="text-[#F5F2EB]">Jaga Motion Blur di Batas Aman (0.65 – 0.85):</strong> Pada Alight Motion, nilai <em>Motion Blur</em> di atas <code class="text-[#D8A85A]">1.2</code> akan membuat garis kontur wajah karakter terlihat kabur saat adegan cepat. Untuk After Effects, gunakan <em>Shutter Angle</em> antara <code class="text-[#D8A85A]">140°–165°</code>.
+          </li>
+          <li>
+            <strong class="text-[#F5F2EB]">Gunakan Adjustment Layer / Null Object:</strong> Terapkan efek <em>Tiles</em>, <em>Oscillate</em>, dan <em>Motion Blur</em> pada satu layer penyesuaian di atas potongan klip agar seluruh susunan keyframe mudah disalin ke ketukan berikutnya tanpa mengulang dari awal.
+          </li>
+        </ul>
+      </section>
+
+      <!-- Bagian 4: Tabel Standar Parameter -->
+      <section id="tabel-parameter" class="space-y-3 scroll-mt-24">
+        <h2 class="font-serif-title text-lg sm:text-xl font-bold text-[#D8A85A]">
+          4. Tabel Standar Konfigurasi Graph &amp; Shake AMBANIMESQD
+        </h2>
+        <div class="overflow-x-auto rounded-xl border border-[#3A3122]">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[#1F1B14] text-[#D8A85A] uppercase tracking-wider border-b border-[#3A3122]">
+              <tr>
+                <th class="py-3 px-4 whitespace-nowrap">Gaya Transisi</th>
+                <th class="py-3 px-4 whitespace-nowrap">Kurva Bezier</th>
+                <th class="py-3 px-4 whitespace-nowrap">Setting Shake &amp; Blur</th>
+                <th class="py-3 px-4">Kegunaan Ideal</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#2C2519] bg-[#12100C] text-[#D6D0C4]">
+              <tr>
+                <td class="py-3 px-4 font-semibold text-[#F5F2EB]">Heavy Bass Punch</td>
+                <td class="py-3 px-4 font-mono text-[11px] text-[#D8A85A]">0.10, 0.94, 0.22, 1.00</td>
+                <td class="py-3 px-4">Scale 116% • Mag 60→0 • Blur 0.80</td>
+                <td class="py-3 px-4">Drop bass keras &amp; adegan pertarungan</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-[#F5F2EB]">Clean Slide / Whip</td>
+                <td class="py-3 px-4 font-mono text-[11px] text-[#D8A85A]">0.16, 0.88, 0.28, 1.00</td>
+                <td class="py-3 px-4">Pos X/Y • Rot ±2° • Blur 0.85</td>
+                <td class="py-3 px-4">Perpindahan antar-karakter mengikuti arah gerak</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-[#F5F2EB]">Cinematic Drift</td>
+                <td class="py-3 px-4 font-mono text-[11px] text-[#D8A85A]">0.25, 0.10, 0.25, 1.00</td>
+                <td class="py-3 px-4">Scale 104%→108% • Mag 8 • Blur 0.50</td>
+                <td class="py-3 px-4">Adegan emosional, dialog, &amp; slow-motion 60FPS</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-[#F5F2EB]">Snare Micro-Hit</td>
+                <td class="py-3 px-4 font-mono text-[11px] text-[#D8A85A]">0.14, 0.90, 0.25, 1.00</td>
+                <td class="py-3 px-4">Scale 107% • Mag 32→0 • Blur 0.70</td>
+                <td class="py-3 px-4">Ketukan perkusi cepat di antara beat utama</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Bagian 5: Kesalahan Teknis -->
+      <section id="kesalahan-umum" class="space-y-3 text-xs sm:text-sm text-[#D6D0C4] leading-relaxed scroll-mt-24">
+        <h2 class="font-serif-title text-lg sm:text-xl font-bold text-[#D8A85A]">
+          5. Tiga Kesalahan Teknis yang Membuat Gerakan Terasa Kasar
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-1.5">
+            <div class="text-xs font-bold text-[#D8A85A]">1. Frekuensi Terlalu Tinggi</div>
+            <p class="text-xs text-[#B8B2A6] leading-relaxed">
+              Mengatur frekuensi <em>Oscillate</em> di atas <code class="text-[#D8A85A]">25 Hz</code> hanya membuat layar bergetar seperti mesin rusak tanpa ritme visual yang terbaca mata.
+            </p>
+          </div>
+          <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-1.5">
+            <div class="text-xs font-bold text-[#D8A85A]">2. Lupa Mengaktifkan Mirror Tiles</div>
+            <p class="text-xs text-[#B8B2A6] leading-relaxed">
+              Tanpa efek <em>Tiles (Mirror)</em>, pergeseran posisi X/Y akan memperlihatkan pinggiran kanvas hitam yang langsung merusak estetika layar penuh.
+            </p>
+          </div>
+          <div class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 space-y-1.5">
+            <div class="text-xs font-bold text-[#D8A85A]">3. Kurva Memantul Berlebihan</div>
+            <p class="text-xs text-[#B8B2A6] leading-relaxed">
+              Hindari menarik kurva Bezier melewati garis batas atas/bawah kecuali untuk transisi komedi, karena <em>overshoot</em> berlebih mengaburkan fokus ekspresi karakter.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bagian 6: FAQ Visible (Selaras 100% dengan FAQPage JSON-LD) -->
+      <section id="faq-artikel" class="space-y-3 pt-2 border-t border-[#2C2519] scroll-mt-24">
+        <h2 class="font-serif-title text-lg sm:text-xl font-bold text-[#D8A85A]">
+          6. Pertanyaan yang Sering Diajukan (FAQ)
+        </h2>
+        <div class="space-y-2.5">
+          <details class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 cursor-pointer">
+            <summary class="text-xs sm:text-sm font-semibold text-[#F5F2EB]">Mengapa transisi zoom atau geser pada klip anime terasa kaku jika memakai keyframe standar?</summary>
+            <p class="mt-2 text-xs text-[#B8B2A6] leading-relaxed">
+              Keyframe standar bergerak dengan kecepatan konstan (<em>linear</em>) tanpa akselerasi maupun perlambatan alami. Mengatur kurva Bezier dengan hentakan cepat di awal (<em>Snap-In</em>) lalu melandai halus di akhir (<em>Ease-Out</em>) menciptakan ilusi momentum fisik yang selaras dengan ketukan musik.
+            </p>
+          </details>
+
+          <details class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 cursor-pointer">
+            <summary class="text-xs sm:text-sm font-semibold text-[#F5F2EB]">Bagaimana cara membuat efek kamera shake yang kuat tanpa membuat video pusing?</summary>
+            <p class="mt-2 text-xs text-[#B8B2A6] leading-relaxed">
+              Gunakan prinsip redaman bertahap (<em>damped decay</em>): berikan amplitudo besar hanya pada 2 hingga 4 frame pertama tepat saat ketukan bass jatuh, lalu turunkan intensitas getaran secara eksponensial hingga kembali ke titik nol sebelum beat berikutnya dimulai.
+            </p>
+          </details>
+
+          <details class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 cursor-pointer">
+            <summary class="text-xs sm:text-sm font-semibold text-[#F5F2EB]">Berapa pengaturan Motion Blur yang ideal untuk editing anime agar garis wajah tidak buram?</summary>
+            <p class="mt-2 text-xs text-[#B8B2A6] leading-relaxed">
+              Atur intensitas <em>Motion Blur</em> di kisaran <code class="text-[#D8A85A]">0.65</code> hingga <code class="text-[#D8A85A]">0.85</code> pada Alight Motion (atau <em>Shutter Angle</em> <code class="text-[#D8A85A]">140°–165°</code> di After Effects). Nilai ini cukup untuk menyatukan transisi cepat tanpa menghilangkan ketajaman <em>line-art</em> mata karakter.
+            </p>
+          </details>
+
+          <details class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 cursor-pointer">
+            <summary class="text-xs sm:text-sm font-semibold text-[#F5F2EB]">Apakah keyframe transisi sebaiknya diletakkan tepat di puncak gelombang audio?</summary>
+            <p class="mt-2 text-xs text-[#B8B2A6] leading-relaxed">
+              Untuk gerakan yang terasa responsif, letakkan titik awal percepatan 1 frame sebelum puncak transien bass/snare sehingga puncak kecepatan visual terjadi tepat bersamaan dengan hentakan suara.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Author E-E-A-T Card -->
+      <aside aria-label="Profil Penulis" class="bg-[#12100C] border border-[#2C2519] rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="../logo.jpeg" width="44" height="44" alt="LYTHNESS — Founder AMBANIMESQD" class="w-11 h-11 rounded-full border border-[#D8A85A]/70 object-cover bg-[#E6D3B8] shrink-0" />
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-[#F5F2EB]">Ditulis oleh LYTHNESS (<a href="https://tiktok.com/@ness.senpai" target="_blank" rel="noopener noreferrer" class="text-[#D8A85A] hover:underline">@ness.senpai</a>)</div>
+            <p class="text-[11px] text-[#9E988C] mt-0.5 leading-relaxed">
+              Founder &amp; Lead Video Editor AMBANIMESQD. Spesialis frame interpolation 60FPS, motion keyframe, colour grading sinematik, dan kurasi aset editing anime.
+            </p>
+          </div>
+        </div>
+        <a href="https://lythness.devs.surf/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#1E1A13] border border-[#3A3122] hover:border-[#D8A85A] text-[11px] font-semibold text-[#D8A85A] whitespace-nowrap shrink-0 transition">
+          Profil Kreator →
+        </a>
+      </aside>
+
+      <!-- CTA KONVERSI KE SERVER DISCORD AMBANIMESQD -->
+      <div class="bg-gradient-to-br from-[#211B12] to-[#12100C] border border-[#D8A85A]/65 rounded-xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 gold-glow">
+        <div class="flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-[#292216] border border-[#D8A85A]/55 flex items-center justify-center text-[#D8A85A] shrink-0 mt-0.5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <h3 class="font-serif-title text-sm sm:text-base font-bold text-[#F5F2EB]">
+              Ingin Preset XML Shake &amp; Review Graph Langsung?
+            </h3>
+            <p class="text-xs text-[#B8B2A6] leading-relaxed">
+              Bergabung dengan ratusan editor anime di server Discord <strong class="text-[#F5F2EB]">AMBANIMESQD</strong> untuk mengunduh file proyek XML/AEP gratis, bertukar preset CC, serta bedah kurva keyframe bareng kurator komunitas.
+            </p>
+          </div>
+        </div>
+        <a
+          href="https://discord.gg/TYUWxbkYMs"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#D8A85A] hover:bg-[#e5b96e] active:scale-[0.98] text-[#11100D] font-bold text-xs whitespace-nowrap shrink-0 shadow-lg transition"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          <span>Gabung Server Discord</span>
+        </a>
+      </div>
+
+    </article>
+
+    <!-- PANDUAN EDITING TERKAIT (INTERNAL LINKING) -->
+    <section aria-label="Panduan Editing Terkait" class="space-y-3.5">
+      <h2 class="font-serif-title text-lg font-bold text-[#F5F2EB]">
+        Panduan Editing Terkait
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <a href="./cara-slow-motion-anime-smooth-60fps.html" class="bg-[#161410] border border-[#3A3122] hover:border-[#D8A85A] rounded-xl p-4 space-y-1.5 transition">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#D8A85A]">60FPS &amp; SLOWMO</span>
+          <h3 class="font-bold text-xs sm:text-sm text-[#F5F2EB] leading-snug">
+            Cara Membuat Slow Motion Anime Smooth 60FPS Tanpa Patah-Patah
+          </h3>
+        </a>
+
+        <a href="./cara-colour-grading-anime.html" class="bg-[#161410] border border-[#3A3122] hover:border-[#D8A85A] rounded-xl p-4 space-y-1.5 transition">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#D8A85A]">COLOUR GRADING</span>
+          <h3 class="font-bold text-xs sm:text-sm text-[#F5F2EB] leading-snug">
+            Panduan Pengaturan Colour Grading Anime agar Tajam &amp; Sinematik
+          </h3>
+        </a>
+
+        <a href="./setting-render-60fps-tidak-pecah.html" class="bg-[#161410] border border-[#3A3122] hover:border-[#D8A85A] rounded-xl p-4 space-y-1.5 transition">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#D8A85A]">TUTORIAL RENDER</span>
+          <h3 class="font-bold text-xs sm:text-sm text-[#F5F2EB] leading-snug">
+            Konfigurasi Export Video Edit Anime 60FPS agar Tetap Jernih
+          </h3>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER RESMI -->
+  <footer class="border-t border-[#2C2519] bg-[#0B0A08] py-8 px-4 text-center text-xs text-[#8E877B]">
+    <div class="max-w-5xl mx-auto space-y-2.5">
+      <div class="font-serif-title font-bold text-[#D8A85A] tracking-widest">
+        AMBANIMESQD OFFICIAL PORTAL
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-[11px] text-[#B8B2A6]">
+        <a href="../index.html" class="hover:text-[#D8A85A] transition">Beranda</a>
+        <span>•</span>
+        <a href="../vault.html" class="hover:text-[#D8A85A] transition">Creator Portfolio</a>
+        <span>•</span>
+        <a href="./" class="hover:text-[#D8A85A] transition">Panduan Editing</a>
+        <span>•</span>
+        <a href="../jadwal.html" class="hover:text-[#D8A85A] transition">Jadwal Anime</a>
+        <span>•</span>
+        <a href="../member.html" class="hover:text-[#D8A85A] transition">Direktori Member</a>
+      </div>
+      <p>© 2025–2026 AMBANIMESQD Community. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
