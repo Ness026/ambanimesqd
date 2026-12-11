@@ -174,36 +174,36 @@
   <header class="sticky top-0 z-40 border-b border-[#2C2519] bg-[#0E0D0A]/95 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
       <!-- Primary Header Row -->
-      <div class="flex items-center justify-between min-h-[64px] py-2 gap-2.5 sm:gap-3">
+      <div class="flex items-center justify-between min-h-[64px] py-2 gap-2 sm:gap-3">
         <!-- Brand Identity -->
-        <a href="index.html" class="flex items-center gap-2.5 min-w-0 min-h-[44px] shrink-0 group">
+        <a href="index.html" class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1 md:flex-none md:shrink-0 min-h-[44px] group">
           <img src="logo.jpeg" alt="Logo AMBANIMESQD"
                onerror="this.onerror=null; this.src='https://ambanimesqd.my.id/logo.jpeg';"
                class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover border border-[#D8A85A]/60 shrink-0 group-hover:border-[#D8A85A] transition-colors shadow-md bg-[#15130F]" />
-          <div class="min-w-0">
-            <span class="font-serif-title font-bold text-sm sm:text-base tracking-wider text-[#F5F2EB] group-hover:text-[#D8A85A] transition-colors block leading-tight">
+          <div class="min-w-0 flex-1">
+            <span class="font-serif-title font-bold text-sm sm:text-base tracking-wider text-[#F5F2EB] group-hover:text-[#D8A85A] transition-colors block leading-tight truncate">
               AMBANIMESQD
             </span>
-            <span class="text-[10px] sm:text-[11px] text-[#D8A85A] font-semibold tracking-wide block">
+            <span class="text-[10px] sm:text-[11px] text-[#D8A85A] font-semibold tracking-wide block truncate">
               Jadwal WIB &amp; Indeks Episode
             </span>
           </div>
         </a>
 
         <!-- Desktop Global Database Search Bar -->
-        <form id="globalSearchForm" class="hidden md:flex flex-1 max-w-lg mx-2">
+        <form id="globalSearchForm" class="hidden md:flex flex-1 min-w-0 max-w-md lg:max-w-lg mx-2">
           <div class="flex w-full rounded-xl bg-[#15130F] border border-[#2C2519] focus-within:border-[#D8A85A] overflow-hidden transition-colors">
             <select id="globalSearchType" aria-label="Format Tayangan"
-                    class="bg-[#1C1812] text-xs font-semibold text-[#E8C78B] px-3 border-r border-[#2C2519] focus:outline-none cursor-pointer">
+                    class="bg-[#1C1812] text-xs font-semibold text-[#E8C78B] px-2.5 lg:px-3 border-r border-[#2C2519] focus:outline-none cursor-pointer shrink-0">
               <option value="all">Semua Format</option>
               <option value="tv">Serial TV</option>
               <option value="movie">Film Layar Lebar</option>
               <option value="ona">ONA / Web</option>
             </select>
             <input id="globalSearchInput" type="search" placeholder="Cari judul anime klasik atau terbaru (cth: Frieren, Monster)..."
-                   class="flex-1 min-w-0 bg-transparent px-3.5 py-2 text-sm text-[#F5F2EB] placeholder-[#7A7469] focus:outline-none" />
+                   class="flex-1 min-w-0 bg-transparent px-3 lg:px-3.5 py-2 text-sm text-[#F5F2EB] placeholder-[#7A7469] focus:outline-none" />
             <button type="submit" aria-label="Cari di Database Anime"
-                    class="px-4 min-h-[42px] bg-[#D8A85A] hover:bg-[#E5B96E] text-[#11100D] font-bold text-xs inline-flex items-center gap-1.5 transition-colors shrink-0">
+                    class="px-3.5 lg:px-4 min-h-[42px] bg-[#D8A85A] hover:bg-[#E5B96E] text-[#11100D] font-bold text-xs inline-flex items-center gap-1.5 transition-colors shrink-0 whitespace-nowrap">
               <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
                 <circle cx="11" cy="11" r="7"/>
                 <path d="M20 20L16.2 16.2"/>
@@ -218,18 +218,18 @@
           <!-- My Watchlist Quick Counter -->
           <button type="button" data-mode-trigger="mylist"
                   aria-label="Buka Daftar Tontonan Saya"
-                  class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-2.5 sm:px-3 rounded-xl bg-[#161410] hover:bg-[#1E1A14] border border-[#D8A85A]/45 text-xs font-semibold text-[#F5F2EB] transition-colors">
+                  class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-2 sm:px-3 rounded-xl bg-[#161410] hover:bg-[#1E1A14] border border-[#D8A85A]/45 text-xs font-semibold text-[#F5F2EB] transition-colors shrink-0 whitespace-nowrap">
             <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
             </svg>
-            <span class="hidden lg:inline">Daftar Saya</span>
+            <span class="hidden lg:inline whitespace-nowrap">Daftar Saya</span>
             <span id="headerListCount" class="px-1.5 py-0.5 text-[11px] rounded-full bg-[#D8A85A] text-[#11100D] font-extrabold tabular-nums">0</span>
           </button>
 
           <!-- Support Developer CTA -->
           <a href="https://sociabuzz.com/lythness" target="_blank" rel="noopener noreferrer"
              aria-label="Dukung Pengembang via SociaBuzz"
-             class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-2.5 sm:px-3.5 rounded-xl bg-gradient-to-r from-[#241D13] to-[#1A150E] hover:from-[#2E2518] hover:to-[#221B12] border border-[#D8A85A]/65 hover:border-[#D8A85A] text-[#E8C78B] hover:text-[#F5F2EB] font-bold text-xs transition-all shadow-md">
+             class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-2 sm:px-3 rounded-xl bg-gradient-to-r from-[#241D13] to-[#1A150E] hover:from-[#2E2518] hover:to-[#221B12] border border-[#D8A85A]/65 hover:border-[#D8A85A] text-[#E8C78B] hover:text-[#F5F2EB] font-bold text-xs transition-all shadow-md shrink-0 whitespace-nowrap">
             <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
               <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
@@ -237,38 +237,26 @@
               <line x1="10" y1="2" x2="10" y2="4"/>
               <line x1="14" y1="2" x2="14" y2="4"/>
             </svg>
-            <span class="hidden sm:inline">Dukung Dev</span>
+            <span class="hidden sm:inline whitespace-nowrap">Dukung Dev</span>
           </a>
 
           <!-- Official Discord CTA -->
           <a href="https://discord.gg/TYUWxbkYMs" target="_blank" rel="noopener noreferrer"
              aria-label="Gabung Komunitas Discord AMBANIMESQD"
-             class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-2.5 sm:px-3.5 rounded-xl bg-[#D8A85A] hover:bg-[#E5B96E] text-[#11100D] font-bold text-xs transition-colors shadow-lg">
+             class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-2 sm:px-3 rounded-xl bg-[#D8A85A] hover:bg-[#E5B96E] text-[#11100D] font-bold text-xs transition-colors shadow-lg shrink-0 whitespace-nowrap">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.02.06.03.09.02 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/>
             </svg>
-            <span class="hidden sm:inline">Discord</span>
+            <span class="hidden sm:inline whitespace-nowrap">Discord</span>
           </a>
-
-          <!-- Mobile Search & Portal Menu Toggle -->
-          <button id="mobileMenuBtn" type="button" aria-label="Buka Pencarian &amp; Navigasi Portal" aria-expanded="false"
-                  class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-[#2C2519] bg-[#161410] text-[#F5F2EB] hover:border-[#D8A85A]/60 transition-colors">
-            <svg id="menuIconOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="11" cy="11" r="7"/>
-              <path d="M20 20L16.2 16.2"/>
-            </svg>
-            <svg id="menuIconClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M6 6L18 18M6 18L18 6"/>
-            </svg>
-          </button>
         </div>
       </div>
 
       <!-- Desktop Sub-Navigation Ribbon -->
-      <div class="hidden md:flex items-center justify-between gap-3 py-1.5 border-t border-[#221D15] text-xs">
-        <div class="flex items-center gap-1.5 shrink-0" role="tablist" aria-label="Kategori Katalog Anime">
+      <div class="hidden md:flex items-center justify-between gap-3 py-1.5 border-t border-[#221D15] text-xs overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-1 lg:gap-1.5 shrink-0" role="tablist" aria-label="Kategori Katalog Anime">
           <button type="button" data-mode="dashboard"
-                  class="mode-tab inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg font-bold bg-[#D8A85A] text-[#11100D] transition-colors">
+                  class="mode-tab inline-flex items-center gap-1.5 min-h-[40px] px-2.5 lg:px-3.5 rounded-lg font-bold bg-[#D8A85A] text-[#11100D] transition-colors whitespace-nowrap shrink-0">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <rect x="3" y="4" width="18" height="17" rx="3"/>
               <path d="M8 2V6M16 2V6M3 10H21" stroke-linecap="round"/>
@@ -277,7 +265,7 @@
           </button>
 
           <button type="button" data-mode="top_airing"
-                  class="mode-tab inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg font-medium text-[#B8B2A6] hover:text-[#F5F2EB] hover:bg-[#1A1813] transition-colors">
+                  class="mode-tab inline-flex items-center gap-1.5 min-h-[40px] px-2.5 lg:px-3.5 rounded-lg font-medium text-[#B8B2A6] hover:text-[#F5F2EB] hover:bg-[#1A1813] transition-colors whitespace-nowrap shrink-0">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
               <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
               <polyline points="16 7 22 7 22 13"/>
@@ -286,7 +274,7 @@
           </button>
 
           <button type="button" data-mode="top_all"
-                  class="mode-tab inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg font-medium text-[#B8B2A6] hover:text-[#F5F2EB] hover:bg-[#1A1813] transition-colors">
+                  class="mode-tab inline-flex items-center gap-1.5 min-h-[40px] px-2.5 lg:px-3.5 rounded-lg font-medium text-[#B8B2A6] hover:text-[#F5F2EB] hover:bg-[#1A1813] transition-colors whitespace-nowrap shrink-0">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
               <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
             </svg>
@@ -294,7 +282,7 @@
           </button>
 
           <button type="button" data-mode="upcoming"
-                  class="mode-tab inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg font-medium text-[#B8B2A6] hover:text-[#F5F2EB] hover:bg-[#1A1813] transition-colors">
+                  class="mode-tab inline-flex items-center gap-1.5 min-h-[40px] px-2.5 lg:px-3.5 rounded-lg font-medium text-[#B8B2A6] hover:text-[#F5F2EB] hover:bg-[#1A1813] transition-colors whitespace-nowrap shrink-0">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
               <circle cx="12" cy="12" r="10"/>
               <polyline points="12 6 12 12 16 14"/>
@@ -303,7 +291,7 @@
           </button>
 
           <button type="button" data-mode="mylist"
-                  class="mode-tab inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg font-medium text-[#E8C78B] hover:bg-[#1A1813] transition-colors">
+                  class="mode-tab inline-flex items-center gap-1.5 min-h-[40px] px-2.5 lg:px-3.5 rounded-lg font-medium text-[#E8C78B] hover:bg-[#1A1813] transition-colors whitespace-nowrap shrink-0">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
             </svg>
@@ -311,7 +299,7 @@
           </button>
         </div>
 
-        <nav aria-label="Tautan Ekosistem AMBANIMESQD" class="flex items-center gap-3 shrink-0 text-[#9E988C]">
+        <nav aria-label="Tautan Ekosistem AMBANIMESQD" class="flex items-center gap-2.5 lg:gap-3 shrink-0 text-[#9E988C] whitespace-nowrap">
           <a href="index.html" class="hover:text-[#F5F2EB] transition-colors">Portal Utama</a>
           <span>•</span>
           <a href="member.html" class="hover:text-[#F5F2EB] transition-colors">Direktori Anggota</a>
@@ -322,21 +310,34 @@
 
       <!-- Mobile Expandable Drawer (Search + Portal Links) -->
       <div id="mobileMenu" class="hidden md:hidden pb-3.5 pt-2.5 border-t border-[#2C2519] space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#D8A85A]">Pencarian &amp; Navigasi Portal</span>
+          <button id="closeMobileMenuBtn" type="button" aria-label="Tutup panel pencarian"
+                  class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#15130F] border border-[#2C2519] text-[#B8B2A6] hover:text-[#F5F2EB] hover:border-[#D8A85A]/60 transition-colors shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M6 6L18 18M6 18L18 6"/>
+            </svg>
+          </button>
+        </div>
         <form id="mobileGlobalSearchForm" class="flex w-full rounded-xl bg-[#15130F] border border-[#2C2519] focus-within:border-[#D8A85A] overflow-hidden">
           <input id="mobileGlobalSearchInput" type="search" placeholder="Cari judul anime klasik atau terbaru..."
                  class="flex-1 min-w-0 bg-transparent px-3.5 py-2.5 text-sm text-[#F5F2EB] placeholder-[#7A7469] focus:outline-none" />
-          <button type="submit" class="px-4 min-h-[44px] bg-[#D8A85A] text-[#11100D] font-bold text-xs inline-flex items-center gap-1.5 shrink-0">
+          <button type="submit" class="px-4 min-h-[44px] bg-[#D8A85A] hover:bg-[#E5B96E] text-[#11100D] font-bold text-xs inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap transition-colors">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20L16.2 16.2"/>
+            </svg>
             <span>Cari</span>
           </button>
         </form>
         <div class="grid grid-cols-3 gap-2 text-xs">
-          <a href="index.html" class="flex items-center justify-center gap-1 min-h-[40px] rounded-xl bg-[#15130F] border border-[#2C2519] text-[#F5F2EB] font-medium">
+          <a href="index.html" class="flex items-center justify-center gap-1 min-h-[40px] px-2 rounded-xl bg-[#15130F] border border-[#2C2519] text-[#F5F2EB] font-medium whitespace-nowrap truncate">
             <span>Portal Utama</span>
           </a>
-          <a href="member.html" class="flex items-center justify-center gap-1 min-h-[40px] rounded-xl bg-[#15130F] border border-[#2C2519] text-[#F5F2EB] font-medium">
+          <a href="member.html" class="flex items-center justify-center gap-1 min-h-[40px] px-2 rounded-xl bg-[#15130F] border border-[#2C2519] text-[#F5F2EB] font-medium whitespace-nowrap truncate">
             <span>Direktori</span>
           </a>
-          <a href="vault.html" class="flex items-center justify-center gap-1 min-h-[40px] rounded-xl bg-[#15130F] border border-[#D8A85A]/45 text-[#D8A85A] font-semibold">
+          <a href="vault.html" class="flex items-center justify-center gap-1 min-h-[40px] px-2 rounded-xl bg-[#15130F] border border-[#D8A85A]/45 text-[#D8A85A] font-semibold whitespace-nowrap truncate">
             <span>Pustaka</span>
           </a>
         </div>
@@ -378,7 +379,7 @@
       </div>
 
       <!-- Single-Row Horizontal Quick-Access Graph Chips -->
-      <div class="flex items-center gap-2 pt-2 border-t border-[#241F17] overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-2 pt-2 pr-4 sm:pr-6 border-t border-[#241F17] overflow-x-auto no-scrollbar">
         <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#D8A85A] shrink-0">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="18" y1="20" x2="18" y2="10"/>
@@ -493,7 +494,7 @@
           <!-- Responsive Filter, Sort & View Mode Controls -->
           <div class="space-y-2">
             <!-- Primary Search + Mobile Filter Toggle -->
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5 sm:gap-2">
               <div class="relative flex-1 min-w-0">
                 <label for="localFilterInput" class="sr-only">Saring daftar tayangan</label>
                 <div class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-[#9E988C]">
@@ -502,13 +503,13 @@
                   </svg>
                 </div>
                 <input id="localFilterInput" type="search" placeholder="Saring judul, studio, genre, atau platform..."
-                       class="w-full min-h-[42px] pl-9 pr-3 rounded-xl bg-[#15130F] border border-[#2C2519] text-xs sm:text-sm text-[#F5F2EB] placeholder-[#7A7469] focus:outline-none focus:border-[#D8A85A]" />
+                       class="w-full min-w-0 min-h-[42px] pl-9 pr-3 rounded-xl bg-[#15130F] border border-[#2C2519] text-xs sm:text-sm text-[#F5F2EB] placeholder-[#7A7469] focus:outline-none focus:border-[#D8A85A]" />
               </div>
 
               <!-- Mobile Filter Drawer Button -->
               <button id="mobileFilterToggleBtn" type="button" aria-expanded="false" aria-controls="advancedFiltersPanel"
-                      class="sm:hidden inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 rounded-xl bg-[#15130F] border border-[#2C2519] text-xs font-semibold text-[#F5F2EB] shrink-0">
-                <svg class="w-4 h-4 text-[#D8A85A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      class="sm:hidden inline-flex items-center justify-center gap-1.5 min-h-[42px] px-2.5 sm:px-3 rounded-xl bg-[#15130F] border border-[#2C2519] text-xs font-semibold text-[#F5F2EB] shrink-0 whitespace-nowrap">
+                <svg class="w-4 h-4 text-[#D8A85A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
                 </svg>
                 <span>Filter</span>
@@ -518,7 +519,7 @@
               <!-- View Mode Toggle (Grid vs Compact Broadcast Timeline) -->
               <div class="inline-flex items-center rounded-xl bg-[#15130F] border border-[#2C2519] p-1 shrink-0" role="group" aria-label="Mode Tampilan">
                 <button type="button" id="viewGridBtn" aria-pressed="true" title="Tampilan Kartu Poster"
-                        class="w-8 h-8 rounded-lg bg-[#D8A85A] text-[#11100D] flex items-center justify-center transition-colors">
+                        class="w-8 h-8 rounded-lg bg-[#D8A85A] text-[#11100D] flex items-center justify-center transition-colors shrink-0">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <rect x="3" y="3" width="7" height="7" rx="1"/>
                     <rect x="14" y="3" width="7" height="7" rx="1"/>
@@ -527,7 +528,7 @@
                   </svg>
                 </button>
                 <button type="button" id="viewTimelineBtn" aria-pressed="false" title="Tampilan Timeline Siaran"
-                        class="w-8 h-8 rounded-lg text-[#9E988C] hover:text-[#F5F2EB] flex items-center justify-center transition-colors">
+                        class="w-8 h-8 rounded-lg text-[#9E988C] hover:text-[#F5F2EB] flex items-center justify-center transition-colors shrink-0">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <line x1="8" y1="6" x2="21" y2="6"/>
                     <line x1="8" y1="12" x2="21" y2="12"/>
@@ -788,48 +789,57 @@
        ===================================================================== -->
   <nav aria-label="Navigasi Utama Mobile"
        class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#2C2519] bg-[#0E0D0A]/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]">
-    <div class="grid grid-cols-5 gap-0.5 px-1.5 py-1.5">
+    <div class="grid grid-cols-6 gap-0.5 px-1 py-1.5">
       <button type="button" data-mode="dashboard"
-              class="mobile-mode-tab flex flex-col items-center justify-center gap-0.5 min-h-[46px] rounded-xl bg-[#D8A85A]/15 text-[#D8A85A] text-[10px] font-bold transition-colors">
+              class="mobile-mode-tab flex flex-col items-center justify-center gap-0.5 min-h-[48px] min-w-0 px-0.5 rounded-xl bg-[#D8A85A]/15 text-[#D8A85A] text-[10px] leading-tight font-bold transition-colors">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <rect x="3" y="4" width="18" height="17" rx="3"/>
           <path d="M8 2V6M16 2V6M3 10H21" stroke-linecap="round"/>
         </svg>
-        <span>Jadwal</span>
+        <span class="max-w-full truncate">Jadwal</span>
       </button>
 
       <button type="button" data-mode="top_airing"
-              class="mobile-mode-tab flex flex-col items-center justify-center gap-0.5 min-h-[46px] rounded-xl text-[#9E988C] text-[10px] font-medium transition-colors">
+              class="mobile-mode-tab flex flex-col items-center justify-center gap-0.5 min-h-[48px] min-w-0 px-0.5 rounded-xl text-[#9E988C] text-[10px] leading-tight font-medium transition-colors">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
           <polyline points="16 7 22 7 22 13"/>
         </svg>
-        <span>Populer</span>
+        <span class="max-w-full truncate">Populer</span>
       </button>
 
       <button type="button" data-mode="top_all"
-              class="mobile-mode-tab flex flex-col items-center justify-center gap-0.5 min-h-[46px] rounded-xl text-[#9E988C] text-[10px] font-medium transition-colors">
+              class="mobile-mode-tab flex flex-col items-center justify-center gap-0.5 min-h-[48px] min-w-0 px-0.5 rounded-xl text-[#9E988C] text-[10px] leading-tight font-medium transition-colors">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
         </svg>
-        <span>Terbaik</span>
+        <span class="max-w-full truncate">Terbaik</span>
       </button>
 
       <button type="button" data-mode="upcoming"
-              class="mobile-mode-tab flex flex-col items-center justify-center gap-0.5 min-h-[46px] rounded-xl text-[#9E988C] text-[10px] font-medium transition-colors">
+              class="mobile-mode-tab flex flex-col items-center justify-center gap-0.5 min-h-[48px] min-w-0 px-0.5 rounded-xl text-[#9E988C] text-[10px] leading-tight font-medium transition-colors">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="10"/>
           <polyline points="12 6 12 12 16 14"/>
         </svg>
-        <span>Segera</span>
+        <span class="max-w-full truncate">Segera</span>
       </button>
 
       <button type="button" data-mode="mylist"
-              class="mobile-mode-tab flex flex-col items-center justify-center gap-0.5 min-h-[46px] rounded-xl text-[#9E988C] text-[10px] font-medium transition-colors">
+              class="mobile-mode-tab flex flex-col items-center justify-center gap-0.5 min-h-[48px] min-w-0 px-0.5 rounded-xl text-[#9E988C] text-[10px] leading-tight font-medium transition-colors">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
         </svg>
-        <span>Daftar</span>
+        <span class="max-w-full truncate">Daftar</span>
+      </button>
+
+      <button id="mobileBottomSearchBtn" type="button" aria-label="Buka Pencarian Anime &amp; Navigasi Portal" aria-expanded="false" aria-controls="mobileMenu"
+              class="flex flex-col items-center justify-center gap-0.5 min-h-[48px] min-w-0 px-0.5 rounded-xl text-[#9E988C] text-[10px] leading-tight font-medium transition-colors">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20L16.2 16.2"/>
+        </svg>
+        <span class="max-w-full truncate">Cari</span>
       </button>
     </div>
   </nav>
@@ -2115,10 +2125,9 @@
       }
 
       // DOM References
-      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileBottomSearchBtn = document.getElementById("mobileBottomSearchBtn");
+      const closeMobileMenuBtn = document.getElementById("closeMobileMenuBtn");
       const mobileMenu = document.getElementById("mobileMenu");
-      const menuIconOpen = document.getElementById("menuIconOpen");
-      const menuIconClose = document.getElementById("menuIconClose");
 
       const globalSearchForm = document.getElementById("globalSearchForm");
       const globalSearchType = document.getElementById("globalSearchType");
@@ -2225,17 +2234,31 @@
       const editKeywordBox = document.getElementById("editKeywordBox");
       const copyKeywordBtn = document.getElementById("copyKeywordBtn");
 
-      // Mobile Menu Toggle
-      mobileMenuBtn.addEventListener("click", () => {
-        const isHidden = mobileMenu.classList.contains("hidden");
-        mobileMenu.classList.toggle("hidden", !isHidden);
-        menuIconOpen.classList.toggle("hidden", isHidden);
-        menuIconClose.classList.toggle("hidden", !isHidden);
-        mobileMenuBtn.setAttribute("aria-expanded", String(isHidden));
-        if (isHidden) {
+      // Mobile Search Drawer Helpers & Toggle
+      function setMobileMenuOpen(isOpen) {
+        if (!mobileMenu) return;
+        mobileMenu.classList.toggle("hidden", !isOpen);
+        if (mobileBottomSearchBtn) {
+          mobileBottomSearchBtn.setAttribute("aria-expanded", String(isOpen));
+        }
+        if (isOpen && mobileGlobalSearchInput) {
+          mobileGlobalSearchInput.focus();
           setTimeout(() => mobileGlobalSearchInput.focus(), 50);
         }
-      });
+      }
+
+      if (mobileBottomSearchBtn) {
+        mobileBottomSearchBtn.addEventListener("click", () => {
+          const isHidden = mobileMenu.classList.contains("hidden");
+          setMobileMenuOpen(isHidden);
+        });
+      }
+
+      if (closeMobileMenuBtn) {
+        closeMobileMenuBtn.addEventListener("click", () => {
+          setMobileMenuOpen(false);
+        });
+      }
 
       // Mobile Filter Drawer Toggle
       mobileFilterToggleBtn.addEventListener("click", () => {
@@ -2639,16 +2662,23 @@
         modeTabs.forEach((tab) => {
           const active = tab.dataset.mode === mode;
           tab.className = active
-            ? "mode-tab inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg font-bold bg-[#D8A85A] text-[#11100D] transition-colors"
-            : "mode-tab inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg font-medium text-[#B8B2A6] hover:text-[#F5F2EB] hover:bg-[#1A1813] transition-colors";
+            ? "mode-tab inline-flex items-center gap-1.5 min-h-[40px] px-2.5 lg:px-3.5 rounded-lg font-bold bg-[#D8A85A] text-[#11100D] transition-colors whitespace-nowrap shrink-0"
+            : "mode-tab inline-flex items-center gap-1.5 min-h-[40px] px-2.5 lg:px-3.5 rounded-lg font-medium text-[#B8B2A6] hover:text-[#F5F2EB] hover:bg-[#1A1813] transition-colors whitespace-nowrap shrink-0";
         });
 
         mobileModeTabs.forEach((tab) => {
           const active = tab.dataset.mode === mode;
           tab.className = active
-            ? "mobile-mode-tab flex flex-col items-center justify-center gap-0.5 min-h-[46px] rounded-xl bg-[#D8A85A]/15 text-[#D8A85A] text-[10px] font-bold transition-colors"
-            : "mobile-mode-tab flex flex-col items-center justify-center gap-0.5 min-h-[46px] rounded-xl text-[#9E988C] text-[10px] font-medium transition-colors";
+            ? "mobile-mode-tab flex flex-col items-center justify-center gap-0.5 min-h-[48px] min-w-0 px-0.5 rounded-xl bg-[#D8A85A]/15 text-[#D8A85A] text-[10px] leading-tight font-bold transition-colors"
+            : "mobile-mode-tab flex flex-col items-center justify-center gap-0.5 min-h-[48px] min-w-0 px-0.5 rounded-xl text-[#9E988C] text-[10px] leading-tight font-medium transition-colors";
         });
+
+        if (mobileBottomSearchBtn) {
+          const isSearchActive = mode === "search";
+          mobileBottomSearchBtn.className = isSearchActive
+            ? "flex flex-col items-center justify-center gap-0.5 min-h-[48px] min-w-0 px-0.5 rounded-xl bg-[#D8A85A]/15 text-[#D8A85A] text-[10px] leading-tight font-bold transition-colors"
+            : "flex flex-col items-center justify-center gap-0.5 min-h-[48px] min-w-0 px-0.5 rounded-xl text-[#9E988C] text-[10px] leading-tight font-medium transition-colors";
+        }
       }
 
       async function switchCatalogMode(mode, extraParam = null, forceRefresh = false) {
@@ -3663,10 +3693,7 @@
         e.preventDefault();
         const q = mobileGlobalSearchInput.value.trim();
         if (!q) return;
-        mobileMenu.classList.add("hidden");
-        menuIconOpen.classList.remove("hidden");
-        menuIconClose.classList.add("hidden");
-        mobileMenuBtn.setAttribute("aria-expanded", "false");
+        setMobileMenuOpen(false);
         switchCatalogMode("search", { q, type: "all" });
       });
 
@@ -3683,7 +3710,10 @@
       });
 
       mobileModeTabs.forEach((tab) => {
-        tab.addEventListener("click", () => switchCatalogMode(tab.dataset.mode));
+        tab.addEventListener("click", () => {
+          setMobileMenuOpen(false);
+          switchCatalogMode(tab.dataset.mode);
+        });
       });
 
       modeTriggers.forEach((btn) => {
@@ -3815,11 +3845,8 @@
         if (e.key === "Escape") {
           if (!detailModal.classList.contains("hidden")) {
             closeModal();
-          } else if (!mobileMenu.classList.contains("hidden")) {
-            mobileMenu.classList.add("hidden");
-            menuIconOpen.classList.remove("hidden");
-            menuIconClose.classList.add("hidden");
-            mobileMenuBtn.setAttribute("aria-expanded", "false");
+          } else if (mobileMenu && !mobileMenu.classList.contains("hidden")) {
+            setMobileMenuOpen(false);
           }
         }
       });
