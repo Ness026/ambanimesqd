@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /.vercel/
+Disallow: /.github/
+
 Sitemap: https://ambanimesqd.my.id/sitemap.xml
 Sitemap: https://ambanimesqd.my.id/sitemap-utama.xml
