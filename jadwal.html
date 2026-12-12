@@ -4017,12 +4017,13 @@
       const m = raw.match(rx);
       return m && m[1] ? m[1].replace(/[*_~`]/g, "").trim() : null;
     };
-    const birthplace = grab(/(?:Birthplace|Hometown|Born)\s*:\s*([^\n\r]+)/i);
-    const hobbies = grab(/(?:Hobbies|Hobby|Special\s*skills?)\s*:\s*([^\n\r]+)/i);
-    const agency = grab(/(?:Profile|Agency|Affiliation|Talent\s*Agency)\s*:\s*([^\n\r]+)/i);
-    const bloodType = grab(/(?:Blood\s*type)\s*:\s*([^\n\r]+)/i);
-    let website = grab(/(?:Website|Official\s*Website|Blog)\s*:\s*(https?:\/\/[^\s\n\r)]+)/i);
-    let twitter = grab(/(?:Twitter|X)\s*:\s*@?([A-Za-z0-9_]{1,15})/i);
+    const birthplace = grab(/(?:[*_]{0,2})(?:Birthplace|Hometown|Born)(?:[*_]{0,2})\s*:\s*(?:[*_]{0,2})\s*([^\n\r]+)/i);
+    const hobbies = grab(/(?:[*_]{0,2})(?:Hobbies|Hobby|Special\s*skills?)(?:[*_]{0,2})\s*:\s*(?:[*_]{0,2})\s*([^\n\r]+)/i);
+    const agency = grab(/(?:[*_]{0,2})(?:Profile|Agency|Affiliation|Talent\s*Agency)(?:[*_]{0,2})\s*:\s*(?:[*_]{0,2})\s*([^\n\r]+)/i);
+    const bloodType = grab(/(?:[*_]{0,2})(?:Blood\s*type)(?:[*_]{0,2})\s*:\s*(?:[*_]{0,2})\s*([^\n\r]+)/i);
+    const height = grab(/(?:[*_]{0,2})(?:Height)(?:[*_]{0,2})\s*:\s*(?:[*_]{0,2})\s*([^\n\r]+)/i);
+    let website = grab(/(?:[*_]{0,2})(?:Website|Official\s*Website|Blog)(?:[*_]{0,2})\s*:\s*(?:[*_]{0,2})\s*(https?:\/\/[^\s\n\r)]+)/i);
+    let twitter = grab(/(?:[*_]{0,2})(?:Twitter|X)(?:[*_]{0,2})\s*:\s*(?:[*_]{0,2})\s*@?([A-Za-z0-9_]{1,15})/i);
     let bluesky = null;
     let twitch = null;
     let instagram = null;
@@ -4057,21 +4058,48 @@
       if (tw) twitter = tw[1];
     }
 
+    const metaKeyRx = /^(?:[*_]{0,2})(?:Birthplace|Hometown|Born|Hobbies|Hobby|Special\s*skills?|Profile|Agency|Affiliation|Talent\s*Agency|Blood\s*type|Height|Weight|Twitter|X|Website|Official\s*Website|Blog|Instagram|YouTube|Bluesky|Twitch|TikTok)(?:[*_]{0,2})\s*:/i;
+
     const cleanBio = raw
       .split(/\r?\n/)
-      .filter((line) => !/^(?:\*\*)?(?:Birthplace|Hometown|Hobbies|Hobby|Profile|Agency|Affiliation|Blood\s*type|Height|Weight|Twitter|X|Website|Instagram|YouTube|Bluesky|Twitch|TikTok)(?:\*\*)?\s*:/i.test(line.trim()))
-      .map((line) => line.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, "").replace(/^\s*[|\-\u2022\u00b7]+\s*$/g, "").trim())
-      .filter((line) => line && !/^[|\s\u2022\u00b7]+$/.test(line))
-      .join("\n")
-      .replace(/\*\*/g, "")
-      .trim();
+      .filter((line) => !metaKeyRx.test(line.trim()))
+      .map((line) => {
+        let s = line
+          .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, "")
+          .replace(/^\s*[|\-\u2022\u00b7]+\s*$/g, "")
+          .trim();
+        if (!s || /^[|\s\u2022\u00b7]+$/.test(s)) return "";
+        s = s
+          .replace(/__(.+?)__/g, "$1")
+          .replace(/\*\*(.+?)\*\*/g, "$1")
+          .replace(/\*([^*\n]+?)\*/g, "$1")
+          .replace(/~{2}(.+?)~{2}/g, "$1");
+        return s.trim();
+      })
+      .filter(Boolean)
+      .join("\n");
 
-    return { birthplace, hobbies, agency, bloodType, website, twitter, bluesky, twitch, instagram, youtube, tiktok, cleanBio };
+    return { birthplace, hobbies, agency, bloodType, height, website, twitter, bluesky, twitch, instagram, youtube, tiktok, cleanBio };
+  };
+
+  const formatBioHtml = (cleanBio) => {
+    if (!cleanBio) return "";
+    return cleanBio
+      .split(/\r?\n/)
+      .map((line) => {
+        const trimmed = line.trim();
+        if (!trimmed) return "";
+        if (/^[A-Za-z0-9\s\-()/]+:$/.test(trimmed) && trimmed.length <= 45) {
+          return `<span class="block mt-2.5 mb-1 text-[11px] font-bold uppercase tracking-wider text-[#D8A85A]">${esc(trimmed.slice(0, -1))}</span>`;
+        }
+        return `<span class="block mb-1">${esc(trimmed)}</span>`;
+      })
+      .join("");
   };
 
   const cleanName = normalizeName(rawName);
   const cacheKey = cleanName.toLowerCase();
-  const storageKey = "ambanimesqd_mal_seiyuu_v7_" + cacheKey;
+  const storageKey = "ambanimesqd_mal_seiyuu_v8_" + cacheKey;
   const favStorageKey = "ambanimesqd_fav_seiyuu_set";
   const reqId = Number(modalEl.dataset.reqSeq || "0") + 1;
   modalEl.dataset.reqSeq = String(reqId);
@@ -4113,9 +4141,10 @@
       { k: "Birthday", html: esc(profile.birthday || "Tidak tercatat") },
       { k: "Member Favorites", html: esc(fmtNum(profile.favorites)) },
       { k: "Birthplace", html: profile.birthplace ? esc(profile.birthplace) : "" },
+      { k: "Height", html: profile.height ? esc(profile.height) : "" },
+      { k: "Blood Type", html: profile.bloodType ? esc(profile.bloodType) : "" },
       { k: "Hobbies", html: profile.hobbies ? esc(profile.hobbies) : "" },
       { k: "Profile / Agency", html: profile.agency ? esc(profile.agency) : "" },
-      { k: "Blood Type", html: profile.bloodType ? esc(profile.bloodType) : "" },
       { k: "Years Active", html: profile.yearsActive ? esc(profile.yearsActive) : "" },
       { k: "Language", html: `<span class="inline-flex items-center justify-end gap-1.5">${langInfo.flagSvg}<span>${esc(langInfo.shortLabel)}</span></span>` }
     ].filter((r) => r.html);
@@ -4188,7 +4217,7 @@
 
               ${profile.bio ? `
                 <div class="mt-3 pt-3 border-t border-[#D8A85A]/15">
-                  <p id="malSeiyuuBioPara" class="text-xs text-[#C7BFA9] leading-relaxed whitespace-pre-line line-clamp-5">${esc(profile.bio)}</p>
+                  <div id="malSeiyuuBioPara" class="text-xs text-[#C7BFA9] leading-relaxed line-clamp-5">${formatBioHtml(profile.bio)}</div>
                   <button type="button" id="malSeiyuuBioMoreBtn" class="mt-1.5 min-h-[36px] text-[11px] font-semibold text-[#D8A85A] hover:underline cursor-pointer">
                     Baca biografi lengkap &darr;
                   </button>
@@ -4467,6 +4496,7 @@
       favorites: s.favourites || 0,
       birthday: fmtBirthday(s.dateOfBirth?.year, s.dateOfBirth?.month, s.dateOfBirth?.day),
       birthplace: s.homeTown || meta.birthplace,
+      height: meta.height,
       hobbies: meta.hobbies,
       agency: meta.agency,
       bloodType: s.bloodType || meta.bloodType,
@@ -4525,6 +4555,7 @@
       favorites: p.favorites || 0,
       birthday: bday,
       birthplace: meta.birthplace,
+      height: meta.height,
       hobbies: meta.hobbies,
       agency: meta.agency,
       bloodType: meta.bloodType,
@@ -4575,6 +4606,7 @@
         favorites: Math.max(merged.favorites || 0, incoming.favorites || 0),
         birthday: incoming.birthday || merged.birthday,
         birthplace: incoming.birthplace || merged.birthplace,
+        height: incoming.height || merged.height,
         hobbies: incoming.hobbies || merged.hobbies,
         agency: incoming.agency || merged.agency,
         bloodType: incoming.bloodType || merged.bloodType,
